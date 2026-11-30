@@ -40,7 +40,7 @@ export function IsoLandingHero() {
                 <a className="iso-hero-path__guide" href="#node-setup">
                   Set up the online Node <ArrowRight size={16} aria-hidden="true" />
                 </a>
-                <p>Test release · Installation erases the selected disk.</p>
+                <p>Test release · Install to disk erases the selected disk. Advanced partitioning can use a prepared partition.</p>
               </div>
               <a className="iso-hero-path__download" href={nodeBuild.isoUrl} aria-label="Download Node ISO">
                 <ArrowDownToLine size={15} aria-hidden="true" /> Node ISO

@@ -14,7 +14,7 @@ export function NodeFirstRun() {
       <ul className="my-3 max-w-prose list-disc space-y-1 pl-5 leading-7">
         <li>A spare <strong>64-bit Intel or AMD computer</strong> with Ethernet or compatible Wi-Fi.</li>
         <li>A <strong>USB stick you can erase</strong> to prepare the installer on a Windows, macOS or Debian computer.</li>
-        <li>A <strong>dedicated destination disk</strong>. Installation erases that entire disk. Disconnect backup drives before starting.</li>
+        <li>A <strong>destination disk</strong>. Install to disk erases the selected disk. Advanced partitioning can use a prepared partition. Disconnect backup drives before starting.</li>
       </ul>
       <SignedDownloadCheck product="Node" />
       <div className="first-run-row my-6">
