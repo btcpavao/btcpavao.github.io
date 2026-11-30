@@ -88,11 +88,11 @@ function CurrentIsoComparison({ product }: { product: Product }) {
     <details className="build-instructions" id={`compare-current-${role}`}>
       <summary>Compare your candidate with {product} {release.tag}</summary>
       <p>Save the <a href={release.isoUrl}>published {product} ISO</a> in Downloads and
-        follow the <a href={DEBIAN_IMAGES_PATH + "#verify-" + role + "-download"}>signed checksum check</a>.
+        follow the <a href={DEBIAN_IMAGES_PATH + "#verify-" + role + "-download"}>download check</a>.
         Keep your own candidate in a separate file.</p>
       {product === "Vault"
         ? <p>The <a href={release.instructionsUrl}>Vault build guide</a> lists the Debian 13 prerequisites and the command that produces <code>live-image-amd64.hybrid.iso</code>. Use that output as your candidate.</p>
-        : <p>The <a href={nodeBuild.recipeUrl}>RC4 recipe archive</a> records how the publisher assembled the image. Some inputs were local to that build. If you have produced an RC4 candidate, use its ISO here.</p>}
+        : <p>The <a href={nodeBuild.recipeUrl}>{nodeBuild.tag} recipe archive</a> records how the publisher assembled the image. Some inputs were local to that build. If you have produced your own candidate for this release, use its ISO here.</p>}
       <p>In Bash on Debian, run the block below. At the prompt, type the full path to your candidate, without quotation marks.</p>
       <Commands title={`Compare with ${product} ${release.tag}`} lines={[
         "(",
@@ -397,7 +397,7 @@ export function DebianImageVerification() {
       <HistoricalNodeRebuild />
       <h3 id="verification-results" className="learning-heading"><CircleCheckBig className="section-pictogram" aria-hidden="true" /><span>Read the result</span></h3>
       <p>
-        In the Node {nodeBuild.tag} download check, <strong>Good signature</strong> authenticates the checksum list and <strong>OK</strong> confirms the downloaded ISO matches its signed entry. If you also built a separate candidate, the comparison above prints <strong>MATCH</strong> only when the two complete files are identical.
+        {nodeBuild.signatureStatus === "signed" ? <>In the Node {nodeBuild.tag} download check, <strong>Good signature</strong> authenticates the checksum list and <strong>OK</strong> confirms the downloaded ISO matches its signed entry.</> : <>For Node {nodeBuild.tag}, <strong>OK</strong> confirms that the downloaded ISO matches the published checksum. Its PGP signature is pending, so this check does not authenticate the publisher.</>} If you also built a separate candidate, the comparison above prints <strong>MATCH</strong> only when the two complete files are identical.
       </p>
       <VerificationShot shot={captures["node-iso"]} />
       <a href={nodeRc3Build.proofUrl}>Open the historical RC3 build record</a>

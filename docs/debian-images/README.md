@@ -14,31 +14,35 @@ python3 check_release.py vault v0.9.0 --iso "$HOME/Downloads/bitcoin-core-vault-
 
 The version-specific Vault rebuild and 162-file `--inspect` walkthrough below is retained for **the archived v0.8.0 ISO**. The existing `inspect_payload.py` mapping stops at v0.8.0 and must not be presented as a full v0.9.0 source-to-ISO check. Use the new release's source and published validation records when reviewing v0.9.0. The Node RC3 commands and evidence below likewise describe the archived RC3 ISO.
 
-## Current Node release: v0.1.0-rc.4
+## Current Node release: v0.1.0-rc.5
 
-The current Node download is [v0.1.0-rc.4](https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v0.1.0-rc.4):
+The current Node test release is [v0.1.0-rc.5](https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v0.1.0-rc.5):
 
-- Filename: `bitcoin-core-node-v0.1.0-rc.4-core32.1-amd64.iso`
+- Filename: `bitcoin-core-node-v0.1.0-rc.5-core32.1-amd64.iso`
 - Size: 1,800,142,848 bytes (1.80 GB).
-- SHA-256: `b25093180bb9b8f57adf2163634be3473fbc0f5163e9fcb05008651f2e0f6da7`.
-- PGP publication status: **signed**. The release publishes the [signed checksum list](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/SHA256SUMS.asc) and a [detached signature for the ISO](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/bitcoin-core-node-v0.1.0-rc.4-core32.1-amd64.iso.asc). Confirm the full signing-key fingerprint through a trusted channel before verifying either signature.
-- Matching tracked-source archive: [bitcoin-core-node-v0.1.0-rc.4-source.tar.gz](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/bitcoin-core-node-v0.1.0-rc.4-source.tar.gz), with prefix `bitcoin-core-node-v0.1.0-rc.4/`, archival commit `8eae47cb3c2c67c7365dcfcc25af44cd5048baf3` and archive SHA-256 `c629d565d6b2e999d5c229ccb4cc5fd3f0a1ee0160ce7fcb1655fd96b5defb49`.
-- [SOURCE-PROVENANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/SOURCE-PROVENANCE.json), [BUILD-INFO.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/BUILD-INFO.json), [ACCEPTANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/ACCEPTANCE.json) and [TEST-SCOPE-LIMITS.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.4/TEST-SCOPE-LIMITS.json) record the actual derivation and verification scope.
+- SHA-256: `57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58`.
+- PGP publication status: **pending**. The [checksum list](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SHA256SUMS) lets you compare the published files with your downloads. A matching checksum alone does not authenticate the publisher. Signature links and verification instructions will be enabled after Pavao signs and publishes the files.
+- Matching tracked-source archive: [bitcoin-core-node-v0.1.0-rc.5-source.tar.gz](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/bitcoin-core-node-v0.1.0-rc.5-source.tar.gz), with prefix `bitcoin-core-node-v0.1.0-rc.5-source/`, archival commit `f6d66307bbe46a95886168f6e1c636d3fcbb1d97` and archive SHA-256 `18e6226a76a4d52f5a0b0c5468023fbfced6c300479fbb7aadeff0a6a08bc721`. Read [SOURCE-COMMIT.txt](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SOURCE-COMMIT.txt) and the source provenance for its archival identity.
+- [SOURCE-PROVENANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SOURCE-PROVENANCE.json), [BUILD-INFO.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/BUILD-INFO.json), [ACCEPTANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/ACCEPTANCE.json) and [TEST-SCOPE-LIMITS.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/TEST-SCOPE-LIMITS.json) record the derivation and verification scope. The [recipe and validation archive](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/bitcoin-core-node-v0.1.0-rc.5-recipe-and-validation.tar.gz) supplies the corresponding records and build inputs.
 
-The release also includes its recipe and native installer source bundles. The archival commit records the tracked source after the build; read the provenance for the actual build base and working-tree changes. A fresh byte-identical independent rebuild of RC4 has not been demonstrated. RC3's two matching GitHub builds and its 247-file source mapping do not establish those properties for RC4.
+RC5 publishes the exact bytes of the approved local `v0.1.0-rc.4-focusfix-test.1` ISO under the new release filename. The embedded build identity remains `20261129T163418Z-focusfix-test1`; the image was not rebuilt or relabelled internally for publication. Read the provenance for its actual build base, changes and source archival history. A fresh byte-identical independent rebuild of this ISO has not been demonstrated. RC3's two matching GitHub builds and its 247-file source mapping apply to that older release.
 
-RC4 uses one RAM-only **Private Workspace**, including PSBT files. Blockchain data, Core-managed wallets and saved Node settings remain persistent. Use **Settings → Network Connections** for Wi-Fi and **Settings → Backup and Restore** for supported backups.
+This release fixes keyboard focus after editing a partition in **Advanced partitioning**. The edited partition remains selected, and the tested Space-key sequence no longer opens the whole-disk erase prompt. **Install to disk** still erases the selected physical disk. Advanced partitioning can install into a prepared Node partition while retaining the other partitions; it does not resize or move them.
 
-Follow the [current Node signature-verification instructions](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. After verifying the signed checksum list, compare the downloaded RC4 ISO with the published hash on Debian:
+A complete installation in a generic UEFI virtual machine on the ThinkCentre formatted only the selected Node root, preserved a separate ext4 data partition byte for byte, retained the existing EFI file and filesystem identity, and booted the installed system without the ISO. This does not establish physical T2 Mac compatibility or preservation of a real APFS/macOS installation. See the published acceptance and test limits before extending those results to other hardware.
+
+The Node uses one RAM-only **Private Workspace**, including PSBT files. Blockchain data, Core-managed wallets and saved Node settings remain persistent. Use **Settings → Network Connections** for Wi-Fi and **Settings → Backup and Restore** for supported backups.
+
+Follow the [current Node download check and signature status](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. While the signature is pending, this Debian command checks that the downloaded RC5 ISO matches the hash published here:
 
 ```bash
 cd "$HOME/Downloads" &&
-  echo 'b25093180bb9b8f57adf2163634be3473fbc0f5163e9fcb05008651f2e0f6da7  bitcoin-core-node-v0.1.0-rc.4-core32.1-amd64.iso' | sha256sum --check -
+  echo '57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58  bitcoin-core-node-v0.1.0-rc.5-core32.1-amd64.iso' | sha256sum --check -
 ```
 
 ## Historical signed-release and rebuild walkthrough
 
-The walkthrough below retains the original **Vault v0.8.0 and Node v0.1.0-rc.3** targets. Use the current release sections above for the downloads now offered on the website. Do not substitute RC4's filename into an RC3 build or inspection command.
+The walkthrough below retains the original **Vault v0.8.0 and Node v0.1.0-rc.3** targets. Use the current release sections above for the downloads now offered on the website. Do not substitute the current release's filename into an RC3 build or inspection command.
 
 
 Use a separate Debian 13 **amd64** virtual machine. A VM is a disposable computer that runs inside your usual computer. Open its Terminal and run one block at a time. Downloading and checking an ISO takes no USB stick, wallet, or Bitcoin. The build instructions for each image list additional space and tools.
@@ -102,7 +106,7 @@ Look for `OK` or `Verified existing file` beside the source archive and a final 
 | Vault v0.8.0 | `d0bc35aa9a64d45d5c24a226aa9ba2ec2a315ebf` | [Vault files](https://github.com/btcpavao/bitcoin-core-vault-releases/releases/tag/v0.8.0) |
 | Historical Node v0.1.0-rc.2 (base source) | `0d43a61e82ab1a0ee86a0b916d1215f31f4502e3` | [Node files](https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v0.1.0-rc.2) |
 
-To check the archived signed Vault ISO or an archived copy of the older signed Node RC2 ISO, save it in your VM's Downloads folder and run the matching line. For the archived Node RC3 ISO, verify its detached signature and match its signed ISO checksum before the historical build comparison in steps 4–5. The program prints the expected release filename and the SHA-256 it computed from your local file. A mismatch exits with an error. If you are only reading the source, skip the ISO download. For current RC4 signature verification, use the RC4 section above.
+To check the archived signed Vault ISO or an archived copy of the older signed Node RC2 ISO, save it in your VM's Downloads folder and run the matching line. For the archived Node RC3 ISO, verify its detached signature and match its signed ISO checksum before the historical build comparison in steps 4–5. The program prints the expected release filename and the SHA-256 it computed from your local file. A mismatch exits with an error. If you are only reading the source, skip the ISO download. For current Node verification and signature status, use the current-release section above.
 
 ```sh
 python3 check_release.py vault v0.8.0 --iso ~/Downloads/bitcoin-core-vault-v0.8.0-amd64.iso
@@ -182,7 +186,7 @@ The comparison checks the contents of the paths supplied by the source archive. 
 
 **Vault v0.8.0.** The build recipe targets the same ISO distributed with the signed release. Authenticate the downloaded ISO in step 2, then compare your own build with it.
 
-**Historical Node v0.1.0-rc.3.** The archived RC3 download is the candidate built by the recipe below. Its recipe starts with the signed RC2 source archive and pins the build environment, Debian packages and upstream inputs. Verify the detached signature and ISO checksum for that candidate, then compare your build with that exact downloaded file. These commands do not build RC4.
+**Historical Node v0.1.0-rc.3.** The archived RC3 download is the candidate built by the recipe below. Its recipe starts with the signed RC2 source archive and pins the build environment, Debian packages and upstream inputs. Verify the detached signature and ISO checksum for that candidate, then compare your build with that exact downloaded file. These commands do not build the current Node release.
 
 ### Prepare your build VM
 
@@ -233,7 +237,7 @@ The recipe authenticates Node's RC2 project sources, applies its public changes 
 
 **Node.** Open [the build recipe changes](https://github.com/btcpavao/bitcoin-core-node-releases/compare/e6519d7e5e956aa62512294389a9db2cd0a60a96...97922f807e84de7184aaae6be56375da56d7f1de). The file `rebuild/node.patch` shows each change applied to the signed RC2 sources. To read the finished sources before building, run `bash rebuild/node source ../node-inspection` in your checked-out candidate directory and open the resulting folder. Node also includes upstream firmware packages. Those packages can be identified and hashed even where the vendor does not publish their source.
 
-Each recipe links to a public revision. For the main [Vault](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-vault-download) and [Node](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-node-download) downloads, verify the release’s detached signature before checking your ISO against its checksum list.
+Each recipe links to a public revision. For the main [Vault](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-vault-download) and [Node](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-node-download) downloads, check the current signature status. For signed releases, verify the detached signature before comparing your ISO with the checksum list; a checksum alone does not authenticate an unsigned release.
 
 ## 5. Compare the finished images and report the result
 

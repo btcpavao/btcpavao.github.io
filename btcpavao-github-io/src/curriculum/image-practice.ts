@@ -68,13 +68,13 @@ export const imagePractice: Record<string, ImageLesson> = {
       "verify-image": {
         role: "Vault and Node",
         title: "If you downloaded a prepared ISO",
-        instructions: ["For Vault or Node, confirm Pavao’s key fingerprint and verify his signature on the checksum list for the exact release you downloaded. Compare the whole ISO’s SHA-256 with its entry in that list. The guide gives the command and expected result for each download."],
+        instructions: ["Open the current download guide for the exact Vault or Node release and check its signature status. For a signed release, confirm Pavao’s key fingerprint and verify the signature on its checksum list, then compare the whole ISO’s SHA-256 with its entry. A checksum without a signature does not authenticate the publisher."],
         links: [downloadCheck, rebuild],
       },
       "boot-install-clean-v42": {
         role: "Vault and Node",
         title: "Identify the physical destination",
-        instructions: ["For a first look at Vault, choose Start Bitcoin Core Vault (Live RAM). To install Node, unplug your backup drives and identify the intended internal disk by model and capacity in the installer. Check the final disk summary before confirming the erase."],
+        instructions: ["For a first look at Vault, choose Start Bitcoin Core Vault (Live RAM). To install Node, unplug your backup drives and identify the intended internal disk by model and capacity in the installer. Review the planned disk and partition changes before confirming installation."],
         result: "You can name the source USB and the target disk separately.",
       },
     },
@@ -84,7 +84,7 @@ export const imagePractice: Record<string, ImageLesson> = {
       signature: {
         role: "Vault and Node",
         title: "Who signed which download?",
-        instructions: ["The builders in this exercise attest to the upstream Bitcoin Core release. Pavao signs a separate checksum list for each complete Vault or Node image, including its desktop, installer and project tools. The screenshot verifies the signed Node v0.1.0-rc.4 ISO. Follow the current download guide for the signature, checksum and rebuild checks."],
+        instructions: ["The builders in this exercise attest to the upstream Bitcoin Core release. Pavao’s separate signature on an image’s checksum list covers the complete Vault or Node image, including its desktop, installer and project tools. The screenshot verifies the signed Node v0.1.0-rc.4 ISO. Follow the current download guide for signature status, checksum and rebuild checks."],
         links: [downloadCheck, rebuild],
       },
     },
