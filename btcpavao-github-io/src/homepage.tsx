@@ -128,7 +128,6 @@ const latestPosts = contentRegistry
   .slice(0, 3)
   .map((entry) => ({
     category: entry.section.startsWith("core") ? "Bitcoin Core" : "Writing",
-    language: "EN",
     date: new Intl.DateTimeFormat("en-US", {
       dateStyle: "long",
       timeZone: "UTC",
@@ -719,7 +718,6 @@ export function Homepage() {
                 "Bitcoin Core",
                 "Bitcoin Standard",
                 "Self-custody",
-                "English",
               ].map((label) => (
                 <span
                   key={label}
@@ -745,8 +743,6 @@ export function Homepage() {
                 >
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-muted-foreground uppercase">
                     <span className="text-primary">{post.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{post.language}</span>
                     <span aria-hidden="true">·</span>
                     <time>{post.date}</time>
                   </div>

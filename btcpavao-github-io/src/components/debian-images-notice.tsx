@@ -8,12 +8,22 @@ export function DebianImagesNotice({ compact = false }: { compact?: boolean }) {
       className={`debian-images-notice ${compact ? "debian-images-notice--compact" : ""}`}
     >
       <div className="debian-images-notice__copy">
-        <p className="debian-images-eyebrow">Available now · Vault release and Node test image</p>
-        <h2>Dedicated Debian images for Bitcoin Core.</h2>
+        <p className="debian-images-eyebrow">Available now · Vault and Node</p>
+        <h2>Dedicated Debian GNU/Linux images for Bitcoin Core.</h2>
         <p>
-          Vault {vaultBuild.tag} keeps your wallet offline for signing and encrypted backups.
-          The Node test image runs Bitcoin Core on a dedicated online computer to verify
-          the blockchain, prepare payments and broadcast them after you sign on Vault.
+          Both images are optimised for Bitcoin Core. Each gives a dedicated computer a
+          minimal environment with just the tools it needs. The Vault and Node tools
+          and build recipes are fully open source.
+        </p>
+        <p>
+          <strong>Vault {vaultBuild.tag} stays offline.</strong> Use it to create your wallet,
+          encrypt a backup with OpenPGP and sign payments. Its private session runs in
+          memory and clears when you shut down.
+        </p>
+        <p>
+          <strong>Node stays online.</strong> Its watch-only wallet lets you check your balance
+          and prepare a payment as a partially signed Bitcoin transaction (PSBT). Take the
+          PSBT to Vault to sign it, then bring it back to Node to broadcast the payment.
         </p>
         <p>
           Both releases publish source archives and signed checksums. Before writing your USB,
