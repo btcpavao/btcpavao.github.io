@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import * as React from "react"
+import { useSiteDelight } from "@/lib/site-delight"
 
 type Theme = "dark" | "light" | "system"
 type ResolvedTheme = "dark" | "light"
@@ -67,6 +68,7 @@ export function ThemeProvider({
   disableTransitionOnChange = true,
   ...props
 }: ThemeProviderProps) {
+  useSiteDelight()
   const [theme, setThemeState] = React.useState<Theme>(defaultTheme)
   const skipFirstThemeEffect = React.useRef(true)
 

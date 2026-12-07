@@ -10,6 +10,7 @@ import {
   DEBIAN_IMAGES_PATH,
 } from "@/components/debian-images-notice"
 import {
+  Fragment,
   lazy,
   Suspense,
   type ReactNode,
@@ -30,7 +31,12 @@ import { SiteHeader } from "@/components/site-header"
 import { TechnicalArticleInfo } from "@/components/technical-article-info"
 import { Button } from "@/components/ui/button"
 import { contentRegistry, type ContentRegistryEntry } from "@/content-registry"
-import { ValueForValueCard } from "@/components/value-for-value"
+import { EssayKeyTakeaways, EssayVisualBreak } from "@/essay-enhancements"
+import {
+  ValueForValueCard,
+  ValueForValueInlineNote,
+  ValueForValueReaderBar,
+} from "@/components/value-for-value"
 import {
   longRoadVisuals,
   parseLongRoadArticle,
@@ -979,6 +985,7 @@ function BitcoinCoreArticlePage({
               </p>
             </aside>
             <ArticleContents className="article-shell mt-10" headings={bitcoinCoreArticleHeadings} />
+            <EssayKeyTakeaways essayId="en-core-entropy" className="article-shell mt-8" />
 
             <div data-reading-content className="article-shell learning-article-body bitcoin-core-article-body essay-prose mt-10">
               {bitcoinCoreArticle.blocks.map((block, index) => {
@@ -1002,10 +1009,16 @@ function BitcoinCoreArticlePage({
 
                 if (block.type === "visual") {
                   return (
-                    <BitcoinCoreArticleVisual
-                      key={`visual-${block.number}`}
-                      number={block.number}
-                    />
+                    <Fragment key={`visual-${block.number}`}>
+                      <BitcoinCoreArticleVisual number={block.number} />
+                      {block.number === 6 ? (
+                        <EssayVisualBreak
+                          essayId="en-core-entropy"
+                          afterHeadingId="visual:6"
+                        />
+                      ) : null}
+                      {block.number === 7 ? <ValueForValueInlineNote /> : null}
+                    </Fragment>
                   )
                 }
 
@@ -1057,6 +1070,7 @@ function BitcoinCoreArticlePage({
           </div>
         </article>
       </main>
+      <ValueForValueReaderBar />
       <BitcoinCoreBackToTop />
     </PageChrome>
   )
@@ -1231,6 +1245,7 @@ function Bip39ArticlePage({
               ]}
             />
             <ArticleContents className="article-shell mt-10" headings={headings} />
+            <EssayKeyTakeaways essayId="en-core-bip39-wrong-thing" className="article-shell mt-8" />
 
             <div data-reading-content className="article-shell learning-article-body bitcoin-core-article-body essay-prose long-road-article-body bip39-article-body mt-10">
               <blockquote className="long-road-article-quote bip39-hero-caption">
@@ -1239,8 +1254,21 @@ function Bip39ArticlePage({
 
               {article.blocks.map((block, index) => {
                 if (block.type === "heading") {
+                  const showMidBreaks =
+                    block.text === "Eight random words, in the right role"
                   return (
-                    <EssaySectionHeading key={`${block.id}-${index}`} id={block.id} text={block.text} />
+                    <Fragment key={`${block.id}-${index}`}>
+                      {showMidBreaks ? (
+                        <>
+                          <EssayVisualBreak
+                            essayId="en-core-bip39-wrong-thing"
+                            afterHeadingId="bip39-made-the-wrong-thing-memorable"
+                          />
+                          <ValueForValueInlineNote />
+                        </>
+                      ) : null}
+                      <EssaySectionHeading id={block.id} text={block.text} />
+                    </Fragment>
                   )
                 }
 
@@ -1322,6 +1350,7 @@ function Bip39ArticlePage({
           </div>
         </article>
       </main>
+      <ValueForValueReaderBar />
       <BitcoinCoreBackToTop />
     </PageChrome>
   )
@@ -1439,12 +1468,24 @@ function MultisigArticlePage() {
 
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <ArticleContents className="article-shell mt-10" headings={headings} />
+            <EssayKeyTakeaways essayId="en-core-multisig-not-dollar-amount" className="article-shell mt-8" />
 
             <div data-reading-content className="article-shell learning-article-body bitcoin-core-article-body essay-prose long-road-article-body multisig-article-body mt-10">
               {article.blocks.map((block, index) => {
                 if (block.type === "heading") {
                   return (
-                    <EssaySectionHeading key={`${block.id}-${index}`} id={block.id} text={block.text} />
+                    <Fragment key={`${block.id}-${index}`}>
+                      {block.text === "Then build the threat model" ? (
+                        <ValueForValueInlineNote />
+                      ) : null}
+                      {block.text === "Amount still matters — just not in the way we usually say it does" ? (
+                        <EssayVisualBreak
+                          essayId="en-core-multisig-not-dollar-amount"
+                          afterHeadingId="what-multisig-is-for"
+                        />
+                      ) : null}
+                      <EssaySectionHeading id={block.id} text={block.text} />
+                    </Fragment>
                   )
                 }
 
@@ -1513,6 +1554,7 @@ function MultisigArticlePage() {
           </div>
         </article>
       </main>
+      <ValueForValueReaderBar />
       <BitcoinCoreBackToTop />
     </PageChrome>
   )
@@ -1689,12 +1731,24 @@ function LongRoadArticlePage({
               ]}
             />
             <ArticleContents className="article-shell mt-10" headings={headings} />
+            <EssayKeyTakeaways essayId="en-core-long-road" className="article-shell mt-8" />
 
             <div data-reading-content className="article-shell learning-article-body bitcoin-core-article-body essay-prose long-road-article-body mt-10">
               {article.blocks.map((block, index) => {
                 if (block.type === "heading") {
                   return (
-                    <EssaySectionHeading key={`${block.id}-${index}`} id={block.id} text={block.text} />
+                    <Fragment key={`${block.id}-${index}`}>
+                      {block.text === "The BIP39 question" ? (
+                        <EssayVisualBreak
+                          essayId="en-core-long-road"
+                          afterHeadingId="one-wallet-several-address-types"
+                        />
+                      ) : null}
+                      {block.text === "Fewer clicks are not my definition of fewer assumptions" ? (
+                        <ValueForValueInlineNote />
+                      ) : null}
+                      <EssaySectionHeading id={block.id} text={block.text} />
+                    </Fragment>
                   )
                 }
 
@@ -1796,6 +1850,7 @@ function LongRoadArticlePage({
           </div>
         </article>
       </main>
+      <ValueForValueReaderBar />
       <BitcoinCoreBackToTop />
     </PageChrome>
   )

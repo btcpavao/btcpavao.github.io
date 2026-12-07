@@ -1,14 +1,20 @@
+import { ArrowUp } from "lucide-react"
 import { ReadingProgress } from "@/components/reading-progress"
 import { EssaySectionHeading } from "@/components/essay-section-heading"
 import { articleLinkProps, formatArticleHtml } from "@/article-links"
 import { ArticleContents } from "@/components/article-contents"
 import { ConsultingInvitation } from "@/components/consulting-invitation"
+import { EssayKeyTakeaways, EssayVisualBreak } from "@/essay-enhancements"
 import { ZoomableImage } from "@/components/zoomable-image"
-import { useEffect } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { articles, findPublishedArticle } from "./published-articles/data"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { ValueForValueCard } from "@/components/value-for-value"
+import {
+  ValueForValueCard,
+  ValueForValueInlineNote,
+  ValueForValueReaderBar,
+} from "@/components/value-for-value"
 
 type ContextualCta = {
   heading: string
@@ -178,11 +184,62 @@ export function PublishedArticlePage({
             />
           </header>
           <div className="published-article-reading">
-            <ArticleContents headings={article.headings} />
-            <div data-reading-content className="published-article-body essay-prose">
-              {article.blocks.map((block, index) => {
-                const key = `${block.type}-${index}`
-                if (block.type === "table")
+            {(() => {
+              const hasDeckHeading =
+                article.id === "en-core-hardware-wallet-detour" ||
+                article.id === "en-core-self-custody-harder"
+              const headingsForToc = hasDeckHeading
+                ? article.headings.slice(1)
+                : article.headings
+              const midpointTarget = Math.floor(article.blocks.length * 0.48)
+              const midpointHeadingIndex = article.blocks.findIndex(
+                (block, idx) =>
+                  block.type === "heading" &&
+                  idx >= midpointTarget &&
+                  !(hasDeckHeading && idx === 0)
+              )
+              const fallbackMidpointIndex =
+                midpointHeadingIndex !== -1
+                  ? midpointHeadingIndex
+                  : article.blocks.findIndex(
+                      (block, idx) =>
+                        block.type === "heading" && !(hasDeckHeading && idx === 0)
+                    )
+
+              return (
+                <>
+                  <ArticleContents headings={headingsForToc} />
+                  <EssayKeyTakeaways essayId={article.id} className="mb-10" />
+                  <div data-reading-content className="published-article-body essay-prose">
+                    {article.blocks.map((block, index) => {
+                      const key = `${block.type}-${index}`
+                      if (
+                        article.id === "en-core-self-custody-got-weird" &&
+                        index === 0 &&
+                        block.type === "paragraph"
+                      ) {
+                        return null
+                      }
+                      if (
+                        article.id === "en-core-self-custody-harder" &&
+                        index === 1 &&
+                        block.type === "divider"
+                      ) {
+                        return null
+                      }
+                      if (hasDeckHeading && index === 0 && block.type === "heading") {
+                        return (
+                          <p
+                            key={key}
+                            id={block.id ?? ""}
+                            className="essay-lead-deck"
+                            dangerouslySetInnerHTML={{
+                              __html: formatArticleHtml(block.html ?? ""),
+                            }}
+                          />
+                        )
+                      }
+                      if (block.type === "table")
                   return (
                     <div
                       key={key}
@@ -208,14 +265,32 @@ export function PublishedArticlePage({
                       )}
                     </figure>
                   )
-                if (block.type === "heading")
+                if (block.type === "heading") {
+                  let previousHeadingId = ""
+                  for (let i = index - 1; i >= 0; i--) {
+                    const prev = article.blocks[i]
+                    if (prev?.type === "heading" && !(hasDeckHeading && i === 0)) {
+                      previousHeadingId = prev.id ?? ""
+                      break
+                    }
+                  }
+                  const showMidpointNote = index === fallbackMidpointIndex
                   return (
-                    <EssaySectionHeading
-                      key={key}
-                      id={block.id ?? ""}
-                      html={block.html ?? ""}
-                    />
+                    <Fragment key={key}>
+                      {previousHeadingId ? (
+                        <EssayVisualBreak
+                          essayId={article.id}
+                          afterHeadingId={previousHeadingId}
+                        />
+                      ) : null}
+                      {showMidpointNote ? <ValueForValueInlineNote /> : null}
+                      <EssaySectionHeading
+                        id={block.id ?? ""}
+                        html={block.html ?? ""}
+                      />
+                    </Fragment>
                   )
+                }
                 if (block.type === "divider") return <hr key={key} />
                 if (block.type === "quote")
                   return (
@@ -259,6 +334,9 @@ export function PublishedArticlePage({
                 )
               })}
             </div>
+                </>
+              )
+            })()}
             <aside className="article-next-step">
               <h2>{cta.heading}</h2>
               <p>{cta.copy}</p>
@@ -297,7 +375,33 @@ export function PublishedArticlePage({
         </article>
       </main>
       <SiteFooter />
+      <ValueForValueReaderBar />
+      <PublishedArticleBackToTop />
     </div>
+  )
+}
+
+function PublishedArticleBackToTop() {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const sync = () => setVisible(window.scrollY > 640)
+    sync()
+    window.addEventListener("scroll", sync, { passive: true })
+    return () => window.removeEventListener("scroll", sync)
+  }, [])
+
+  if (!visible) return null
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Back to top"
+      className="fixed right-4 bottom-4 z-40 inline-flex size-11 items-center justify-center rounded-full border border-border/80 bg-background/92 text-foreground shadow-[0_14px_32px_rgba(33,26,20,0.14)] backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-card active:scale-[0.96] sm:right-6 sm:bottom-6 dark:bg-card/90"
+    >
+      <ArrowUp className="size-4" aria-hidden="true" />
+    </button>
   )
 }
 

@@ -71,7 +71,7 @@ export function ImageViewer({ images, startIndex, opener, onClose }: Gallery & {
         }}
         onPointerCancel={() => { gesture.current = null }}
       >
-        <img className="article-image-viewer__image" src={src} alt={alt} decoding="async" draggable={false} />
+        <img key={src} className="article-image-viewer__image" src={src} alt={alt} decoding="async" draggable={false} />
       </div>
       {multiple && <>
         <button type="button" className="article-image-viewer__previous" aria-label="Previous image" onClick={() => move(-1)}>

@@ -171,7 +171,7 @@ function sitemapXml(entries) {
 }
 
 function rssXml(entries) {
-  const items = entries.filter((entry) => entry.rss && entry.indexable).sort((a, b) => String(b.updatedAt ?? b.publishedAt ?? "").localeCompare(String(a.updatedAt ?? a.publishedAt ?? ""))).map((entry) => `<item><title>${escapeXml(entry.title)}</title><link>${escapeXml(absolute(entry.path))}</link><guid isPermaLink="true">${escapeXml(absolute(entry.path))}</guid><description>${escapeXml(entry.description)}</description>${entry.publishedAt ? `<pubDate>${new Date(`${entry.publishedAt}T12:00:00Z`).toUTCString()}</pubDate>` : ""}</item>`).join("")
+  const items = entries.filter((entry) => entry.rss && entry.indexable).sort((a, b) => String(b.updatedAt ?? b.publishedAt ?? "").localeCompare(String(a.updatedAt ?? a.publishedAt ?? ""))).map((entry) => `<item><title>${escapeXml(entry.title.replace(/\s+\|\s+BTC Pavao$/, ""))}</title><link>${escapeXml(absolute(entry.path))}</link><guid isPermaLink="true">${escapeXml(absolute(entry.path))}</guid><description>${escapeXml(entry.description)}</description>${entry.publishedAt ? `<pubDate>${new Date(`${entry.publishedAt}T12:00:00Z`).toUTCString()}</pubDate>` : ""}</item>`).join("")
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>BTC Pavao — Bitcoin Core Self-Custody &amp; Bitcoin Standard Advisory</title><link>${SITE_URL}/</link><description>Own Bitcoin without turning your life into a hardware project. First-principles Bitcoin Core self-custody education and practical Bitcoin Standard advisory.</description><language>en</language>${items}</channel></rss>\n`
 }
 

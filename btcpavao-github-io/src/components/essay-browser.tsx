@@ -6,6 +6,9 @@ import { matchesEssay } from "@/essay-search"
 const essays = contentRegistry.filter(entry => entry.status === "published" && entry.locale === "en" && entry.section === "core-research")
   .sort((a, b) => a.order - b.order)
 
+const cleanEssayTitle = (title: string) =>
+  title.replace(/\s+\|\s+BTC Pavao$/, "")
+
 export function EssayBrowser() {
   const [query, setQuery] = useState("")
   const [bodies, setBodies] = useState<Record<string, string> | null>(null)
@@ -41,7 +44,7 @@ export function EssayBrowser() {
       {results.map(essay => <a className="essay-card" href={essay.path} key={essay.id}>
         {essay.heroImage && <img src={essay.heroImage} alt="" width={essay.imageWidth} height={essay.imageHeight} loading="lazy" decoding="async" />}
         <div className="essay-card__copy">
-          <h3>{essay.title}</h3>
+          <h3>{cleanEssayTitle(essay.title)}</h3>
           <p>{essay.description}</p>
         </div>
       </a>)}
