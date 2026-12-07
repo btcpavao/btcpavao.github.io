@@ -222,7 +222,7 @@ export function ValueForValueReaderBar({
   return (
     <div
       ref={containerRef}
-      className={`v4v-reader-bar ${showPill || open ? "v4v-reader-bar--visible" : ""}`.trim()}
+      className={`v4v-reader-bar ${isCourse ? "v4v-reader-bar--right" : ""} ${showPill || open ? "v4v-reader-bar--visible" : ""}`.trim()}
       aria-hidden={!showPill && !open}
     >
       {open && (
