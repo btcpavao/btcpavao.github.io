@@ -9,12 +9,19 @@ import {
   validatedV41Completions,
   validatedV4Completions,
 } from "@/curriculum-progress-migration"
+import {
+  decodeCurriculumSyncCode,
+  mergeCurriculumSyncState,
+  type DecodedCurriculumSyncState,
+} from "@/curriculum-progress-sync"
 import { CurriculumOverview } from "@/components/curriculum-overview"
 import { CurriculumLesson } from "@/components/curriculum-lesson"
 import {
   canCompleteLesson,
+  checklistKey,
   effectiveCompletions,
   nextRequiredEntry,
+  readingKey,
   resumeEntry,
 } from "@/curriculum-learning"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -373,6 +380,7 @@ export function BitcoinCoreCurriculumEnPage() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [copiedLink, setCopiedLink] = useState(false)
+  const [syncNotice, setSyncNotice] = useState<string | null>(null)
   const [lastAvailableSlug, setLastAvailableSlug] = useState<string | null>(
     null
   )
@@ -485,6 +493,94 @@ export function BitcoinCoreCurriculumEnPage() {
     if (storageReady) writeStoredSet(CHECKLIST_STORAGE_KEY, checklistItems)
   }, [checklistItems, storageReady])
 
+  function applyImportedProgress(
+    decoded: DecodedCurriculumSyncState,
+    mode: "merge" | "replace"
+  ) {
+    const nextState =
+      mode === "merge"
+        ? mergeCurriculumSyncState(
+            {
+              completionMarks,
+              checklistItems,
+              lastAvailableSlug,
+              imagesSelected,
+            },
+            decoded
+          )
+        : decoded
+    setCompletedLessons(nextState.completionMarks)
+    setChecklistItems(nextState.checklistItems)
+    setLastAvailableSlug(nextState.lastAvailableSlug)
+    try {
+      if (nextState.lastAvailableSlug) {
+        localStorage.setItem(LAST_LESSON_STORAGE_KEY, nextState.lastAvailableSlug)
+      } else {
+        localStorage.removeItem(LAST_LESSON_STORAGE_KEY)
+      }
+    } catch {
+      // Optional metadata persistence.
+    }
+    if (nextState.imagesSelected !== imagesSelected) {
+      selectSetup(nextState.imagesSelected)
+    }
+    setSyncNotice(
+      mode === "merge"
+        ? "Progress imported and merged into this browser."
+        : "Browser progress replaced from sync link."
+    )
+  }
+
+  useEffect(() => {
+    if (!storageReady) return
+    const consumeSyncParam = () => {
+      const url = new URL(window.location.href)
+      const syncToken = url.searchParams.get("sync")
+      if (!syncToken) return
+      const decoded = decodeCurriculumSyncCode(
+        curriculumLessons.map((entry) => entry.lesson),
+        syncToken
+      )
+      url.searchParams.delete("sync")
+      if (decoded?.imagesSelected) url.searchParams.set("setup", "vault-node")
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${url.pathname}${url.search}${url.hash}`
+      )
+      if (!decoded) return
+      setCompletedLessons((currentMarks) => {
+        const merged = mergeCurriculumSyncState(
+          {
+            completionMarks: currentMarks,
+            checklistItems: readStoredSet(CHECKLIST_STORAGE_KEY),
+            lastAvailableSlug,
+            imagesSelected,
+          },
+          decoded
+        )
+        setChecklistItems(merged.checklistItems)
+        setLastAvailableSlug(merged.lastAvailableSlug)
+        try {
+          if (merged.lastAvailableSlug) {
+            localStorage.setItem(
+              LAST_LESSON_STORAGE_KEY,
+              merged.lastAvailableSlug
+            )
+          }
+        } catch {
+          // Optional metadata persistence.
+        }
+        if (merged.imagesSelected) setImagesSelected(true)
+        setSyncNotice("Progress imported to this browser.")
+        return merged.completionMarks
+      })
+    }
+    consumeSyncParam()
+    window.addEventListener("popstate", consumeSyncParam)
+    return () => window.removeEventListener("popstate", consumeSyncParam)
+  }, [storageReady, imagesSelected, lastAvailableSlug])
+
   useEffect(() => {
     if (!activeEntry) return
     document.title = `${activeEntry.lesson.title} | BTC Pavao`
@@ -502,6 +598,14 @@ export function BitcoinCoreCurriculumEnPage() {
     }, 0)
     return () => window.clearTimeout(rememberTimer)
   }, [activeEntry])
+
+  useEffect(() => {
+    const closeOnDesktop = () => {
+      if (window.innerWidth >= 1024) setMobileOutlineOpen(false)
+    }
+    window.addEventListener("resize", closeOnDesktop)
+    return () => window.removeEventListener("resize", closeOnDesktop)
+  }, [])
 
   useEffect(() => {
     if (!mobileOutlineOpen) return
@@ -541,19 +645,33 @@ export function BitcoinCoreCurriculumEnPage() {
     }
   }, [mobileOutlineOpen])
 
-  function openLesson(lesson: PlayerLesson, replace = false) {
-    const url = `${window.location.pathname}${window.location.search}#lesson/${encodeURIComponent(lesson.slug)}`
-    window.history[replace ? "replaceState" : "pushState"]({}, "", url)
+  function openLesson(
+    lesson: PlayerLesson,
+    replace = false,
+    setupVaultNode?: boolean
+  ) {
+    const nextUrl = new URL(window.location.href)
+    if (setupVaultNode !== undefined) {
+      if (setupVaultNode) nextUrl.searchParams.set("setup", "vault-node")
+      else nextUrl.searchParams.delete("setup")
+      setImagesSelected(setupVaultNode)
+    }
+    nextUrl.hash = `#lesson/${encodeURIComponent(lesson.slug)}`
+    window.history[replace ? "replaceState" : "pushState"](
+      {},
+      "",
+      `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`
+    )
     setActiveSlug(lesson.slug)
     setMobileOutlineOpen(false)
   }
 
-  function showOverview() {
-    window.history.pushState(
-      {},
-      "",
-      `${window.location.pathname}${window.location.search}`
-    )
+  function showOverview(preserveQuery = false) {
+    const nextUrl = new URL(window.location.href)
+    if (!preserveQuery) nextUrl.searchParams.delete("q")
+    nextUrl.hash = ""
+    window.history.pushState({}, "", `${nextUrl.pathname}${nextUrl.search}`)
+    window.dispatchEvent(new PopStateEvent("popstate"))
     setActiveSlug(null)
     setMobileOutlineOpen(false)
     document.title =
@@ -635,7 +753,7 @@ export function BitcoinCoreCurriculumEnPage() {
           <button
             type="button"
             className="course-header-title"
-            onClick={showOverview}
+            onClick={() => showOverview(false)}
           >
             Bitcoin self-custody
           </button>
@@ -645,7 +763,7 @@ export function BitcoinCoreCurriculumEnPage() {
                 type="button"
                 className="course-search-shortcut"
                 onClick={() => {
-                  showOverview()
+                  showOverview(true)
                   window.setTimeout(
                     () => document.getElementById("curriculum-search")?.focus(),
                     0
@@ -668,6 +786,18 @@ export function BitcoinCoreCurriculumEnPage() {
       </div>
 
       <main id="curriculum-content">
+        {syncNotice && (
+          <aside className="course-sync-banner" role="status">
+            <p>{syncNotice}</p>
+            <button
+              type="button"
+              className="course-copy-link"
+              onClick={() => setSyncNotice(null)}
+            >
+              Dismiss
+            </button>
+          </aside>
+        )}
         {activeEntry && activeLesson ? (
           <div
             className={`course-player ${sidebarOpen ? "" : "course-player--sidebar-hidden"}`}
@@ -680,8 +810,8 @@ export function BitcoinCoreCurriculumEnPage() {
               <PhaseNavigator
                 activeLesson={activeLesson}
                 completedLessons={completedLessons}
-                onSelectLesson={openLesson}
-                onOverview={showOverview}
+                onSelectLesson={(lesson) => openLesson(lesson)}
+                onOverview={() => showOverview(false)}
               />
             </aside>
 
@@ -705,7 +835,7 @@ export function BitcoinCoreCurriculumEnPage() {
                 language="en"
                 completedLessons={completedLessons}
                 lessons={curriculumLessons.map((entry) => entry.lesson)}
-                onSelectLesson={openLesson}
+                onSelectLesson={(lesson) => openLesson(lesson)}
                 lesson={activeLesson}
                 phase={activeEntry.phase}
                 lessonNumber={activeEntry.lessonNumber}
@@ -716,21 +846,60 @@ export function BitcoinCoreCurriculumEnPage() {
                 onCopyCode={copyCode}
                 onCopyLink={copyLessonLink}
                 copiedLink={copiedLink}
-                onToggleComplete={() =>
-                  setCompletedLessons((current) => {
-                    const next = new Set(current)
-                    if (next.has(activeLesson.id)) next.delete(activeLesson.id)
-                    else if (
-                      canCompleteLesson(
-                        activeLesson,
-                        checklistItems,
-                        completedLessons
-                      )
+                onToggleComplete={() => {
+                  const isFullReading =
+                    (activeLesson.kind ?? "reading") === "reading" &&
+                    !activeLesson.guidedSteps?.length
+                  if (completedLessons.has(activeLesson.id)) {
+                    setCompletedLessons((current) => {
+                      const next = new Set(current)
+                      next.delete(activeLesson.id)
+                      return next
+                    })
+                    return
+                  }
+                  if (isFullReading) {
+                    const prereqsMet = (activeLesson.prerequisites ?? []).every(
+                      (id) => completedLessons.has(id)
                     )
+                    const checksMet = (activeLesson.checklist ?? []).every(
+                      (_, index) =>
+                        checklistItems.has(checklistKey(activeLesson.id, index))
+                    )
+                    if (
+                      !isAvailableLesson(activeLesson) ||
+                      !prereqsMet ||
+                      !checksMet
+                    )
+                      return
+                    setChecklistItems((current) => {
+                      const next = new Set(current)
+                      ;(activeLesson.explanation ?? []).forEach((_, index) => {
+                        next.add(readingKey(activeLesson.id, index))
+                      })
+                      return next
+                    })
+                    setCompletedLessons((current) => {
+                      const next = new Set(current)
                       next.add(activeLesson.id)
-                    return next
-                  })
-                }
+                      return next
+                    })
+                    return
+                  }
+                  if (
+                    canCompleteLesson(
+                      activeLesson,
+                      checklistItems,
+                      completedLessons
+                    )
+                  ) {
+                    setCompletedLessons((current) => {
+                      const next = new Set(current)
+                      next.add(activeLesson.id)
+                      return next
+                    })
+                  }
+                }}
               />
 
               {nextEntry && !isAvailableLesson(nextEntry.lesson) ? (
@@ -788,6 +957,31 @@ export function BitcoinCoreCurriculumEnPage() {
                       <ArrowRight aria-hidden="true" />
                     </button>
                   </section>
+                )}
+              {!activeLesson.optional &&
+                completedLessons.has(activeLesson.id) &&
+                curriculumLessons[activeIndex + 1]?.lesson.optional &&
+                isAvailableLesson(curriculumLessons[activeIndex + 1].lesson) && (
+                  <aside className="course-detour-notice">
+                    <p>
+                      Optional detour before{" "}
+                      {nextEntry
+                        ? `${nextEntry.lessonNumber} (${nextEntry.lesson.title})`
+                        : "the next step"}
+                      :
+                    </p>
+                    <button
+                      type="button"
+                      className="course-copy-link"
+                      onClick={() =>
+                        openLesson(curriculumLessons[activeIndex + 1].lesson)
+                      }
+                    >
+                      {curriculumLessons[activeIndex + 1].lesson.title} (Lesson{" "}
+                      {curriculumLessons[activeIndex + 1].lessonNumber})
+                      <ArrowRight aria-hidden="true" />
+                    </button>
+                  </aside>
                 )}
               <nav
                 className="course-prev-next"
@@ -855,8 +1049,8 @@ export function BitcoinCoreCurriculumEnPage() {
               <PhaseNavigator
                 activeLesson={activeLesson}
                 completedLessons={completedLessons}
-                onSelectLesson={openLesson}
-                onOverview={showOverview}
+                onSelectLesson={(lesson) => openLesson(lesson)}
+                onOverview={() => showOverview(false)}
                 mobile
               />
             </aside>
@@ -883,10 +1077,19 @@ export function BitcoinCoreCurriculumEnPage() {
                 ) ?? phase.lessons[0]
               if (first) openLesson(first)
             }}
-            onSelectLesson={openLesson}
+            onSelectLesson={(lesson, setupVaultNode) =>
+              openLesson(lesson, false, setupVaultNode)
+            }
             hasRetainedProgress={
               retainedSnapshot.size > 0 || retainedV41Snapshot.size > 0
             }
+            syncState={{
+              completionMarks,
+              checklistItems,
+              lastAvailableSlug,
+              imagesSelected,
+            }}
+            onImportProgress={applyImportedProgress}
             onReset={resetProgress}
           />
         )}

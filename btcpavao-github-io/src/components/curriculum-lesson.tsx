@@ -34,7 +34,6 @@ import {
   canCompleteLesson,
   checklistKey,
   requiredChecks,
-  readingKey,
   stepKey,
 } from "@/curriculum-learning"
 
@@ -323,7 +322,7 @@ function GuidedExercise({
         <p>{step.expectedResult}</p>
       </div>
       {step.help && (
-        <details className="course-lesson-details">
+        <details key={step.id} className="course-lesson-details">
           <summary>
             <SectionIcon topic="review" />
             {t.help}
@@ -399,74 +398,22 @@ function GuidedExercise({
   )
 }
 
-function ReadingExercise({
+function ReadingSection({
   lesson,
-  checkedItems,
-  setCheckedItems,
 }: {
   lesson: PlayerLesson
-  checkedItems: Set<string>
-  setCheckedItems: Dispatch<SetStateAction<Set<string>>>
 }) {
-  const paragraphs = lesson.explanation ?? [lesson.summary]
-  const firstMissing = paragraphs.findIndex(
-    (_, i) => !checkedItems.has(readingKey(lesson.id, i))
-  )
-  const [index, setIndex] = useState(firstMissing < 0 ? 0 : firstMissing)
-  const paragraph = paragraphs[index]
-  const confirmed = checkedItems.has(readingKey(lesson.id, index))
-  function advance() {
-    setCheckedItems((current) =>
-      new Set(current).add(readingKey(lesson.id, index))
-    )
-    if (index < paragraphs.length - 1) setIndex(index + 1)
-  }
+  const paragraphs = lesson.explanation?.length
+    ? lesson.explanation
+    : [lesson.summary]
   return (
     <section
-      className="course-reading course-reading--paged"
-      aria-label="Guided reading"
+      className="course-reading course-reading--full"
+      aria-label="Lesson reading"
     >
-      <div className="course-guided__position">
-        <span className="learning-heading">
-          <SectionIcon topic="reading" />
-          <span>Read and understand</span>
-        </span>
-        <span>
-          {index + 1} of {paragraphs.length}
-        </span>
-      </div>
-      <div aria-live="polite" aria-atomic="true">
-        <p>{paragraph}</p>
-      </div>
-      <div className="course-guided__actions">
-        {index > 0 && (
-          <button
-            className="course-action course-action--secondary"
-            type="button"
-            onClick={() => setIndex(index - 1)}
-          >
-            <ArrowLeft aria-hidden="true" />
-            Previous
-          </button>
-        )}
-        {index < paragraphs.length - 1 || !confirmed ? (
-          <button
-            className="course-action course-action--primary"
-            type="button"
-            onClick={advance}
-          >
-            {index < paragraphs.length - 1
-              ? "Continue reading"
-              : "Confirm reading"}
-            <ArrowRight aria-hidden="true" />
-          </button>
-        ) : (
-          <span className="course-guided__confirmed">
-            <CheckCircle2 aria-hidden="true" />
-            Reading confirmed
-          </span>
-        )}
-      </div>
+      {paragraphs.map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
     </section>
   )
 }
@@ -515,19 +462,21 @@ export function CurriculumLesson({
   const available =
     lesson.status === "published" &&
     ["verified", "source-reviewed"].includes(lesson.verification)
-  const canComplete = canCompleteLesson(
-    lesson,
-    checklistItems,
-    completedLessons
-  )
   const kind = lesson.kind ?? "reading"
+  const isFullReading = kind === "reading" && !lesson.guidedSteps?.length
   const missing = (lesson.prerequisites ?? [])
     .filter((id) => !completedLessons.has(id))
     .map((id) => lessons.find((l) => l.id === id))
     .filter((l): l is PlayerLesson => Boolean(l))
-  const allChecks = requiredChecks(lesson).every((key) =>
-    checklistItems.has(key)
+  const readingChecklistComplete = (lesson.checklist ?? []).every((_, index) =>
+    checklistItems.has(checklistKey(lesson.id, index))
   )
+  const allChecks = isFullReading
+    ? readingChecklistComplete
+    : requiredChecks(lesson).every((key) => checklistItems.has(key))
+  const canComplete = isFullReading
+    ? available && missing.length === 0 && readingChecklistComplete
+    : canCompleteLesson(lesson, checklistItems, completedLessons)
   const paragraphs = lesson.explanation?.length
     ? lesson.explanation
     : [lesson.summary]
@@ -633,14 +582,9 @@ export function CurriculumLesson({
           onCopyCode={onCopyCode}
         />
       ) : kind === "reading" ? (
-        <ReadingExercise
-          key={lesson.id}
-          lesson={lesson}
-          checkedItems={checklistItems}
-          setCheckedItems={setChecklistItems}
-        />
+        <ReadingSection key={lesson.id} lesson={lesson} />
       ) : (
-        <section className="course-reading">
+        <section className="course-reading course-reading--full">
           {paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -651,6 +595,22 @@ export function CurriculumLesson({
       )}
       {lesson.widget === "backup-media" && <BackupMediaExplorer />}
       {lesson.widget === "gpg-layers" && <GpgLayerExplorer key={lesson.id} />}
+      {lesson.counterargument && (
+        <aside
+          className="course-counterargument"
+          aria-label="Strongest objection and response"
+        >
+          <p className="course-counterargument__kicker">
+            Hostile review · Strongest objection
+          </p>
+          <blockquote className="course-counterargument__objection">
+            “{lesson.counterargument.objection}”
+          </blockquote>
+          <p className="course-counterargument__response">
+            {lesson.counterargument.response}
+          </p>
+        </aside>
+      )}
       {lesson.warnings?.map((p) => (
         <aside className="course-guided__warning" key={p}>
           <AlertTriangle aria-hidden="true" />
@@ -877,13 +837,15 @@ export function CurriculumLesson({
           <strong>
             {!available
               ? t.unavailable
-              : !allChecks
-                ? t.remaining
-                : completed
-                  ? t.completed
-                  : missing.length
-                    ? t.prerequisites
-                    : t[kind]}
+              : isFullReading && !readingChecklistComplete
+                ? "Complete the understanding check above before marking this lesson as read."
+                : !allChecks
+                  ? t.remaining
+                  : completed
+                    ? t.completed
+                    : missing.length
+                      ? t.prerequisites
+                      : t[kind]}
           </strong>
           <p>{t.saved}</p>
         </div>

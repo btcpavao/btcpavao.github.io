@@ -68,6 +68,12 @@ export const trustLesson = lesson({
   checklist: [
     "I can name one trust assumption, one check and the limit of that check.",
   ],
+  counterargument: {
+    objection:
+      "Bitcoin is open-source software you can verify yourself, so calling self-custody a trust problem makes it sound no different from trusting a bank.",
+    response:
+      "Open code removes institutional custody of your keys, not every layer of trust. You still rely on the hardware chips you cannot destructively inspect, the compiler and OS binaries that built your tools, and your own discipline when checking hashes or storing passphrases. Naming those remaining trust points lets you bound them instead of pretending they are zero.",
+  },
   takeaway: "Minimize unnecessary trust and make remaining trust visible.",
 })
 

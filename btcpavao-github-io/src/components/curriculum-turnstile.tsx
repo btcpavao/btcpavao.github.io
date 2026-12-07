@@ -58,25 +58,31 @@ export function CurriculumTurnstile({
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let cancelled = false,
+      frame = 0,
       widget: string | undefined,
       api: Turnstile | undefined
     void loadTurnstile()
       .then((instance) => {
         if (cancelled || !container.current) return
-        api = instance
-        widget = api.render(container.current, {
-          sitekey: siteKey,
-          action: "ask_pavao",
-          size: container.current.clientWidth < 300 ? "compact" : "flexible",
-          callback: (token) => {
-            onToken(token)
-            setError(false)
-          },
-          "expired-callback": () => onToken(""),
-          "error-callback": () => {
-            onToken("")
-            setError(true)
-          },
+        frame = window.requestAnimationFrame(() => {
+          const element = container.current
+          if (cancelled || !element) return
+          element.replaceChildren()
+          api = instance
+          widget = api.render(element, {
+            sitekey: siteKey,
+            action: "ask_pavao",
+            size: element.clientWidth < 300 ? "compact" : "flexible",
+            callback: (token) => {
+              onToken(token)
+              setError(false)
+            },
+            "expired-callback": () => onToken(""),
+            "error-callback": () => {
+              onToken("")
+              setError(true)
+            },
+          })
         })
       })
       .catch(() => {
@@ -84,6 +90,7 @@ export function CurriculumTurnstile({
       })
     return () => {
       cancelled = true
+      if (frame) window.cancelAnimationFrame(frame)
       if (widget !== undefined) api?.remove(widget)
     }
   }, [siteKey, onToken, reset, attempt])

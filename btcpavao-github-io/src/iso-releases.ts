@@ -44,6 +44,14 @@ export const nodeRc3Build = {
   proofUrl: repo + "/actions/runs/44714236174/job/136224300463",
 } as const
 
+// RC4 screenshot evidence recorded in docs/debian-images/screenshots-2026-11-26.json.
+export const nodeRc4Build = {
+  tag: "v0.1.0-rc.4",
+  repo,
+  isoName: "bitcoin-core-node-v0.1.0-rc.4-core32.1-amd64.iso",
+  sha256: "b25093180bb9b8f57adf2163634be3473fbc0f5163e9fcb05008651f2e0f6da7",
+} as const
+
 const nodeTag = "v0.1.0-rc.5"
 const nodeReleaseRevision = nodeTag
 const nodeAssets = `${repo}/releases/download/${nodeTag}/`

@@ -11,7 +11,19 @@ export function PracticeFigures({ slug, step }: { slug: string; step?: string })
     <div className="practice-figures">
       {captures.map(({ src, fullSrc, alt, caption, context, width, height }) => (
         <figure key={src} className="practice-capture">
-          <ZoomableImage src={src} fullSrc={fullSrc} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+          <ZoomableImage
+            src={src}
+            fullSrc={fullSrc}
+            alt={alt}
+            width={width}
+            height={height}
+            style={{
+              aspectRatio: `${width} / ${height}`,
+              maxWidth: `min(100%, ${width}px)`,
+            }}
+            loading="lazy"
+            decoding="async"
+          />
           <figcaption>
             <span className="practice-capture__context">{context}</span>
             <span>{caption}</span>
@@ -67,6 +79,9 @@ export function PracticeSetupChoice({ images, onChange }: { images: boolean; onC
         <label><input type="radio" name="practice-setup" checked={!images} onChange={() => onChange(false)} />Bitcoin Core on Debian</label>
         <label><input type="radio" name="practice-setup" checked={images} onChange={() => onChange(true)} />Vault &amp; Node</label>
       </div>
+      <p>
+        Reference commands and the downloadable Regtest lab target Bitcoin Core 31.1+; Vault v0.9.0 and Node interface captures run Bitcoin Core 32.1.
+      </p>
       {images && <p>Browse the examples with <strong>Next example</strong>. Confirm a result after you reproduce it on your own practice setup.</p>}
     </fieldset>
   )

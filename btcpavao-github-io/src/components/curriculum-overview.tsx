@@ -8,6 +8,11 @@ import {
 import { CustodyArchitecture } from "@/components/custody-architecture"
 import { CUSTODY_CONTENT_UPDATED } from "@/bitcoin-core-curriculum-player-en-data"
 import { ArrowRight, RefreshCcw } from "lucide-react"
+import { CurriculumProgressSync } from "@/components/curriculum-progress-sync"
+import type {
+  CurriculumSyncState,
+  DecodedCurriculumSyncState,
+} from "@/curriculum-progress-sync"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import {
   curriculumMilestones,
@@ -37,6 +42,8 @@ export function CurriculumOverview({
   onSelectPhase,
   onSelectLesson,
   hasRetainedProgress,
+  syncState,
+  onImportProgress,
   onReset,
 }: {
   language: "en" | "hr"
@@ -50,8 +57,13 @@ export function CurriculumOverview({
   continueEntry: Entry | null
   returning: boolean
   onSelectPhase: (phase: CurriculumPhase) => void
-  onSelectLesson: (lesson: PlayerLesson) => void
+  onSelectLesson: (lesson: PlayerLesson, setupVaultNode?: boolean) => void
   hasRetainedProgress: boolean
+  syncState?: CurriculumSyncState
+  onImportProgress?: (
+    decoded: DecodedCurriculumSyncState,
+    mode: "merge" | "replace"
+  ) => void
   onReset: () => void
 }) {
   const tr = (en: string, hr: string) => (language === "en" ? en : hr)
@@ -68,7 +80,7 @@ export function CurriculumOverview({
   ).length
   return (
     <div className="course-overview--focused">
-      <CurriculumSearch entries={entries}>
+      <CurriculumSearch entries={entries} onSelectLesson={onSelectLesson}>
         <section className="course-hero" aria-labelledby="course-title">
           <div className="course-hero__copy">
             <div className="course-eyebrow">
@@ -144,6 +156,13 @@ export function CurriculumOverview({
                 and practical checks. Earlier confirmations remain saved; new
                 skills need their own results.
               </p>
+            )}
+            {language === "en" && syncState && onImportProgress && (
+              <CurriculumProgressSync
+                lessons={entries.map((entry) => entry.lesson)}
+                state={syncState}
+                onImport={onImportProgress}
+              />
             )}
             {returning && (
               <button type="button" className="course-reset" onClick={onReset}>
@@ -318,7 +337,7 @@ export function CurriculumOverview({
             <p>
               {referenceVersion} · {tr("Curriculum", "Kurikulum")} v{version}.{" "}
               {tr(
-                "Review scope and source links are listed in each lesson. A content update does not imply that every operating-system combination has been tested. Lesson times separate hands-on work from time spent waiting for synchronization or confirmations.",
+                "Baseline procedures and the Regtest lab pin Bitcoin Core 31.1, while current Vault v0.9.0 and Node interface captures run Bitcoin Core 32.1. Review scope and source links are listed in each lesson. A content update does not imply that every operating-system combination has been tested. Lesson times separate hands-on work from time spent waiting for synchronization or confirmations.",
                 "Opseg pregleda i izvori navedeni su u svakoj lekciji. Dorada sadržaja ne znači da je svaka kombinacija sustava praktično provjerena. Aktivan rad i čekanje sinkronizacije ili potvrda odvojeni su."
               )}
             </p>

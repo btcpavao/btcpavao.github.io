@@ -71,7 +71,7 @@ export const retiredLessonSlugs = {
     "regular-tests-and-annual-recovery-drill",
   "inheritance-i-drugi-ljudi": "inheritance-and-other-people",
   "zasto-i-kada-ne-multisig": "why-multisig-and-when-not-to-use-it",
-  "2-of-3-na-signetu": "2-of-3-on-signet",
+  "2-of-3-na-signetu": "2-of-3-on-regtest",
   "kljucevi-nisu-cijeli-multisig-recovery":
     "keys-are-not-the-whole-multisig-recovery",
   "failure-simulacije": "failure-simulations",

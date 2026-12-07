@@ -42,27 +42,51 @@ export function ValueForValueRail({
 }: ValueForValueProps) {
   const labels = copy[language]
   const [cardVisible, setCardVisible] = useState(false)
+  const [heroVisible, setHeroVisible] = useState(false)
+  const [compactViewport, setCompactViewport] = useState(false)
 
   useEffect(() => {
+    const media = window.matchMedia("(max-width: 79.9375rem)")
+    const syncMedia = () => setCompactViewport(media.matches)
+    syncMedia()
+    media.addEventListener("change", syncMedia)
+
+    const observers: IntersectionObserver[] = []
     const card = document.querySelector(".value-for-value-card")
-    if (!card) return
+    if (card) {
+      const cardObserver = new IntersectionObserver(
+        ([entry]) => setCardVisible(entry.isIntersecting),
+        { threshold: 0.12 }
+      )
+      cardObserver.observe(card)
+      observers.push(cardObserver)
+    }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setCardVisible(entry.isIntersecting),
-      { threshold: 0.12 }
-    )
-    observer.observe(card)
+    const hero = persistent ? document.querySelector(".course-hero") : null
+    if (hero) {
+      const heroObserver = new IntersectionObserver(
+        ([entry]) => setHeroVisible(entry.isIntersecting),
+        { threshold: 0.15 }
+      )
+      heroObserver.observe(hero)
+      observers.push(heroObserver)
+    }
 
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      media.removeEventListener("change", syncMedia)
+      for (const observer of observers) observer.disconnect()
+    }
+  }, [persistent])
+
+  const suppressed = cardVisible || (persistent && compactViewport && heroVisible)
 
   return (
     <aside
       className={`value-for-value-rail ${
         persistent ? "value-for-value-rail--persistent" : ""
-      } ${cardVisible ? "value-for-value-rail--suppressed" : ""}`.trim()}
+      } ${suppressed ? "value-for-value-rail--suppressed" : ""}`.trim()}
       aria-label={labels.railLabel}
-      aria-hidden={cardVisible}
+      aria-hidden={suppressed}
     >
       <a
         href={OPENNODE_CHECKOUT_URL}
@@ -70,7 +94,7 @@ export function ValueForValueRail({
         rel="noopener noreferrer"
         className="value-for-value-rail__link"
         aria-label={`${labels.railLabel} — value for value`}
-        tabIndex={cardVisible ? -1 : undefined}
+        tabIndex={suppressed ? -1 : undefined}
       >
         <span className="value-for-value-rail__icon" aria-hidden="true">
           <Zap />

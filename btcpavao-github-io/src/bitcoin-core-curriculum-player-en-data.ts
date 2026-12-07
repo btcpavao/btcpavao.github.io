@@ -21,6 +21,7 @@ export const CUSTODY_CONTENT_UPDATED = "2026-10-16"
 export const legacyEnglishLessonSlugAliases: Record<string, string> = {
   "optional-veracrypt": "optional-gpg-layers",
   "optional-physical-dice-passphrase": "generate-passphrase",
+  "2-of-3-on-signet": "2-of-3-on-regtest",
   "sto-self-custody-stvarno-znaci": "what-self-custody-really-means",
   "threat-model-prije-alata": "threat-model-before-tools",
   "sigurnost-je-proces": "security-is-a-process",
@@ -74,7 +75,7 @@ export const legacyEnglishLessonSlugAliases: Record<string, string> = {
     "document-the-procedure-without-exposing-secrets",
   "inheritance-i-drugi-ljudi": "inheritance-and-other-people",
   "zasto-i-kada-ne-multisig": "why-multisig-and-when-not-to-use-it",
-  "2-of-3-na-signetu": "2-of-3-on-signet",
+  "2-of-3-na-signetu": "2-of-3-on-regtest",
   "kljucevi-nisu-cijeli-multisig-recovery":
     "keys-are-not-the-whole-multisig-recovery",
   "failure-simulacije": "failure-simulations",
@@ -124,6 +125,11 @@ export type LessonCallout = {
   url?: string
 }
 
+export type LessonCounterargument = {
+  objection: string
+  response: string
+}
+
 export type PlayerLesson = Omit<CurriculumLesson, "status"> &
   LearningRequirements & {
     status: CurriculumStatus
@@ -142,6 +148,7 @@ export type PlayerLesson = Omit<CurriculumLesson, "status"> &
     practicalReview?: { date: string; scope: string }
     reviewNote?: string
     explanation?: string[]
+    counterargument?: LessonCounterargument
     walkthrough?: {
       title: string
       intro?: string

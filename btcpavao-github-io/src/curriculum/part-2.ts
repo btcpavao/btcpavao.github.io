@@ -408,8 +408,8 @@ export const part2Lessons: PlayerLesson[] = [
     contentUpdated: "2026-09-14",
     chapter: "Prepare Debian and Core",
     sourceReviewed: "2026-09-14",
-    why: "Verify the download and identify the people whose release signatures you trust.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "A SHA-256 hash only proves the file matches a manifest; verifying builder PGP signatures ties that manifest to the people whose release keys you actually chose to trust.",
+    risk: "Skipping signature verification lets an attacker swap both the binary and the checksum file on a spoofed page, handing your wallet keys to compromised software on first launch.",
     takeaway:
       "A checksum matches file bytes; a valid signature ties the manifest to a key. Establishing whose key it is requires a separate identity check.",
   },
@@ -461,8 +461,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Learn the whole payment and recovery process before risking real bitcoin.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Muscle memory built under zero financial stakes lets you make and diagnose mistakes before real savings are on the line.",
+    risk: "Skipping straight to mainnet turns your first typo, missing backup, or fee misread into an irreversible financial loss.",
     takeaway:
       "Test coins let you rehearse the real workflow while keeping mistakes away from your savings.",
     prerequisites: ["signet-install-verify"],
@@ -508,8 +508,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Recognize Signet and mainnet before creating a wallet or sending a payment.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Bitcoin Core uses distinct data directories and address prefixes per network, so verifying the active chain keeps practice and savings cleanly separated.",
+    risk: "Running commands against the wrong network directory can fund a mainnet wallet with real money while you think you are still practicing on Signet.",
     takeaway:
       "The selected network determines which coins and addresses Core is using. Separate training wallets from every real-money wallet.",
     prerequisites: ["signet-why"],
@@ -698,8 +698,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Create the named test wallet and check that it can hold signing keys.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Named descriptor wallets keep test experiments explicit instead of hiding keys inside an anonymous default directory.",
+    risk: "Leaving wallets unnamed or reusing the same generic name across sessions makes it easy to back up or delete the wrong file later.",
     takeaway:
       "A wallet name identifies a local file collection; a receiving address identifies where a Bitcoin payment can be sent.",
   },
@@ -1031,8 +1031,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Save a new backup after encryption and record its password separately.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Encrypting a Core wallet replaces its active key-generation seed, so the post-encryption snapshot is the first backup that covers future addresses.",
+    risk: "Keeping only a pre-encryption backup leaves you unable to recover coins sent to addresses generated after you encrypted the wallet.",
     takeaway:
       "First-time encryption changes the active key-generation roots. Save a fresh backup and preserve its passphrase separately.",
   },
@@ -1132,8 +1132,8 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Operate one Core wallet",
     sourceReviewed: "2026-09-14",
-    why: "Recognize the amount received, the payment, the fee and any money returned as change.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Reading inputs, recipient outputs, change addresses, and fee rates in Core builds the habit that later protects you from blind signing.",
+    risk: "Confirming a send without checking the change output and total fee can pay an unintended destination or burn far more sats than expected.",
     takeaway:
       "Receiving, reviewing and sending are separate checks. Verify the address, amount and fee before authorizing a payment.",
   },
@@ -1299,8 +1299,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Check that the restored wallet recognizes the address and payment you recorded.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "A backup file sitting on a USB stick is only an assumption until a fresh Core instance actually loads it and displays your recorded history.",
+    risk: "Assuming a copied file works without restoring it can hide a corrupt snapshot, wrong filename, or unreadable medium until your working computer dies.",
     takeaway:
       "Restoring a file should reproduce recorded wallet information. A later payment must also prove that the recovered keys can sign.",
   },
@@ -1370,8 +1370,8 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Operate one Core wallet",
     sourceReviewed: "2026-09-14",
-    why: "Send a confirmed test payment using only the wallet restored from backup.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Seeing a balance after restore only proves the public records loaded; signing and broadcasting a payment proves you hold both the working file and the real passphrase.",
+    risk: "Stopping after the wallet opens can leave a wrong passphrase record or read-only mistake undetected until you urgently need to move funds.",
     takeaway:
       "A confirmed payment from the restored wallet proves more than a familiar balance: the recovered signing material actually works.",
   },
@@ -1608,8 +1608,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Confirm what you did in the complete one-wallet practice cycle.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Every phase of a wallet's life—creation, encryption, spending, and recovery—must work as one unbroken chain before you add any complexity.",
+    risk: "Checking off steps from memory without proving the restored spend leaves silent gaps that compound once real funds are involved.",
     takeaway:
       "You have practiced the complete test-wallet lifecycle. This checkpoint records your results; it cannot independently verify your computer.",
   },
@@ -1715,8 +1715,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Check both how many usable copies you have and whether they cover your current wallet.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Redundancy defends against dead drives and physical loss; freshness ensures those copies actually reflect your latest passphrase and wallet metadata.",
+    risk: "Multiplying stale copies or overwriting your only working backup with an untested file can destroy recovery across every location at once.",
     takeaway:
       "More copies protect against failed media; current copies preserve later wallet changes. You need to manage both.",
   },
@@ -1774,8 +1774,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-10-16",
     reviewNote:
       "GPG privacy wording originally reviewed on October 16, 2026. The Vault format described here follows the published v0.9.0 backup guide.",
-    why: "Understand how key protection differs from financial privacy.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Core's wallet passphrase protects private keys, not labels, transaction history, or the fact that the file is a Bitcoin wallet.",
+    risk: "Storing an unwrapped wallet.dat in cloud storage or on shared media leaks your financial history and signals a target even when keys stay locked.",
     takeaway:
       "Core protects private-key material. GPG protects the whole backup; independent layers add recovery requirements, not independent Bitcoin signing keys.",
   },
@@ -2044,8 +2044,14 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Keeping private keys off the network reduces their exposure during routine coordination.",
+    why: "Keeping private keys off any networked kernel means an attacker who compromises your online node still cannot authorize a spend without you.",
     risk: "Moving keys that have already been online does not erase that earlier exposure.",
+    counterargument: {
+      objection:
+        "If the online Debian machine only runs Bitcoin Core and has no browser or email client, adding a second offline computer is unnecessary ceremony.",
+      response:
+        "Role dedication already removes the worst everyday malware paths, yet an online machine still runs a networked kernel, accepts peer messages, and receives OS updates. Keeping signing keys on hardware that never touches a network shrinks what a remote exploit can reach down to zero.",
+    },
     takeaway:
       "The wallet primitives stay the same. The new boundary separates online verification and coordination from offline signing.",
   },
@@ -2104,8 +2110,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Follow a proposed payment from preparation through approval to broadcast.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Walking one PSBT from proposal to offline signature to broadcast turns an abstract air-gap diagram into a concrete, repeatable routine.",
+    risk: "Blindly signing an exported PSBT without verifying recipient, change, and fee on the offline machine turns the offline signer into rubber-stamp theater.",
     takeaway:
       "The online node prepares and validates payments; the offline signer supplies authorization. Each machine has a distinct job.",
     prerequisites: ["architecture-choice"],
@@ -2229,8 +2235,8 @@ export const part2Lessons: PlayerLesson[] = [
     contentUpdated: "2026-09-14",
     chapter: "Separate node and signer",
     sourceReviewed: "2026-09-14",
-    why: "Decide which files may cross between the computers and how you will check the recipient.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "The transfer USB is the narrow bridge between an untrusted network and your keys, so only explicit PSBT and public descriptor files may cross it.",
+    risk: "Plugging a backup drive or running arbitrary scripts across the bridge can let malware on the online box reach your offline signer or steal wallet metadata.",
     takeaway:
       "An offline boundary reduces network exposure, while careful file transfer and destination checks address risks that remain at that boundary.",
   },
@@ -2315,8 +2321,8 @@ export const part2Lessons: PlayerLesson[] = [
     contentUpdated: "2026-09-14",
     chapter: "Separate node and signer",
     sourceReviewed: "2026-09-14",
-    why: "Plan how to replace a suspect signer without unlocking its wallet.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Physical inspection only works if you decide beforehand to abandon a suspect machine rather than 'testing' it by typing your real passphrase.",
+    risk: "Unlocking a tampered offline computer to check whether your coins are still there hands your passphrase straight to whatever implant compromised the device.",
     takeaway:
       "If you reasonably suspect tampering, recover on a trusted replacement. Unlocking the suspect machine is not a safe diagnostic test.",
   },
@@ -2439,8 +2445,8 @@ export const part2Lessons: PlayerLesson[] = [
     contentUpdated: "2026-09-14",
     chapter: "Separate node and signer",
     sourceReviewed: "2026-09-14",
-    why: "Keep the test wallet offline and prove you can access it after a full shutdown using the storage and backup procedure for your signer.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "An offline signer is worthless if its keys vanish on reboot or silently leak onto persistent swap without a deliberate backup and shutdown test.",
+    risk: "Assuming a newly prepared signer kept your wallet across a cold boot—without shutting down and verifying the address afterward—risks losing keys before your first real deposit.",
     takeaway:
       "Prepare and verify the environment before creating keys, keep the signer disconnected, and rehearse the recovery procedure that its storage requires.",
   },
@@ -2712,8 +2718,8 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Recover without the originals",
     sourceReviewed: "2026-09-14",
-    why: "Recover and send using the backups and instructions, with the originals set aside.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Real hardware dies when you least expect it, so proving recovery with both original machines powered off tests your backups and instructions under realistic conditions.",
+    risk: "Rehearsing only on the original machines hides undocumented setup steps, missing descriptor records, or passphrases that only lived in your short-term memory.",
     takeaway:
       "A recoverable setup can replace both computers and still create a valid payment from the saved wallet and public coordination records.",
   },
@@ -2780,8 +2786,8 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Recover without the originals",
     sourceReviewed: "2026-09-14",
-    why: "Write recovery instructions that do not depend on your memory or the original computers.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "A written recovery map lets a calmer future version of you—or your family—rebuild the exact setup without guessing software versions or artifact locations.",
+    risk: "Mixing passphrases or decrypted backups into your written guide turns an inheritance map into a single point of theft.",
     takeaway:
       "Recovery instructions explain which artifacts, software and people are needed without collecting the spending secrets in one document.",
     sources: [
@@ -3025,84 +3031,6 @@ export const part2Lessons: PlayerLesson[] = [
     takeaway:
       "A tested single-sig setup can be your completed custody system. Add another spending authority only when it solves a concrete threat.",
   },
-  {
-    // Keep the internal ID for existing bookmarks and progress history.
-    id: "optional-veracrypt",
-    slug: "optional-gpg-layers",
-    widget: "gpg-layers",
-    title: "Practice GPG backup encryption and optional layers",
-    summary: "Protect the complete backup with one GPG layer; add independent layers only for a clear purpose.",
-    objective: "Encrypt a disposable wallet backup and prove recovery through every chosen GPG layer.",
-    what: "Use standard GnuPG for external backup encryption and independent recovery.",
-    why: "Core wallet encryption protects private keys without hiding every wallet record.",
-    risk: "Losing any required passphrase can block recovery. Malware can capture secrets before encryption.",
-    status: "published",
-    verification: "source-reviewed",
-    referenceVersion: "Bitcoin Core 31.1 · maintained GnuPG · Vault v0.9.0 example",
-    contentUpdated: "2026-11-13",
-    estimatedTime: "20–40 min active",
-    kind: "practice",
-    explanation: [
-      "Start with the wallet file saved by Core’s File → Backup Wallet. One GPG layer works like a locked envelope around it: the GPG passphrase opens the file, and the separate Core passphrase unlocks the wallet’s keys to approve payments. This is password-based encryption; no GPG key pair is needed.",
-      "One layer means three recovery items: the final GPG-encrypted file, its GPG passphrase and the Core passphrase. Keep more than one copy of each in separate locations, with each passphrase separate from the other and from the file. A random passphrase alone does not identify what it opens; a neutrally named GPG file hides the Bitcoin wallet inside.",
-      "For another layer, encrypt the existing GPG file again using an independently generated passphrase. Recover in reverse order, then extract TAR if present and restore the wallet in Core. Core’s own wallet passphrase is separate. Use only the final outermost file for distributed copies; an accessible inner copy bypasses the outer layers.",
-      "Two GPG layers mean one final encrypted file and three passphrases: GPG A, GPG B and Core. Each extra layer adds one required passphrase and its own redundant records. Open B, then A, then use the Core passphrase when signing. Keep the secrets separately; putting them all in one accessible password database defeats that separation. Losing all copies of any required passphrase can block recovery. These layers do not change Bitcoin’s signing rules.",
-      "Vault v0.9.0 creates new backups with AES-256 CFB+MDC and keeps plaintext work in RAM. A single wallet.dat is encrypted directly. Multiple files or folders are packed with TAR before encryption. The practice commands below use standard GnuPG, so you can rehearse recovery on a separate offline system.",
-      "For macOS practice, GPG Suite includes GPG Services in Finder. Use its password-only encryption option, with no recipient keys or signing, and repeat it on the encrypted output for another layer. The linked wallet guide gives the graphical steps and Linux/Windows installation options. For meaningful funds, use a dedicated computer with fresh Linux instead of a daily Mac or PC.",
-    ],
-    prerequisites: ["backup-media"],
-    sources: [
-      { label: "GnuPG: symmetric encryption and decryption", url: "https://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html" },
-      { label: "Vault v0.9.0 backup format and portable recovery", url: "https://github.com/btcpavao/bitcoin-core-vault-releases/blob/58f873fa727054f262b2f99bf742aff251cc5672/docs/GPG-BACKUP.md" },
-      { label: "GPG wallet guide: installation, macOS interface and recovery", url: "/bitcoin-core/wallet-setup-backup-recovery/#optional-backup-protection" },
-      { label: "GPG Suite for macOS", url: "https://gpgtools.org/" },
-    ],
-    reviewNote: "On October 16, 2026, synthetic one- and two-layer CLI round trips passed with MacGPG 2.2.41, including wrong-passphrase and corruption rejection. The November update links the current Vault backup format. The recorded Mac tests cover the command line.",
-    origin: "First-principles curriculum; GPG backup revision",
-    guidedSteps: [
-      {
-        id: "gpg-prepare-20261016",
-        title: "Prepare a disposable backup and independent secret",
-        instructions: [
-          "Use File → Backup Wallet in your encrypted test wallet. Save a disposable snapshot as practice-wallet.dat in your private practice workspace, outside cloud sync. Use KeePassXC to generate passphrase A independently of the Core passphrase. Make more than one recoverable record of both A and the Core passphrase, keeping them separate from each other and from the backup. Record the software version, layer count and recovery order without putting secrets in those instructions.",
-          "Install maintained GnuPG through your distribution or the official tools linked in the wallet guide. For real custody, unwrapped snapshots and recovery outputs belong in verified private RAM or an environment prepared to prevent plaintext persistence through swap, sync and temporary files.",
-        ],
-        command: "gpg --version",
-        commandContext: "Terminal in the private practice workspace",
-        expectedResult: "You have a disposable Core backup and separate, redundant recovery records for the Core passphrase and GPG passphrase A.",
-        help: "GPG symmetric encryption needs a passphrase, not a public/private GPG key pair. Keep original backups until recovery succeeds.",
-      },
-      {
-        id: "gpg-encrypt-20261016",
-        title: "Encrypt one layer, then add another only if useful",
-        instructions: [
-          "Run the command below, using a new output filename. Enter A only in the GPG prompt, never in command arguments. Confirm successful completion. The original file remains in place.",
-          "For an optional second layer, generate independent passphrase B and run: gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output backup-outer.gpg backup.gpg. Enter B in the prompt. Retain only the final outer file in distributed backup storage. Keep the test originals private until the recovery test is complete.",
-          "Make copies of the final encrypted file on separate devices or in separate locations. If you added B, create redundant records for B separately from A and the Core passphrase. Test a copied file and the recovered records in the next step before relying on them.",
-        ],
-        command: "gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output backup.gpg practice-wallet.dat",
-        commandContext: "Terminal in the private practice workspace",
-        expectedResult: "The final GPG file has copies on separate devices or in separate locations; the Core passphrase and every GPG passphrase each have their own separate, redundant records.",
-        help: "One layer is the default. Another layer is justified by independent secret handling, not by an assumption that more layers are automatically safer.",
-      },
-      {
-        id: "gpg-recover-20261016",
-        title: "Recover every layer and prove the wallet works",
-        instructions: [
-          "Use a copy from a backup location, with the original computer set aside and passwords retrieved from their separate records. For one layer, use the command below and enter A. For two layers, first run: gpg --no-symkey-cache --output recovered-inner.gpg --decrypt backup-outer.gpg and enter B. After success, decrypt recovered-inner.gpg to recovered-wallet.dat with A. Do not overwrite the original snapshot.",
-          "Run each decryption separately and continue only after success with no integrity errors. Reject partial or failed output. If the expected final payload is TAR, extract it in the private workspace. Restore the recovered wallet through Core, compare addresses and labels, and prove test signing with the separate Core passphrase. Rehearse on a trusted replacement environment without depending on the Vault interface.",
-        ],
-        command: "gpg --no-symkey-cache --output recovered-wallet.dat --decrypt backup.gpg",
-        commandContext: "One-layer recovery example; for two layers follow the reverse-order instructions above",
-        expectedResult: "Every GPG layer and the Core wallet can be recovered without the original interface or computer.",
-        help: "A filename or successful copy is not a recovery test. Never bypass an integrity error, and never decrypt in a browser or synced folder.",
-      },
-    ],
-    optional: true,
-    chapter: "Optional extensions",
-    sourceReviewed: "2026-10-16",
-    takeaway: "One GPG layer means three recovery items: one encrypted file and two separate passphrases. Back up each redundantly; every extra layer adds one more required passphrase.",
-  },
   productionLesson,
   {
     id: "mainnet-separate-wallet",
@@ -3150,8 +3078,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-13",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Reuse the procedure you practiced, never the test keys or passwords.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Training wallets exist to absorb mistakes; real savings demand fresh keys, fresh passphrases, and backups that never touched practice data.",
+    risk: "Converting a Signet wallet or reusing its passphrase for mainnet inherits every shortcut, copy, and shell trace from your learning environment.",
     takeaway:
       "Real savings begin with fresh keys, fresh credentials and a separately checked mainnet setup. Training secrets never graduate into real use.",
   },
@@ -3242,8 +3170,8 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Move to real Bitcoin",
     sourceReviewed: "2026-09-14",
-    why: "Create an encrypted wallet and make sure you can recover both its backup and password.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Generating the real wallet and its KeePassXC credentials strictly offline ensures the private keys never share RAM or disk with a networked operating system.",
+    risk: "Creating the wallet online first, picking a weak password, or failing to record the GPG and Core passphrases separately undermines the entire architecture at step one.",
     takeaway:
       "Create the real wallet offline. Preserve the final GPG file, each GPG passphrase and the Core passphrase separately, with redundant copies and a tested recovery procedure.",
   },
@@ -3318,8 +3246,8 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Move to real Bitcoin",
     sourceReviewed: "2026-09-13",
-    why: "Check the backup, password and receiving address on a replacement offline signer.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Testing recovery while the wallet is empty proves your external backup, GPG layers, and Core passphrase match the exact receiving address before any real value enters.",
+    risk: "Funding an unverified wallet first turns any transcription typo or corrupt backup copy into an emergency with real money trapped inside.",
     takeaway:
       "An empty-wallet restore proves that your artifacts and password can be recovered before a deposit; the small payment tests actual spending afterward.",
   },
@@ -3373,8 +3301,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-13",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Confirm the empty-wallet recovery before risking even the first test amount.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "This final gate forces you to verify every artifact, address match, and watch-only check before risking even a small real-bitcoin test deposit.",
+    risk: "Rushing into a deposit on confidence alone skips the cheapest verification point in the entire curriculum.",
     takeaway:
       "Passing this checkpoint permits a carefully bounded small test. It is not evidence that the later spend has already succeeded.",
   },
@@ -3458,10 +3386,88 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     chapter: "Move to real Bitcoin",
     sourceReviewed: "2026-09-13",
-    why: "Prove the actual recovery procedure with an amount you can afford to lose.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Spending a small real deposit from the restored offline signer validates the entire mainnet pipeline—node sync, PSBT transfer, signing, and backup recovery—under low stakes.",
+    risk: "Depositing your entire balance before proving an end-to-end restored spend leaves operational bugs or fee misunderstandings to surface when the stakes are highest.",
     takeaway:
       "A confirmed payment signed by the restored offline wallet completes the small-value check before you consider adding more funds.",
+  },
+  {
+    // Keep the internal ID for existing bookmarks and progress history.
+    id: "optional-veracrypt",
+    slug: "optional-gpg-layers",
+    widget: "gpg-layers",
+    title: "Practice GPG backup encryption and optional layers",
+    summary: "Protect the complete backup with one GPG layer; add independent layers only for a clear purpose.",
+    objective: "Encrypt a disposable wallet backup and prove recovery through every chosen GPG layer.",
+    what: "Use standard GnuPG for external backup encryption and independent recovery.",
+    why: "Core wallet encryption protects private keys without hiding every wallet record.",
+    risk: "Losing any required passphrase can block recovery. Malware can capture secrets before encryption.",
+    status: "published",
+    verification: "source-reviewed",
+    referenceVersion: "Bitcoin Core 31.1 · maintained GnuPG · Vault v0.9.0 example",
+    contentUpdated: "2026-11-13",
+    estimatedTime: "20–40 min active",
+    kind: "practice",
+    explanation: [
+      "Start with the wallet file saved by Core’s File → Backup Wallet. One GPG layer works like a locked envelope around it: the GPG passphrase opens the file, and the separate Core passphrase unlocks the wallet’s keys to approve payments. This is password-based encryption; no GPG key pair is needed.",
+      "One layer means three recovery items: the final GPG-encrypted file, its GPG passphrase and the Core passphrase. Keep more than one copy of each in separate locations, with each passphrase separate from the other and from the file. A random passphrase alone does not identify what it opens; a neutrally named GPG file hides the Bitcoin wallet inside.",
+      "For another layer, encrypt the existing GPG file again using an independently generated passphrase. Recover in reverse order, then extract TAR if present and restore the wallet in Core. Core’s own wallet passphrase is separate. Use only the final outermost file for distributed copies; an accessible inner copy bypasses the outer layers.",
+      "Two GPG layers mean one final encrypted file and three passphrases: GPG A, GPG B and Core. Each extra layer adds one required passphrase and its own redundant records. Open B, then A, then use the Core passphrase when signing. Keep the secrets separately; putting them all in one accessible password database defeats that separation. Losing all copies of any required passphrase can block recovery. These layers do not change Bitcoin’s signing rules.",
+      "Vault v0.9.0 creates new backups with AES-256 CFB+MDC and keeps plaintext work in RAM. A single wallet.dat is encrypted directly. Multiple files or folders are packed with TAR before encryption. The practice commands below use standard GnuPG, so you can rehearse recovery on a separate offline system.",
+      "For macOS practice, GPG Suite includes GPG Services in Finder. Use its password-only encryption option, with no recipient keys or signing, and repeat it on the encrypted output for another layer. The linked wallet guide gives the graphical steps and Linux/Windows installation options. For meaningful funds, use a dedicated computer with fresh Linux instead of a daily Mac or PC.",
+    ],
+    prerequisites: ["backup-media"],
+    sources: [
+      { label: "GnuPG: symmetric encryption and decryption", url: "https://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html" },
+      { label: "Vault v0.9.0 backup format and portable recovery", url: "https://github.com/btcpavao/bitcoin-core-vault-releases/blob/58f873fa727054f262b2f99bf742aff251cc5672/docs/GPG-BACKUP.md" },
+      { label: "GPG wallet guide: installation, macOS interface and recovery", url: "/bitcoin-core/wallet-setup-backup-recovery/#optional-backup-protection" },
+      { label: "GPG Suite for macOS", url: "https://gpgtools.org/" },
+    ],
+    reviewNote: "On October 16, 2026, synthetic one- and two-layer CLI round trips passed with MacGPG 2.2.41, including wrong-passphrase and corruption rejection. The November update links the current Vault backup format. The recorded Mac tests cover the command line.",
+    origin: "First-principles curriculum; GPG backup revision",
+    guidedSteps: [
+      {
+        id: "gpg-prepare-20261016",
+        title: "Prepare a disposable backup and independent secret",
+        instructions: [
+          "Use File → Backup Wallet in your encrypted test wallet. Save a disposable snapshot as practice-wallet.dat in your private practice workspace, outside cloud sync. Use KeePassXC to generate passphrase A independently of the Core passphrase. Make more than one recoverable record of both A and the Core passphrase, keeping them separate from each other and from the backup. Record the software version, layer count and recovery order without putting secrets in those instructions.",
+          "Install maintained GnuPG through your distribution or the official tools linked in the wallet guide. For real custody, unwrapped snapshots and recovery outputs belong in verified private RAM or an environment prepared to prevent plaintext persistence through swap, sync and temporary files.",
+        ],
+        command: "gpg --version",
+        commandContext: "Terminal in the private practice workspace",
+        expectedResult: "You have a disposable Core backup and separate, redundant recovery records for the Core passphrase and GPG passphrase A.",
+        help: "GPG symmetric encryption needs a passphrase, not a public/private GPG key pair. Keep original backups until recovery succeeds.",
+      },
+      {
+        id: "gpg-encrypt-20261016",
+        title: "Encrypt one layer, then add another only if useful",
+        instructions: [
+          "Run the command below, using a new output filename. Enter A only in the GPG prompt, never in command arguments. Confirm successful completion. The original file remains in place.",
+          "For an optional second layer, generate independent passphrase B and run: gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output backup-outer.gpg backup.gpg. Enter B in the prompt. Retain only the final outer file in distributed backup storage. Keep the test originals private until the recovery test is complete.",
+          "Make copies of the final encrypted file on separate devices or in separate locations. If you added B, create redundant records for B separately from A and the Core passphrase. Test a copied file and the recovered records in the next step before relying on them.",
+        ],
+        command: "gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output backup.gpg practice-wallet.dat",
+        commandContext: "Terminal in the private practice workspace",
+        expectedResult: "The final GPG file has copies on separate devices or in separate locations; the Core passphrase and every GPG passphrase each have their own separate, redundant records.",
+        help: "One layer is the default. Another layer is justified by independent secret handling, not by an assumption that more layers are automatically safer.",
+      },
+      {
+        id: "gpg-recover-20261016",
+        title: "Recover every layer and prove the wallet works",
+        instructions: [
+          "Use a copy from a backup location, with the original computer set aside and passwords retrieved from their separate records. For one layer, use the command below and enter A. For two layers, first run: gpg --no-symkey-cache --output recovered-inner.gpg --decrypt backup-outer.gpg and enter B. After success, decrypt recovered-inner.gpg to recovered-wallet.dat with A. Do not overwrite the original snapshot.",
+          "Run each decryption separately and continue only after success with no integrity errors. Reject partial or failed output. If the expected final payload is TAR, extract it in the private workspace. Restore the recovered wallet through Core, compare addresses and labels, and prove test signing with the separate Core passphrase. Rehearse on a trusted replacement environment without depending on the Vault interface.",
+        ],
+        command: "gpg --no-symkey-cache --output recovered-wallet.dat --decrypt backup.gpg",
+        commandContext: "One-layer recovery example; for two layers follow the reverse-order instructions above",
+        expectedResult: "Every GPG layer and the Core wallet can be recovered without the original interface or computer.",
+        help: "A filename or successful copy is not a recovery test. Never bypass an integrity error, and never decrypt in a browser or synced folder.",
+      },
+    ],
+    optional: true,
+    chapter: "Optional extensions",
+    sourceReviewed: "2026-10-16",
+    takeaway: "One GPG layer means three recovery items: one encrypted file and two separate passphrases. Back up each redundantly; every extra layer adds one more required passphrase.",
   },
   {
     id: "node-migration",
@@ -3688,8 +3694,8 @@ export const part2Lessons: PlayerLesson[] = [
     contentUpdated: "2026-09-13",
     chapter: "Optional extensions",
     sourceReviewed: "2026-09-13",
-    why: "Understand what a live system changes before choosing it over the default Debian signer.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Tails trades persistent disk convenience for an amnesic live USB; understanding that trade lets you adopt it only if local disk forensics are in your threat model.",
+    risk: "Confusing Tails Persistent Storage with an independent backup—or forgetting to select Offline Mode on reboot—can lose keys or expose them to the network.",
     takeaway:
       "Tails is an optional live-system choice. Persistent Storage and independent wallet recovery still need deliberate handling.",
   },
@@ -3725,8 +3731,8 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-13",
     reviewNote:
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
-    why: "Understand the simpler hot-wallet approach and its exposure to online attacks.",
-    risk: "A missing or misunderstood step can leave you unable to verify the result or recover the wallet. Demonstrate the outcome before continuing.",
+    why: "Separating a small daily-spending hot wallet from your offline vault keeps everyday convenience from pulling long-term savings onto an online machine.",
+    risk: "Treating an encrypted online wallet as safe for life savings leaves unlocked keys and passphrases exposed to active malware or remote compromise.",
     takeaway:
       "An online spending wallet accepts online key exposure for convenience. Its purpose and risk differ from the recommended offline savings wallet.",
     prerequisites: ["single-sig-mastery"],

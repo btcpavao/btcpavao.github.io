@@ -42,6 +42,12 @@ export const part3Lessons: PlayerLesson[] = [
     chapter: "Decide whether to add authority",
     optional: true,
     sourceReviewed: "2026-09-13",
+    counterargument: {
+      objection:
+        "If an attacker compromises one key, 2-of-3 multisig still protects the funds—so even a single owner gets strict security gains over single-sig.",
+      response:
+        "2-of-3 splits spending authority across multiple keys, not merely backup copies. If one person controls all three keys on one setup desk or skips rehearsing descriptor recovery because coordination feels tedious, the extra quorum shifts failure risk from theft to self-lockout without adding independent human approval.",
+    },
     takeaway:
       "Multisig distributes spending authority. Use it when that distribution solves a real problem, not simply to obtain redundant backups.",
   },
@@ -85,6 +91,12 @@ export const part3Lessons: PlayerLesson[] = [
     chapter: "Decide whether to add authority",
     optional: true,
     sourceReviewed: "2026-09-13",
+    counterargument: {
+      objection:
+        "Using three different hardware-wallet manufacturers guarantees that a single vendor backdoor or firmware bug cannot steal your coins.",
+      response:
+        "Mixing three vendors can reduce single-firmware failure while multiplying everything else: three supply chains, three customer-record trails, three firmware update cycles, and a third-party coordinator that must parse every descriptor identically across them. If the maintenance burden makes you stop running recovery drills, the added vendor diversity has a net security cost.",
+    },
     takeaway:
       "Different vendors may reduce some shared failures while adding software, compatibility and recovery work. Diversity needs an explicit justification.",
   },
@@ -562,7 +574,7 @@ export const part3Lessons: PlayerLesson[] = [
   },
   {
     id: "multisig-signet",
-    slug: "2-of-3-on-signet",
+    slug: "2-of-3-on-regtest",
     title: "Build and spend a 2-of-3 policy",
     summary:
       "Demonstrate that one signer is insufficient and each valid pair can authorize.",
@@ -578,7 +590,7 @@ export const part3Lessons: PlayerLesson[] = [
     estimatedTime: "20–40 min active",
     kind: "practice",
     explanation: [
-      "Use Regtest for the first run so you can generate confirmations immediately. The old lesson URL is retained. The same descriptor and PSBT principles apply to Signet, where public test coins and confirmations must be obtained separately.",
+      "Use Regtest for the first run so you can generate confirmations immediately. Existing 2-of-3-on-signet bookmarks redirect here automatically. The same descriptor and PSBT principles apply to Signet, where public test coins and confirmations must be obtained separately.",
       "Before signing, open the downloaded lab and follow createwallet, getdescriptorinfo and importdescriptors. Identify the three signer wallets, the coordinator with private keys disabled, and the exact policy imported into each. The script prepares these objects so you can inspect every step; it is not a production wallet installer.",
       "The laboratory has three independent generated roots and a watch-only coordinator. It imports the full policy into each signer with only that signer’s private contribution. All processes run on this host: a real distributed-authority setup must separate the people and devices as its threat model requires.",
       "These commands use publicly documented disposable test passwords. They must never be adapted by placing a real wallet passphrase in shell history. In ordinary custody, use the GUI unlock prompt; this is an inspectable software laboratory.",

@@ -98,13 +98,13 @@ try {
   )
   const { imagePractice } = await bundle("src/curriculum/image-practice.ts", "image-practice")
   const { captures, capturePlacements, capturesFor } = await bundle("src/curriculum/practice-captures.ts", "captures")
-  const { vaultBuild, nodeBuild } = await bundle("src/iso-releases.ts", "releases")
+  const { vaultBuild, nodeRc4Build } = await bundle("src/iso-releases.ts", "releases")
   const evidence = JSON.parse(await readFile("../docs/debian-images/screenshots-2026-11-26.json", "utf8"))
   const recorded = new Map(evidence.images.map(image => [image.path, image]))
   check("Release screenshots and their full-size links match the current Vault and Node capture records", () => {
     for (const capture of Object.values(captures)) {
       if (capture.context.startsWith("Bitcoin Core ") && capture.context.includes("Regtest")) continue
-      const release = capture.context.startsWith("Node ") ? nodeBuild : vaultBuild
+      const release = capture.context.startsWith("Node ") ? nodeRc4Build : vaultBuild
       assert.ok(capture.context.includes(release.tag), capture.src)
       for (const src of new Set([capture.src, capture.fullSrc].filter(Boolean))) {
         const image = recorded.get(src)
@@ -156,7 +156,7 @@ try {
     for (const [slug, steps] of Object.entries(stages)) {
       for (const [step, product] of Object.entries(steps)) {
         const shown = capturesFor(slug, step)
-        const release = product === "node" ? nodeBuild : vaultBuild
+        const release = product === "node" ? nodeRc4Build : vaultBuild
         assert.ok(shown.length, slug + "/" + step)
         for (const capture of shown) {
           assert.match(capture.context, /public Signet/, capture.src)
@@ -1189,6 +1189,156 @@ try {
       assert.doesNotMatch(lab, /rmtree|unlink\(/)
     }
   )
+
+  const searchMod = await bundle("src/curriculum-search.ts", "search")
+  const syncMod = await bundle("src/curriculum-progress-sync.ts", "sync")
+  const qrMod = await bundle("src/qr-svg.ts", "qr")
+
+  check(
+    "Zero lessons have duplicate objective/why boilerplate or generic failure-mode text",
+    () => {
+      for (const l of lessons) {
+        assert.notEqual(l.why, l.objective, `${l.id}: why === objective`)
+        assert.doesNotMatch(
+          l.risk,
+          /A missing or misunderstood step|Demonstrate the outcome before continuing/,
+          l.id
+        )
+      }
+    }
+  )
+
+  check(
+    "Ten key architectural lessons carry visible Hostile Review counterarguments indexed by search",
+    () => {
+      const expectedIds = [
+        "trust-and-verification",
+        "custody-economics",
+        "1.3",
+        "1.1",
+        "1.5",
+        "1.4",
+        "software-continuity",
+        "architecture-choice",
+        "multisig-why",
+        "multi-vendor-cost",
+      ]
+      const index = searchMod.buildCurriculumSearchIndex(entries)
+      for (const id of expectedIds) {
+        const l = find(id)
+        assert.ok(l.counterargument?.objection?.length > 20, id)
+        assert.ok(l.counterargument?.response?.length > 40, id)
+        const token = l.counterargument.response
+          .split(/\s+/)
+          .find((w) => w.length >= 7 && /^[a-z]+$/i.test(w))
+        assert.ok(token, id)
+        assert.ok(
+          searchMod.searchCurriculum(index, token).some((r) => r.lesson.id === id),
+          `Counterargument not indexed for ${id} (${token})`
+        )
+      }
+    }
+  )
+
+  check(
+    "Regtest multisig slug is canonical with legacy aliases; Part II optional chapters are contiguous",
+    () => {
+      assert.equal(find("multisig-signet").slug, "2-of-3-on-regtest")
+      assert.equal(en.findLessonBySlug("2-of-3-on-regtest")?.lesson.id, "multisig-signet")
+      assert.equal(en.findLessonBySlug("2-of-3-on-signet")?.lesson.id, "multisig-signet")
+      assert.equal(
+        englishCurriculumDestination("", "#lesson/2-of-3-na-signetu"),
+        "/bitcoin-core/self-custody/#lesson/2-of-3-on-regtest"
+      )
+      const part2Numbers = entries
+        .filter((e) => e.phase.id === "1" && e.lesson.optional)
+        .map((e) => ({
+          num: e.lessonNumber,
+          chapter: e.lesson.chapter,
+        }))
+      const moveNumbers = part2Numbers
+        .filter((x) => x.chapter === "Move to real Bitcoin")
+        .map((x) => x.num)
+      const optNumbers = part2Numbers
+        .filter((x) => x.chapter === "Optional extensions")
+        .map((x) => x.num)
+      assert.deepEqual(moveNumbers, ["2.42", "2.43", "2.44", "2.45", "2.46", "2.47"])
+      assert.deepEqual(optNumbers, ["2.48", "2.49", "2.50", "2.51"])
+    }
+  )
+
+  check(
+    "Progress sync encodes/decodes empty, partial, main-path and full states and generates valid local QR matrices",
+    () => {
+      const emptyCode = syncMod.encodeCurriculumSyncCode(lessons, {
+        completionMarks: new Set(),
+        checklistItems: new Set(),
+        lastAvailableSlug: null,
+        imagesSelected: false,
+      })
+      assert.ok(emptyCode.startsWith("BCP1."))
+      const emptyDecoded = syncMod.decodeCurriculumSyncCode(lessons, emptyCode)
+      assert.ok(emptyDecoded)
+      assert.equal(emptyDecoded.completionMarks.size, 0)
+      assert.equal(emptyDecoded.checklistItems.size, 0)
+      assert.equal(emptyDecoded.lastAvailableSlug, null)
+      assert.equal(emptyDecoded.imagesSelected, false)
+
+      const partialChecks = new Set([readingKey("0.1", 0), stepKey("0.2", "assets-horizon")])
+      const partialCode = syncMod.encodeCurriculumSyncCode(lessons, {
+        completionMarks: new Set(["0.1"]),
+        checklistItems: partialChecks,
+        lastAvailableSlug: "threat-model-before-tools",
+        imagesSelected: true,
+      })
+      const partialUrl = syncMod.createCurriculumSyncUrl("https://btcpavao.com/bitcoin-core/self-custody/", partialCode)
+      const partialDecoded = syncMod.decodeCurriculumSyncCode(lessons, partialUrl)
+      assert.ok(partialDecoded)
+      assert.ok(partialDecoded.completionMarks.has("0.1"))
+      assert.ok(partialDecoded.checklistItems.has(stepKey("0.2", "assets-horizon")))
+      assert.equal(partialDecoded.lastAvailableSlug, "threat-model-before-tools")
+      assert.equal(partialDecoded.imagesSelected, true)
+
+      const mainIds = new Set(en.primaryCurriculumLessons.map((e) => e.lesson.id))
+      const mainChecks = new Set(en.primaryCurriculumLessons.flatMap((e) => requiredChecks(e.lesson)))
+      const mainCode = syncMod.encodeCurriculumSyncCode(lessons, {
+        completionMarks: mainIds,
+        checklistItems: mainChecks,
+        lastAvailableSlug: "single-sig-mastery",
+        imagesSelected: false,
+      })
+      const mainDecoded = syncMod.decodeCurriculumSyncCode(lessons, mainCode)
+      assert.equal(effectiveCompletions(lessons, mainDecoded.completionMarks, mainDecoded.checklistItems).size, 67)
+
+      const allCode = syncMod.encodeCurriculumSyncCode(lessons, {
+        completionMarks: new Set(ids),
+        checklistItems: new Set(lessons.flatMap(requiredChecks)),
+        lastAvailableSlug: "community-questions-and-clarifications",
+        imagesSelected: true,
+      })
+      const allDecoded = syncMod.decodeCurriculumSyncCode(lessons, allCode)
+      assert.equal(effectiveCompletions(lessons, allDecoded.completionMarks, allDecoded.checklistItems).size, 98)
+
+      for (const bad of ["", "BCP1.", "BCP2.AAAA", mainCode.slice(0, -2), mainCode.slice(0, 8) + (mainCode[8] === "A" ? "B" : "A") + mainCode.slice(9)]) {
+        assert.equal(syncMod.decodeCurriculumSyncCode(lessons, bad), null)
+      }
+
+      const fullUrl = syncMod.createCurriculumSyncUrl("https://btcpavao.com/bitcoin-core/self-custody/", allCode)
+      const grid = qrMod.encodeQrMatrix(fullUrl)
+      const size = grid.length
+      assert.ok(size >= 21 && size <= 57 && (size - 17) % 4 === 0, `Unexpected QR size ${size}`)
+      for (const row of grid) assert.equal(row.length, size)
+      for (const [top, left] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const expected = r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)
+            assert.equal(grid[top + r][left + c], expected, `Finder mismatch at (${top + r},${left + c})`)
+          }
+        }
+      }
+    }
+  )
+
   console.log(
     `\n${checks} curriculum checks passed. UI and real Core integration are verified separately; these checks do not certify physical Debian or air-gap setup.`
   )

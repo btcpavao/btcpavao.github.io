@@ -189,6 +189,12 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Begin with the threat",
     optional: false,
     sourceReviewed: "2026-09-13",
+    counterargument: {
+      objection:
+        "If you hold serious savings, relying on one generic single-sig computer instead of a multi-device vault is reckless.",
+      response:
+        "Higher value raises what an attacker is willing to spend if they identify you, and it increases the consequences of a mistake. It does not automatically make expensive specialized devices safer. Adding unmaintained devices or complex quorums often increases the chance that you or your heirs fail a recovery faster than it reduces theft risk.",
+    },
     takeaway:
       "A larger Bitcoin balance can change your threats without requiring proportionally more powerful or expensive signing hardware.",
   },
@@ -317,6 +323,12 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Verify for yourself",
     optional: false,
     sourceReviewed: "2026-09-13",
+    counterargument: {
+      objection:
+        "SPV clients verify block headers and Merkle inclusion proofs locally while keeping keys in your wallet, so downloading hundreds of gigabytes changes nothing for key safety.",
+      response:
+        "Header verification confirms proof-of-work commitment, not that the transactions in the chain obeyed every consensus rule, and querying third-party servers leaks which addresses belong together. Running your own node takes initial bandwidth once; in return, your wallet never asks an outside server whether you were actually paid.",
+    },
     takeaway:
       "Electrum’s quick start relies on servers and a different verification model. Convenience changes your dependencies and privacy exposure.",
   },
@@ -555,6 +567,12 @@ export const part1Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-13",
     reviewNote:
       "Content and cited sources reviewed on 2026-09-13. Any hands-on evidence is listed separately. Source review is not a claim that every platform or physical procedure was tested.",
+    counterargument: {
+      objection:
+        "Commodity laptops have opaque BIOS/UEFI firmware, management engines, and factory supply chains just like any other computer.",
+      response:
+        "True—no off-the-shelf hardware is free of supply-chain trust. The difference is economic targetedness. Out of 100 ordinary laptops in a supply chain, maybe one will ever hold Bitcoin; out of 100 hardware wallets, 100 are headed to someone who holds Bitcoin. With limited resources, an attacker gets a far better return focusing supply-chain or firmware exploits on dedicated hardware wallets than on generic computers—before even counting Bitcoin-buyer lists, recognizable packaging, or tying recovery over decades to a single niche manufacturer.",
+    },
     takeaway:
       "Bitcoin-specific devices identify a likely use and add vendor dependencies. This course therefore chooses dedicated generic Linux hardware and Core.",
     prerequisites: ["2.5"],
@@ -622,6 +640,12 @@ export const part1Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-13",
     reviewNote:
       "Content and cited sources reviewed on 2026-09-13. Any hands-on evidence is listed separately. Source review is not a claim that every platform or physical procedure was tested.",
+    counterargument: {
+      objection:
+        "A full Linux distribution has millions more lines of code than a minimal hardware-wallet firmware, which means a vastly larger attack surface.",
+      response:
+        "Total lines of code sitting idle on disk are not the same as reachable attack surface. A dedicated Debian signer has no browser, no email client, no everyday software, and no network connection after setup—only verified Bitcoin Core signing PSBTs across a controlled boundary. Comparing a hardened gadget against an everyday laptop full of software compares the wrong two systems.",
+    },
     takeaway:
       "Generic hardware helps conceal the purpose of the purchase; dedicating it to Bitcoin keeps everyday applications outside the signing environment.",
   },
@@ -724,6 +748,12 @@ export const part1Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-13",
     reviewNote:
       "Content and cited sources reviewed on 2026-09-13. Any hands-on evidence is listed separately. Source review is not a claim that every platform or physical procedure was tested.",
+    counterargument: {
+      objection:
+        "Twenty-four BIP39 words stamped in steel recover across dozens of wallets and survive forever without worrying about software file formats.",
+      response:
+        "That portability comes with a steep trade: every backup copy becomes a plaintext bearer secret unless you add a separate passphrase that still loses descriptor and label metadata. Encrypting Core’s wallet.dat (and optionally wrapping it in GPG) lets you replicate copies across locations while keeping the spending passphrases completely separate.",
+    },
     takeaway:
       "Recovery words represent a root secret. An encrypted Core wallet backup preserves broader wallet state while allowing separately protected password recovery.",
     prerequisites: ["1.5"],
@@ -871,6 +901,12 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Choose the foundation",
     optional: false,
     sourceReviewed: "2026-09-13",
+    counterargument: {
+      objection:
+        "Flash drives, SSDs, and optical media degrade over decades, whereas stamped steel words remain readable for a century.",
+      response:
+        "Individual digital media do degrade, which is why you never rely on a single drive or skip periodic checks. Replacing a worn USB copy of an encrypted file is trivial, and Bitcoin Core’s reference implementation and documented descriptor format are far more likely to stay maintainable over 40–80 years than a proprietary hardware-wallet ecosystem.",
+    },
     takeaway:
       "Long-term recovery depends on maintained software, understandable records and regular restore tests, not a promise that one product will last forever.",
   },

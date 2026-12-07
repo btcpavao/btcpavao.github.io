@@ -77,9 +77,10 @@ function ThemeToggle() {
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const [currentPathname, setCurrentPathname] = useState("")
   const headerRef = useRef<HTMLElement | null>(null)
   const menuButtonRef = useRef<HTMLButtonElement | null>(null)
-  const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null)
+  const mobileNavRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     const handleResize = () => {
@@ -97,10 +98,14 @@ export function SiteHeader() {
       if (!headerRef.current?.contains(event.target as Node)) setOpenGroup(null)
     }
 
+    const syncPathname = () => setCurrentPathname(window.location.pathname)
+    syncPathname()
+    window.addEventListener("popstate", syncPathname)
     window.addEventListener("resize", handleResize)
     window.addEventListener("keydown", handleKeydown)
     window.addEventListener("pointerdown", handlePointerDown)
     return () => {
+      window.removeEventListener("popstate", syncPathname)
       window.removeEventListener("resize", handleResize)
       window.removeEventListener("keydown", handleKeydown)
       window.removeEventListener("pointerdown", handlePointerDown)
@@ -108,7 +113,7 @@ export function SiteHeader() {
   }, [])
 
   useEffect(() => {
-    if (mobileMenuOpen) firstMobileLinkRef.current?.focus()
+    if (mobileMenuOpen) mobileNavRef.current?.focus()
   }, [mobileMenuOpen])
 
   return (
@@ -175,25 +180,39 @@ export function SiteHeader() {
       </div>
 
       {mobileMenuOpen ? (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-border/60 bg-background/98 px-4 py-4 lg:hidden">
+        <nav
+          id="mobile-navigation"
+          ref={mobileNavRef}
+          tabIndex={-1}
+          aria-label="Mobile navigation"
+          className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-border/60 bg-background/98 px-4 py-4 outline-none lg:hidden"
+        >
           <div className="mx-auto grid max-w-7xl gap-5">
             {navigationGroups.map((group, groupIndex) => (
               <section key={group.label} aria-labelledby={`mobile-${groupIndex}`}>
                 <h2 id={`mobile-${groupIndex}`} className="px-4 pb-1 text-xs font-bold tracking-[0.12em] text-primary uppercase">{group.label}</h2>
-                {group.links.map((link, linkIndex) => (
-                  <a
-                    key={link.label}
-                    ref={groupIndex === 0 && linkIndex === 0 ? firstMobileLinkRef : undefined}
-                    href={link.href}
-                    target={"external" in link ? "_blank" : undefined}
-                    rel={"external" in link ? "noopener noreferrer" : undefined}
-                    className="flex min-h-11 items-center justify-between rounded-2xl px-4 text-sm font-medium hover:bg-card"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.label}
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </a>
-                ))}
+                {group.links.map((link) => {
+                  const isActive =
+                    !("external" in link) &&
+                    Boolean(currentPathname) &&
+                    currentPathname === link.href
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={"external" in link ? "_blank" : undefined}
+                      rel={"external" in link ? "noopener noreferrer" : undefined}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex min-h-11 items-center justify-between rounded-2xl px-4 text-sm font-medium hover:bg-card ${
+                        isActive ? "bg-card text-foreground" : ""
+                      }`.trim()}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {link.label}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </a>
+                  )
+                })}
               </section>
             ))}
           </div>

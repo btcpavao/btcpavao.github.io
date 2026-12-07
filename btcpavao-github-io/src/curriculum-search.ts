@@ -56,6 +56,8 @@ function lessonPassages(lesson: PlayerLesson) {
     ...(lesson.checklist ?? []),
     lesson.technicalDetails,
     lesson.takeaway,
+    lesson.counterargument?.objection,
+    lesson.counterargument?.response,
     ...(lesson.commonMistakes ?? []),
     ...(lesson.communityQuestions ?? []),
     lesson.walkthrough?.title,

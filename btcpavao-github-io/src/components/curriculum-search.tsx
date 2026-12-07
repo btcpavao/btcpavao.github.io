@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Search, X } from "lucide-react"
+import type { PlayerLesson } from "@/bitcoin-core-curriculum-player-en-data"
 import { CurriculumHelp } from "@/components/curriculum-context"
 import {
   buildCurriculumSearchIndex,
@@ -11,9 +12,11 @@ import {
 
 export function CurriculumSearch({
   entries,
+  onSelectLesson,
   children,
 }: {
   entries: SearchEntry[]
+  onSelectLesson?: (lesson: PlayerLesson, setupVaultNode?: boolean) => void
   children: ReactNode
 }) {
   const [query, setQuery] = useState("")
@@ -31,9 +34,11 @@ export function CurriculumSearch({
     }
     const timer = window.setTimeout(sync, 0)
     window.addEventListener("popstate", sync)
+    window.addEventListener("hashchange", sync)
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener("popstate", sync)
+      window.removeEventListener("hashchange", sync)
     }
   }, [])
 
@@ -112,7 +117,28 @@ export function CurriculumSearch({
               <ul>
                 {results.map((result) => (
                   <li key={result.lesson.id}>
-                    <a href={result.href}>
+                    <a
+                      href={result.href}
+                      onClick={(event) => {
+                        if (
+                          !onSelectLesson ||
+                          event.defaultPrevented ||
+                          event.button !== 0 ||
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        ) {
+                          return
+                        }
+                        event.preventDefault()
+                        const setupVaultNode =
+                          new URL(result.href, "https://btcpavao.com").searchParams.get(
+                            "setup"
+                          ) === "vault-node"
+                        onSelectLesson(result.lesson, setupVaultNode)
+                      }}
+                    >
                       <span className="course-search__section">
                         {result.phase.title} · {result.lesson.chapter}
                       </span>
