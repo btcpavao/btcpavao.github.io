@@ -81,9 +81,18 @@ export function createAskPavaoHandler(dependencies: Dependencies = {}) {
     env: AskPavaoEnv
   ): Promise<Response> {
     const url = new URL(request.url)
+    if (url.hostname === "www.btcpavao.com") {
+      url.protocol = "https:"
+      url.hostname = "btcpavao.com"
+      return Response.redirect(url.href, 301)
+    }
     if (url.pathname === "/en" || url.pathname.startsWith("/en/")) {
       url.pathname = url.pathname.slice(3) || "/"
       return Response.redirect(url.href, 301)
+    }
+    if (!url.pathname.startsWith("/api/")) {
+      if (env.ASSETS) return env.ASSETS.fetch(request)
+      return reply(404, "not_found")
     }
     if (url.pathname !== "/api/ask-pavao")
       return reply(404, "not_found")

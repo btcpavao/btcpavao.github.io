@@ -98,6 +98,29 @@ try {
       assert.equal(response.headers.get("Location"), "https://btcpavao.com" + to)
     }
   })
+  await check("www host redirects permanently to apex and preserves path and query", async () => {
+    const s = setup()
+    const response = await s.handle(new Request("https://www.btcpavao.com/hr/?via=test"), s.env)
+    assert.equal(response.status, 301)
+    assert.equal(response.headers.get("Location"), "https://btcpavao.com/hr/?via=test")
+  })
+  await check("Non-API routes delegate to ASSETS fetcher when bound", async () => {
+    const s = setup()
+    let fetchedUrl = null
+    const envWithAssets = {
+      ...s.env,
+      ASSETS: {
+        fetch: async (req) => {
+          fetchedUrl = req.url
+          return new Response("asset-ok", { status: 200 })
+        },
+      },
+    }
+    const response = await s.handle(new Request("https://btcpavao.com/missing-page"), envWithAssets)
+    assert.equal(response.status, 200)
+    assert.equal(await response.text(), "asset-ok")
+    assert.equal(fetchedUrl, "https://btcpavao.com/missing-page")
+  })
   await check(
     "Accepts question only, optional name/email combinations and lesson context",
     async () => {

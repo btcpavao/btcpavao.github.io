@@ -6,10 +6,16 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/ask-pavao*", "/en", "/en/*"]
+  },
   "routes": [
-    {"pattern": "btcpavao.com/api/ask-pavao*", "zone_name": "btcpavao.com"},
-    {"pattern": "btcpavao.com/en", "zone_name": "btcpavao.com"},
-    {"pattern": "btcpavao.com/en/*", "zone_name": "btcpavao.com"}
+    {"pattern": "btcpavao.com", "custom_domain": true},
+    {"pattern": "www.btcpavao.com", "custom_domain": true}
   ],
   "vars": {"APP_ORIGIN": "https://btcpavao.com"},
   "secrets": {"required": ["TURNSTILE_SECRET_KEY"]},
