@@ -34,10 +34,7 @@ import {
 import { SiteHeader } from "@/components/site-header"
 import { ConsultingInvitation } from "@/components/consulting-invitation"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
-import {
-  ValueForValueCard,
-  ValueForValueRail,
-} from "@/components/value-for-value"
+import { ValueForValueCard } from "@/components/value-for-value"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
   EN_BITCOIN_CORE_SERIES_PATH,
@@ -979,7 +976,7 @@ const vaultSteps: Record<number, Partial<GuideStep>> = {
   },
   10: {
     images: [stockVaultProof.after],
-    content: <><p>Select the restored wallet and open its receiving-address history. Compare
+    content: <><p>Select the restored wallet and open its receiving-address history. Compare{" "}
       <strong>Practice only - do not fund</strong> and the complete address against the record you made in step 6.</p>
       <p>The Vault v0.9.0 example saves the Core-encrypted signing wallet under a separate GPG passphrase
       on the disposable <strong>DEMOUSB</strong> drive. After restarting the offline session, the backup is
@@ -1396,7 +1393,7 @@ function OptionalBackupProtection({ vault }: { vault: boolean }) {
             <details className="space-y-4 border-t border-white/20 pt-4">
             <summary className="cursor-pointer py-2 font-semibold text-white">Optional: try a second layer in Terminal</summary>
             <p className="mt-4">
-              For a two-layer practice backup, first create <code>backup.gpg</code>
+              For a two-layer practice backup, first create <code>backup.gpg</code>{" "}
               above, then run this command and supply a new passphrase B:
             </p>
             <VerificationCommands title="Add a second GPG layer" lines={["gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output backup-outer.gpg backup.gpg"]} />
@@ -1557,7 +1554,6 @@ export function BitcoinCoreWalletGuidePage() {
       <a className="skip-link" href="#guide">
         Skip to guide
       </a>
-      <ValueForValueRail language="en" />
 
       <SiteHeader />
       <div className="border-b border-border/60 bg-background/92">

@@ -37,7 +37,7 @@
 **Key differentiators:**
 - Practical Bitcoin-standard framing
 - Combination of advisory, writing, and community work
-- Credibility across both global and Balkan Bitcoin networks
+- Credibility across international Bitcoin education and operations
 - Direct connection to real projects, livestreams, and communities
 **How we do it differently:** The work combines lived experience, public writing, active project involvement, and direct community participation.
 **Why that's better:** Visitors get a more grounded path from ideas to action instead of disconnected content or pure commentary.
@@ -81,8 +81,8 @@
 | Theme | Proof |
 |-------|-------|
 | Practical credibility | 10,000+ hours in Bitcoin |
-| Real project involvement | Saifedean.com, TheSaifHouse.com, TwentyOne.World, DvadesetJedan.com |
-| Community depth | Global and Balkan Bitcoin network presence, livestreams, Telegram groups, local meetups |
+| Real project involvement | Saifedean.com, TheSaifHouse.com, TwentyOne.World, Practical Bitcoin Standard |
+| Community depth | Global Bitcoin network presence, livestreams, and local meetups |
 
 ## Goals
 **Business goal:** Position Pavao clearly and drive qualified direct outreach

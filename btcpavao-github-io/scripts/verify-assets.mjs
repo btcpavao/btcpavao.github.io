@@ -228,10 +228,6 @@ const twentyOneLogoSource = await readFile(
   new URL("../public/project-logos/twentyone-world-v2.svg", import.meta.url),
   "utf8"
 )
-const bitcoinCoreArticleSource = await readFile(
-  new URL("../src/bitcoin-core-article.txt", import.meta.url),
-  "utf8"
-)
 const bitcoinCoreEnglishArticleSource = await readFile(
   new URL("../src/bitcoin-core-article-en.txt", import.meta.url),
   "utf8"
@@ -276,34 +272,12 @@ const feedSource = await readFile(
   new URL("../dist/feed.xml", import.meta.url),
   "utf8"
 )
+const llmsSource = await readFile(
+  new URL("../dist/llms.txt", import.meta.url),
+  "utf8"
+)
 const distIndexHtml = await readFile(
   new URL("../dist/index.html", import.meta.url),
-  "utf8"
-)
-const migratedAiRedirectHtml = await readFile(
-  new URL("../dist/hr/ai-u-praksi/index.html", import.meta.url),
-  "utf8"
-)
-const migratedAiArticleRedirectHtml = await readFile(
-  new URL(
-    "../dist/hr/ai-u-praksi/jedan-covjek-ai-i-dva-mjeseca-rada/index.html",
-    import.meta.url
-  ),
-  "utf8"
-)
-const hrHomeRouteHtml = await readFile(
-  new URL("../dist/hr/index.html", import.meta.url),
-  "utf8"
-)
-const bitcoinCoreSeriesRouteHtml = await readFile(
-  new URL("../dist/hr/bitcoin-core/index.html", import.meta.url),
-  "utf8"
-)
-const bitcoinCoreArticleRouteHtml = await readFile(
-  new URL(
-    "../dist/hr/bitcoin-core/kako-bitcoin-core-generira-entropiju-kada-napravimo-novi-wallet/index.html",
-    import.meta.url
-  ),
   "utf8"
 )
 const enBitcoinCoreSeriesRouteHtml = await readFile(
@@ -323,10 +297,6 @@ const bitcoinCoreWalletGuideRouteHtml = await readFile(
 )
 const enBitcoinCoreCurriculumRouteHtml = await readFile(
   new URL("../dist/bitcoin-core/self-custody/index.html", import.meta.url),
-  "utf8"
-)
-const hrBitcoinCoreCurriculumRouteHtml = await readFile(
-  new URL("../dist/hr/bitcoin-core/self-custody/index.html", import.meta.url),
   "utf8"
 )
 const enBitcoinCoreArticleRouteHtml = await readFile(
@@ -372,16 +342,7 @@ const distHtmlDocuments = await Promise.all(
     html: await readFile(new URL(relativePath, distDirectoryUrl), "utf8"),
   }))
 )
-const sourceText = `${appSource}\n${homepageSource}\n${bitcoinCoreStartSource}\n${bitcoinCoreWalletGuideSource}\n${bitcoinCoreArticleSource}\n${bitcoinCoreEnglishArticleSource}\n${longRoadModuleSource}\n${bip39ArticleModuleSource}\n${valueForValueSource}\n${supportThankYouSource}`
-const bitcoinCoreArticleHash = createHash("sha256")
-  .update(bitcoinCoreArticleSource)
-  .digest("hex")
-
-assert(
-  bitcoinCoreArticleHash ===
-    "fe05d12e74b074d0576da5880edddfdf863890c7455fc0bebccb9b6f4c27568f",
-  "Bitcoin Core article source changed from the approved text with the requested visual list removed"
-)
+const sourceText = `${appSource}\n${homepageSource}\n${bitcoinCoreStartSource}\n${bitcoinCoreWalletGuideSource}\n${bitcoinCoreEnglishArticleSource}\n${longRoadModuleSource}\n${bip39ArticleModuleSource}\n${valueForValueSource}\n${supportThankYouSource}`
 
 const bitcoinCoreEnglishArticleHash = createHash("sha256")
   .update(bitcoinCoreEnglishArticleSource)
@@ -414,33 +375,6 @@ assert(
   "The BIP39 article source is incomplete or still uses friend"
 )
 
-function bitcoinCoreArticleStructure(source) {
-  const [, , ...bodyLines] = source.replace(/\r\n?/g, "\n").trim().split("\n")
-
-  return bodyLines
-    .join("\n")
-    .trim()
-    .split(/\n\s*\n/)
-    .map((chunk) => chunk.trim())
-    .filter(Boolean)
-    .map((chunk) => {
-      const visualMatch = chunk.match(/^\[\[VIZUAL (\d+)\]\]$/)
-
-      if (visualMatch) return `visual:${visualMatch[1]}`
-      if (/^\d+\.\s/.test(chunk)) return `heading:${chunk.match(/^\d+/)[0]}`
-      if (chunk === "Zaključak" || chunk === "Conclusion") return "conclusion"
-
-      return `copy:${chunk.split("\n").length}`
-    })
-}
-
-assert(
-  JSON.stringify(bitcoinCoreArticleStructure(bitcoinCoreArticleSource)) ===
-    JSON.stringify(
-      bitcoinCoreArticleStructure(bitcoinCoreEnglishArticleSource)
-    ),
-  "English and Croatian Bitcoin Core articles do not share the same block structure"
-)
 assert(
   sitemapSource.includes(
     "https://btcpavao.com/bitcoin-core/how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/"
@@ -488,7 +422,7 @@ assert(
 )
 assert(
   feedSource.includes(
-    "<title>BTC Pavao — Bitcoin Core, Bitcoin Standard and open writing</title>"
+    "<title>BTC Pavao — Bitcoin Core Self-Custody &amp; Bitcoin Standard Advisory</title>"
   ),
   "RSS feed title does not match the approved site identity"
 )
@@ -591,11 +525,6 @@ for (const { relativePath, html } of distHtmlDocuments) {
     assert(html.includes(`location.replace(${JSON.stringify(target)} + location.search + location.hash)`), `Lost bookmark context: ${relativePath}`)
     continue
   }
-  if (
-    relativePath.startsWith("hr/ai-u-praksi/") ||
-    relativePath === "hr/bitcoin-core/self-custody/index.html"
-  )
-    continue
   assertSocialMetadata(html, relativePath, allowedSocialCardImages)
   assert(
     !html.includes("bip39-wrong-thing-cover-share.jpg?v=20260821"),
@@ -695,26 +624,24 @@ for (const html of [indexHtml, distIndexHtml]) {
   )
 }
 
+const homeRegistryEntry = contentRegistry.find((item) => item.id === "home")
 assert(
-  distIndexHtml.includes(
-    "Build a Bitcoin life you can explain, recover, and maintain."
-  ) &&
+  distIndexHtml.includes("Own your Bitcoin without renting trust.") &&
     distIndexHtml.includes('src="/homepage-hero-v2.webp"') &&
     distIndexHtml.includes("/homepage-hero-v2-840.webp"),
   "Homepage was not prerendered"
 )
 assert(
-  distIndexHtml.includes("Start with first principles") &&
-    distIndexHtml.includes("Book a 15-minute introduction") &&
+  distIndexHtml.includes("Start the Self-Custody Course") &&
+    distIndexHtml.includes("Book a free 15-min call") &&
     !distIndexHtml.includes("Read the latest writing") &&
     !distIndexHtml.includes("Read latest writing"),
   "Homepage CTAs do not match the approved hierarchy"
 )
 assert(
-  distIndexHtml.includes(socialCardImages.homepage) &&
-    distIndexHtml.includes(
-      "Practical Bitcoin Standard advisory and first-principles Bitcoin Core education for people who want to understand, recover, and maintain their setup."
-    ),
+  homeRegistryEntry &&
+    distIndexHtml.includes(socialCardImages.homepage) &&
+    distIndexHtml.includes(homeRegistryEntry.description),
   "Homepage social metadata does not match the registry"
 )
 assert(
@@ -744,37 +671,23 @@ for (const entry of contentRegistry
   )
 }
 assert(
-  !sitemapSource.includes("/hr/ai-u-praksi/") &&
-    !feedSource.includes("/hr/ai-u-praksi/"),
-  "Migrated AI content remains in the BTC sitemap or feed"
+  !(await exists("dist/hr")),
+  "Croatian dist/hr directory must not exist"
 )
-assert(
-  migratedAiRedirectHtml.includes(
-    'rel="canonical" href="https://aipavao.com/writing"'
-  ) &&
-    migratedAiRedirectHtml.includes('name="robots" content="noindex,follow"') &&
-    migratedAiArticleRedirectHtml.includes(
-      "https://aipavao.com/writing/jedan-covjek-ai-i-dva-mjeseca-rada"
-    ),
-  "AI migration fallback redirects are incomplete"
-)
-assert(
-  hrHomeRouteHtml.includes("Hrvatski tekstovi") &&
-    hrHomeRouteHtml.includes("Bitcoin Core"),
-  "Croatian hub was not prerendered"
-)
-assert(
-  bitcoinCoreSeriesRouteHtml.includes(
-    "Kako Bitcoin Core generira entropiju kada napravimo novi wallet"
-  ) && bitcoinCoreSeriesRouteHtml.includes('src="/bitcoin-logo.svg"'),
-  "Bitcoin Core series page was not prerendered"
-)
-assert(
-  bitcoinCoreArticleRouteHtml.includes(
-    "Kad u Bitcoin Coreu napraviš novi wallet"
-  ),
-  "Bitcoin Core article body was not prerendered"
-)
+for (const [label, artifact] of [
+  ["sitemap.xml", sitemapSource],
+  ["feed.xml", feedSource],
+  ["llms.txt", llmsSource],
+  ["index.html", distIndexHtml],
+  ["bitcoin-core/index.html", enBitcoinCoreSeriesRouteHtml],
+  ["bitcoin-core/self-custody/index.html", enBitcoinCoreCurriculumRouteHtml],
+  ["entropy/index.html", enBitcoinCoreArticleRouteHtml],
+]) {
+  assert(
+    !/\/hr\/|hreflang="hr"|hr_HR|hr-HR|dvadesetjedan|ai-u-praksi/i.test(artifact),
+    `Croatian trace remained in ${label}`
+  )
+}
 assert(
   enBitcoinCoreSeriesRouteHtml.includes(
     "How Bitcoin Core Generates Entropy When You Create a New Wallet"
@@ -787,7 +700,7 @@ assert(
       "BIP39 Made the Wrong Thing Human-Readable"
     ) &&
     enBitcoinCoreSeriesRouteHtml.includes(
-      "Start with the first-principles self-custody curriculum. Use quick Core practice and the wallet guide for mechanics, and essays for the reasoning."
+      "Start with the self-custody curriculum if you want the full mental model"
     ),
   "English Bitcoin Core series page is incomplete"
 )
@@ -810,10 +723,6 @@ assert(
     practicalOperateIndex < practicalStartIndex &&
     practicalStartIndex < practicalRestoreIndex,
   "English Bitcoin Core hub must put curriculum before quick practice and the focused wallet guide"
-)
-assert(
-  bitcoinCoreSeriesRouteHtml.includes("Currently available in English"),
-  "Croatian Bitcoin Core hub is missing the English-only label"
 )
 assert(
   bitcoinCoreStartRouteHtml.includes(
@@ -874,19 +783,6 @@ for (const [label, html] of [
 }
 
 assert(
-  hrBitcoinCoreCurriculumRouteHtml.includes(
-    'name="robots" content="noindex,follow"'
-  ) &&
-    hrBitcoinCoreCurriculumRouteHtml.includes(
-      'rel="canonical" href="https://btcpavao.com/bitcoin-core/self-custody/"'
-    ) &&
-    hrBitcoinCoreCurriculumRouteHtml.includes(
-      "englishCurriculumDestination(location.search,location.hash)"
-    ) &&
-    !hrBitcoinCoreCurriculumRouteHtml.includes("course-title"),
-  "Retired Croatian curriculum must redirect to English, preserving lesson bookmarks"
-)
-assert(
   !enBitcoinCoreCurriculumRouteHtml.includes('hreflang="hr"') &&
     !enBitcoinCoreCurriculumRouteHtml.includes(
       'property="og:locale:alternate"'
@@ -931,7 +827,7 @@ assert(
 )
 assert(
   supportThankYouRouteHtml.includes("Thank you for returning value.") &&
-    supportThankYouRouteHtml.includes("Book a 15-minute introduction") &&
+    supportThankYouRouteHtml.includes("Book a free 15-min intro call") &&
     supportThankYouRouteHtml.includes(
       "https://cal.com/btcpavao/introductory-call"
     ) &&
@@ -948,6 +844,7 @@ assert(
 )
 assert(
   supportRouteHtml.includes("Keep useful Bitcoin work open.") &&
+    supportRouteHtml.includes("Value for Value") &&
     supportRouteHtml.includes(
       "<title>Support Open Bitcoin Education | BTC Pavao</title>"
     ) &&
@@ -992,27 +889,16 @@ for (const [label, html] of [
   )
 }
 
-assert(
-  [
-    "Tehnički zapis članka",
-    "Objavljeno",
-    "Posljednje ažuriranje",
-    "Tehnička provjera",
-    "Referentna Core verzija",
-    "Prijavite ispravak",
-  ].every((item) => bitcoinCoreArticleRouteHtml.includes(item)),
-  "Croatian entropy article is missing the technical article record"
-)
 for (const [label, html] of [
   ["The Long Road article", longRoadArticleRouteHtml],
   ["BIP39 article", bip39ArticleRouteHtml],
   ["English entropy article", enBitcoinCoreArticleRouteHtml],
 ]) {
   assert(
-    html.includes("Did this help you?") &&
-      html.includes("Return value") &&
+    html.includes("Did this save you time or headaches?") &&
+      html.includes("Support this work with sats") &&
       html.includes("/value-for-value-visual-840.webp") &&
-      (html.match(/Did this help you\?/g) ?? []).length === 1,
+      (html.match(/Did this save you time or headaches\?/g) ?? []).length === 1,
     `${label} is missing the reusable Value for Value block or renders it more than once`
   )
 }
@@ -1068,13 +954,6 @@ assert(
   "The Long Road article headings, lists, quotes, separators, or bold text were not rendered completely"
 )
 assert(
-  (bitcoinCoreArticleRouteHtml.match(/essay-section-icon/g) ?? [])
-    .length === 24 &&
-    bitcoinCoreArticleRouteHtml.includes("bitcoin-core-list") &&
-    bitcoinCoreArticleRouteHtml.includes('aria-label="Natrag na vrh"'),
-  "Bitcoin Core article formatting or navigation controls are incomplete"
-)
-assert(
   (enBitcoinCoreArticleRouteHtml.match(/essay-section-icon/g) ?? [])
     .length === 24 &&
     enBitcoinCoreArticleRouteHtml.includes("bitcoin-core-list") &&
@@ -1086,12 +965,6 @@ assert(
   "English Bitcoin Core article formatting or navigation controls are incomplete, or the removed translation link remains"
 )
 assert(
-  (bitcoinCoreArticleSource.match(/\[\[VIZUAL \d+\]\]/g) ?? []).length === 11 &&
-    !bitcoinCoreArticleSource.includes("— prompt]") &&
-    !bitcoinCoreArticleSource.includes("Prompt:"),
-  "Bitcoin Core article source does not contain exactly 11 clean visual markers"
-)
-assert(
   (bitcoinCoreEnglishArticleSource.match(/\[\[VIZUAL \d+\]\]/g) ?? [])
     .length === 11 &&
     (bitcoinCoreEnglishArticleSource.match(/^\d+\.\s/gm) ?? []).length === 23 &&
@@ -1101,12 +974,6 @@ assert(
 )
 for (let index = 1; index <= 11; index += 1) {
   const number = String(index).padStart(2, "0")
-  assert(
-    bitcoinCoreArticleRouteHtml.includes(
-      `/bitcoin-core-entropija-${number}.webp`
-    ),
-    `Bitcoin Core article is missing visual ${number}`
-  )
   assert(
     enBitcoinCoreArticleRouteHtml.includes(
       `/bitcoin-core-entropija-${number}.webp`
@@ -1129,19 +996,6 @@ for (let index = 1; index <= 13; index += 1) {
   )
 }
 assert(
-  bitcoinCoreArticleRouteHtml.includes(
-    'rel="canonical" href="https://btcpavao.com/hr/bitcoin-core/kako-bitcoin-core-generira-entropiju-kada-napravimo-novi-wallet/"'
-  ) &&
-    bitcoinCoreArticleRouteHtml.includes(
-      'property="article:section" content="Bitcoin Core"'
-    ) &&
-    bitcoinCoreArticleRouteHtml.includes(socialCardImages.bitcoinCore) &&
-    bitcoinCoreArticleRouteHtml.includes(
-      "/bitcoin-core-entropija-cover-v2.webp"
-    ),
-  "Bitcoin Core article metadata is incomplete"
-)
-assert(
   enBitcoinCoreArticleRouteHtml.includes('<html lang="en">') &&
     enBitcoinCoreArticleRouteHtml.includes(
       'rel="canonical" href="https://btcpavao.com/bitcoin-core/how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/"'
@@ -1150,17 +1004,15 @@ assert(
       'property="og:locale" content="en_US"'
     ) &&
     enBitcoinCoreArticleRouteHtml.includes('"inLanguage":"en-US"') &&
-    enBitcoinCoreArticleRouteHtml.includes(
-      'hreflang="hr" href="https://btcpavao.com/hr/bitcoin-core/kako-bitcoin-core-generira-entropiju-kada-napravimo-novi-wallet/"'
-    ) &&
+    !enBitcoinCoreArticleRouteHtml.includes('hreflang="hr"') &&
+    !enBitcoinCoreArticleRouteHtml.includes('og:locale:alternate') &&
     enBitcoinCoreArticleRouteHtml.includes(
       'hreflang="en" href="https://btcpavao.com/bitcoin-core/how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/"'
     ) &&
     enBitcoinCoreArticleRouteHtml.includes(
       'hreflang="x-default" href="https://btcpavao.com/bitcoin-core/how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/"'
-    ) &&
-    bitcoinCoreArticleRouteHtml.includes("English version"),
-  "English Bitcoin Core article language metadata or reciprocal links are incomplete"
+    ),
+  "English Bitcoin Core article language metadata is incomplete"
 )
 assert(
   longRoadArticleRouteHtml.includes('<html lang="en">') &&
@@ -1201,9 +1053,6 @@ assert(
   "The BIP39 article metadata is incomplete"
 )
 assertStructuredDataIsValid(distIndexHtml, "Homepage")
-assertStructuredDataIsValid(hrHomeRouteHtml, "Croatian hub")
-assertStructuredDataIsValid(bitcoinCoreSeriesRouteHtml, "Bitcoin Core series")
-assertStructuredDataIsValid(bitcoinCoreArticleRouteHtml, "Bitcoin Core article")
 assertStructuredDataIsValid(
   enBitcoinCoreSeriesRouteHtml,
   "English Bitcoin Core series"
@@ -1259,7 +1108,6 @@ const lazyChunkSources = await Promise.all(
       readFile(new URL(`../dist/assets/${name}`, import.meta.url), "utf8")
     )
 )
-const bitcoinCoreArticleBodyProbe = "Kad u Bitcoin Coreu napraviš novi wallet"
 const bitcoinCoreEnglishArticleBodyProbe =
   "When you create a new wallet in Bitcoin Core"
 const longRoadArticleBodyProbe =
@@ -1270,10 +1118,6 @@ assert(
   // Allow the published article registry metadata; article bodies stay lazy.
   entryScriptBytes < 361_000,
   `Entry bundle is too large: ${entryScriptBytes} bytes`
-)
-assert(
-  !entryScript.includes(bitcoinCoreArticleBodyProbe),
-  "Entry chunk includes the Bitcoin Core article body"
 )
 assert(
   !entryScript.includes(bitcoinCoreEnglishArticleBodyProbe),
@@ -1289,9 +1133,9 @@ assert(
 )
 assert(
   lazyChunkSources.some((source) =>
-    source.includes(bitcoinCoreArticleBodyProbe)
+    source.includes(bitcoinCoreEnglishArticleBodyProbe)
   ),
-  "Bitcoin Core article body was not found in a lazy chunk"
+  "English Bitcoin Core article body was not found in a lazy chunk"
 )
 assert(
   lazyChunkSources.some((source) =>
@@ -1316,7 +1160,7 @@ assert(
   "Motionwind remains in package.json"
 )
 assert(
-  (appSource.match(/relative isolate min-h-screen/g) ?? []).length === 2 &&
+  (appSource.match(/relative isolate min-h-screen/g) ?? []).length === 1 &&
     homepageSource.includes("home-page min-h-screen") &&
     bitcoinCoreStartSource.includes("min-h-screen bg-background"),
   "A page shell is missing its isolated stacking context"

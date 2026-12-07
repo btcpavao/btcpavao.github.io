@@ -4,14 +4,16 @@ import { StrictMode, type ReactNode } from "react"
 import { createRoot, hydrateRoot } from "react-dom/client"
 
 import "./index.css"
-import { CurriculumRedirect } from "./components/curriculum-redirect"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import {
-  BITCOIN_CORE_CURRICULUM_PATH,
-  DEBIAN_IMAGE_VERIFICATION_PATH,
+  BIP39_WRONG_THING_ARTICLE_PATH,
   BITCOIN_CORE_WALLET_GUIDE_PATH,
+  DEBIAN_IMAGE_VERIFICATION_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH,
+  EN_BITCOIN_CORE_SERIES_PATH,
+  LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH,
+  MULTISIG_NOT_DOLLAR_AMOUNT_ARTICLE_PATH,
   needsBitcoinCoreArticleSource,
   needsLongRoadArticleSource,
   needsBip39ArticleSource,
@@ -22,6 +24,14 @@ import {
   NOT_FOUND_PATH,
 } from "@/routes"
 
+const appRoutes = new Set([
+  EN_BITCOIN_CORE_SERIES_PATH,
+  EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH,
+  LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH,
+  MULTISIG_NOT_DOLLAR_AMOUNT_ARTICLE_PATH,
+  BIP39_WRONG_THING_ARTICLE_PATH,
+])
+
 async function startApp() {
   const root = document.getElementById("root")!
   const initialPath = normalizePath(window.location.pathname)
@@ -31,9 +41,7 @@ async function startApp() {
 
   if (needsBitcoinCoreArticleSource(initialPath)) {
     initialBitcoinCoreArticleSource = (
-      initialPath === EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH
-        ? await import("./bitcoin-core-article-en.txt?raw")
-        : await import("./bitcoin-core-article.txt?raw")
+      await import("./bitcoin-core-article-en.txt?raw")
     ).default
   }
 
@@ -62,8 +70,6 @@ async function startApp() {
   } else if (initialPath === "/") {
     const { Homepage } = await import("./homepage")
     routedPage = <Homepage />
-  } else if (initialPath === BITCOIN_CORE_CURRICULUM_PATH) {
-    routedPage = <CurriculumRedirect />
   } else if (initialPath === EN_BITCOIN_CORE_CURRICULUM_PATH) {
     const { BitcoinCoreCurriculumEnPage } =
       await import("./bitcoin-core-curriculum-en")
@@ -81,7 +87,7 @@ async function startApp() {
   } else if (initialPath === SUPPORT_PATH) {
     const { SupportPage } = await import("./support")
     routedPage = <SupportPage />
-  } else if (initialPath === NOT_FOUND_PATH) {
+  } else if (initialPath === NOT_FOUND_PATH || !appRoutes.has(initialPath)) {
     const { NotFoundPage } = await import("./not-found")
     routedPage = <NotFoundPage />
   } else {

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 
 type TutorialMetadataProps = {
-  language: "en" | "hr"
+  language?: "en"
   goal: ReactNode
   difficulty: ReactNode
   estimatedTime: ReactNode
@@ -29,23 +29,10 @@ const labels = {
     outcome: "Expected outcome",
     lastReviewed: "Last reviewed",
   },
-  hr: {
-    title: "Prije početka",
-    goal: "Cilj",
-    difficulty: "Težina",
-    estimatedTime: "Procijenjeno vrijeme",
-    realBitcoin: "Stvarni bitcoin",
-    softwareVersion: "Verzija softvera",
-    operatingSystems: "Operacijski sustavi",
-    recommendedOs: "Preporučeni OS",
-    prerequisites: "Preduvjeti",
-    outcome: "Očekivani rezultat",
-    lastReviewed: "Zadnja provjera",
-  },
 } as const
 
 export function TutorialMetadata({
-  language,
+  language = "en",
   goal,
   difficulty,
   estimatedTime,

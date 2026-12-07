@@ -53,7 +53,7 @@ export function validateSubmission(input: unknown): Submission | null {
     )
   )
     return null
-  if (data.locale && !["en", "hr"].includes(data.locale)) return null
+  if (data.locale && data.locale !== "en") return null
   if (data.pageUrl) {
     try {
       const url = new URL(data.pageUrl)

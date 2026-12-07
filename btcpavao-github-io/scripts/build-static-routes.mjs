@@ -1,4 +1,3 @@
-import { retiredCurriculumPath, englishCurriculumPath, retiredLessonSlugs, englishCurriculumDestination } from "../content/curriculum-redirect.mjs"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 
 import {
@@ -94,7 +93,7 @@ function headExtras(entry) {
       headline: entry.title,
       description: entry.description,
       url: absolute(entry.path),
-      inLanguage: entry.locale === "hr" ? "hr-HR" : "en-US",
+      inLanguage: "en-US",
       ...(entry.publishedAt ? { datePublished: entry.publishedAt } : {}),
       ...(entry.updatedAt ? { dateModified: entry.updatedAt } : {}),
       author: {
@@ -144,10 +143,9 @@ function renderRoute(baseHtml, entry) {
   html = replaceMeta(
     html,
     /<meta\s+property="og:locale"[^>]*>/,
-    `<meta property="og:locale" content="${entry.locale === "hr" ? "hr_HR" : "en_US"}" />`
+    '<meta property="og:locale" content="en_US" />'
   )
   html = html.replace(/\s*<meta\s+property="og:locale:alternate"[^>]*>/g, "")
-  if (entry.translationPath) html = replaceMeta(html, /<meta\s+property="og:locale:alternate"[^>]*>/, `<meta property="og:locale:alternate" content="${entry.locale === "hr" ? "en_US" : "hr_HR"}" />`)
   html = replaceMeta(html, /<meta\s+property="og:image"[^>]*>/, `<meta property="og:image" content="${image}" />`)
   html = replaceMeta(html, /<meta\s+property="og:image:type"[^>]*>/, `<meta property="og:image:type" content="${imageType}" />`)
   html = replaceMeta(html, /<meta\s+property="og:image:width"[^>]*>/, `<meta property="og:image:width" content="${entry.imageWidth}" />`)
@@ -174,22 +172,7 @@ function sitemapXml(entries) {
 
 function rssXml(entries) {
   const items = entries.filter((entry) => entry.rss && entry.indexable).sort((a, b) => String(b.updatedAt ?? b.publishedAt ?? "").localeCompare(String(a.updatedAt ?? a.publishedAt ?? ""))).map((entry) => `<item><title>${escapeXml(entry.title)}</title><link>${escapeXml(absolute(entry.path))}</link><guid isPermaLink="true">${escapeXml(absolute(entry.path))}</guid><description>${escapeXml(entry.description)}</description>${entry.publishedAt ? `<pubDate>${new Date(`${entry.publishedAt}T12:00:00Z`).toUTCString()}</pubDate>` : ""}</item>`).join("")
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>BTC Pavao — Bitcoin Core, Bitcoin Standard and open writing</title><link>${SITE_URL}/</link><description>Practical Bitcoin Core education, Bitcoin Standard advisory and open writing.</description><language>en</language>${items}</channel></rss>\n`
-}
-
-const migratedAiRedirects = {
-  "/hr/ai-u-praksi/": "https://aipavao.com/writing",
-  "/hr/ai-u-praksi/jedan-covjek-ai-i-dva-mjeseca-rada/":
-    "https://aipavao.com/writing/jedan-covjek-ai-i-dva-mjeseca-rada",
-  "/hr/ai-u-praksi/od-diktata-do-objavljene-stranice/":
-    "https://aipavao.com/writing/od-diktata-do-objavljene-stranice",
-  "/hr/ai-u-praksi/kako-sam-uz-ai-naucio-matematiku-bitcoin-trenda/":
-    "https://aipavao.com/writing/kako-sam-uz-ai-naucio-matematiku-bitcoin-trenda",
-}
-
-function redirectDocument(destination) {
-  const safeDestination = escapeHtml(destination)
-  return `<!doctype html><html lang="hr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="noindex,follow" /><link rel="canonical" href="${safeDestination}" /><meta http-equiv="refresh" content="0;url=${safeDestination}" /><title>Preseljeno na AI Pavao</title><script>location.replace(${JSON.stringify(destination)}+location.search+location.hash)</script></head><body><p>Ovaj je sadržaj preseljen na <a href="${safeDestination}">AI Pavao</a>.</p></body></html>`
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>BTC Pavao — Bitcoin Core Self-Custody &amp; Bitcoin Standard Advisory</title><link>${SITE_URL}/</link><description>Own Bitcoin without turning your life into a hardware project. First-principles Bitcoin Core self-custody education and practical Bitcoin Standard advisory.</description><language>en</language>${items}</channel></rss>\n`
 }
 
 const baseHtml = await readFile(distIndexUrl, "utf8")
@@ -211,21 +194,14 @@ for (const entry of getPublishedContent().filter(({ locale }) => locale === "en"
   await writeFile(new URL("index.html", directory), `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="${escapeHtml(destination)}"><title>Page moved | BTC Pavao</title><script>location.replace(${JSON.stringify(entry.path)} + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${escapeHtml(destination)}"></noscript></head><body><a href="${escapeHtml(destination)}">Continue to the page</a></body></html>`)
 }
 
-for (const [sourcePath, destination] of Object.entries(migratedAiRedirects)) {
-  const directoryUrl = new URL(`../dist${sourcePath}`, import.meta.url)
-  await mkdir(directoryUrl, { recursive: true })
-  await writeFile(new URL("index.html", directoryUrl), redirectDocument(destination))
-}
-
-const retiredCurriculumDirectory = new URL(`../dist${retiredCurriculumPath}`, import.meta.url)
-await mkdir(retiredCurriculumDirectory, { recursive: true })
-const curriculumRedirectScript = `const englishCurriculumPath=${JSON.stringify(englishCurriculumPath)};const retiredLessonSlugs=${JSON.stringify(retiredLessonSlugs)};${englishCurriculumDestination.toString()};location.replace(englishCurriculumDestination(location.search,location.hash));`
-await writeFile(new URL("index.html", retiredCurriculumDirectory), `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="noindex,follow" /><link rel="canonical" href="${absolute(englishCurriculumPath)}" /><title>The curriculum is now in English | BTC Pavao</title><script>${curriculumRedirectScript.replaceAll("<", "\\u003c")}</script><noscript><meta http-equiv="refresh" content="0;url=${englishCurriculumPath}" /></noscript></head><body><p>The curriculum is now in English. <a href="${englishCurriculumPath}">Continue to the Bitcoin Core curriculum</a>.</p></body></html>`)
-
 const notFound = contentRegistry.find((entry) => entry.id === "not-found")
 if (!notFound) throw new Error("The content registry is missing the 404 page.")
 await writeFile(new URL("../dist/404.html", import.meta.url), renderRoute(baseHtml, notFound))
-await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemapXml(getPublishedContent()))
-await writeFile(new URL("../dist/feed.xml", import.meta.url), rssXml(getPublishedContent()))
+const generatedSitemap = sitemapXml(getPublishedContent())
+const generatedFeed = rssXml(getPublishedContent())
+await writeFile(new URL("../dist/sitemap.xml", import.meta.url), generatedSitemap)
+await writeFile(new URL("../dist/feed.xml", import.meta.url), generatedFeed)
+await writeFile(new URL("../public/sitemap.xml", import.meta.url), generatedSitemap)
+await writeFile(new URL("../public/feed.xml", import.meta.url), generatedFeed)
 
 console.log(`Prerendered ${getPublishedContent().length} public routes, 404.html, sitemap.xml and feed.xml.`)

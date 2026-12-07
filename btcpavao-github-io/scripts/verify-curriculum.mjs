@@ -6,10 +6,6 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { build } from "esbuild"
-import {
-  englishCurriculumDestination,
-  retiredLessonSlugs,
-} from "../content/curriculum-redirect.mjs"
 const temporary = await mkdtemp(path.join(tmpdir(), "curriculum-check-"))
 try {
   async function bundle(source, name) {
@@ -202,35 +198,6 @@ try {
       assert.ok(ancestors("mainnet-small-test").has("real-restore"))
       assert.ok(ancestors("single-sig-mastery").has("offline-recovery"))
       assert.ok(ancestors("single-sig-mastery").has("recovery-failure-drills"))
-    }
-  )
-  check(
-    "All retained Croatian bookmarks redirect to available English lessons",
-    () => {
-      assert.equal(Object.keys(retiredLessonSlugs).length, 64)
-      for (const [oldSlug, newSlug] of Object.entries(retiredLessonSlugs)) {
-        assert.ok(en.findLessonBySlug(newSlug), newSlug)
-        assert.equal(
-          englishCurriculumDestination(
-            "?from=bookmark",
-            "#lesson/" + encodeURIComponent(oldSlug)
-          ),
-          "/bitcoin-core/self-custody/?from=bookmark#lesson/" +
-            encodeURIComponent(newSlug)
-        )
-      }
-      assert.equal(
-        englishCurriculumDestination(),
-        "/bitcoin-core/self-custody/"
-      )
-      assert.equal(
-        englishCurriculumDestination("", "#lesson/%ZZ"),
-        "/bitcoin-core/self-custody/#lesson/%ZZ"
-      )
-      assert.equal(
-        englishCurriculumDestination("", "#lesson/https://example.com"),
-        "/bitcoin-core/self-custody/#lesson/https%3A%2F%2Fexample.com"
-      )
     }
   )
   check(
@@ -1248,10 +1215,6 @@ try {
       assert.equal(find("multisig-signet").slug, "2-of-3-on-regtest")
       assert.equal(en.findLessonBySlug("2-of-3-on-regtest")?.lesson.id, "multisig-signet")
       assert.equal(en.findLessonBySlug("2-of-3-on-signet")?.lesson.id, "multisig-signet")
-      assert.equal(
-        englishCurriculumDestination("", "#lesson/2-of-3-na-signetu"),
-        "/bitcoin-core/self-custody/#lesson/2-of-3-on-regtest"
-      )
       const part2Numbers = entries
         .filter((e) => e.phase.id === "1" && e.lesson.optional)
         .map((e) => ({

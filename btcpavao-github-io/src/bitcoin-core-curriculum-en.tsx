@@ -51,7 +51,6 @@ import {
   type PlayerLesson,
 } from "@/bitcoin-core-curriculum-player-en-data"
 import { SiteHeader } from "@/components/site-header"
-import { ValueForValueRail } from "@/components/value-for-value"
 import {
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_SERIES_PATH,
@@ -116,9 +115,7 @@ function useCurriculumMetadata() {
     canonical.href = url
 
     document.head
-      .querySelectorAll(
-        'link[rel="alternate"][hreflang="hr"], meta[property="og:locale:alternate"]'
-      )
+      .querySelectorAll('meta[property="og:locale:alternate"]')
       .forEach((element) => element.remove())
     const alternates = [
       { lang: "en", href: url },
@@ -769,7 +766,6 @@ export function BitcoinCoreCurriculumEnPage() {
       <a className="skip-link" href="#curriculum-content">
         Skip to content
       </a>
-      {!activeEntry && <ValueForValueRail language="en" persistent />}
       <SiteHeader />
 
       <div className="curriculum-header curriculum-header--course">

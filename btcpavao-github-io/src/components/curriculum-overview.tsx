@@ -50,7 +50,7 @@ export function CurriculumOverview({
   onImportProgress,
   onReset,
 }: {
-  language: "en" | "hr"
+  language: "en"
   phases: CurriculumPhase[]
   entries: Entry[]
   version: string
@@ -72,7 +72,6 @@ export function CurriculumOverview({
   ) => void
   onReset: () => void
 }) {
-  const tr = (en: string, hr: string) => (language === "en" ? en : hr)
   const required = entries.filter((e) => !e.lesson.optional)
   const milestones = milestoneProgress(
     curriculumMilestones(phases),
@@ -100,16 +99,13 @@ export function CurriculumOverview({
               <span>Bitcoin Core · v{version}</span>
             </div>
             <h1 id="course-title">
-              {tr(
-                "Understand the system. Own your bitcoin.",
-                "Tvoj bitcoin. Jedan jasan korak za drugim."
-              )}
+              Understand the system. Own your bitcoin.
             </h1>
             <p className="course-hero__lede">
-              {tr(
-                "Understand what you trust. Learn to control your Linux computer, start clean and verify Core. Practice a simple wallet and recovery with test coins. Add complexity only when it solves a real problem.",
-                "Počni modelom prijetnji, vježbaj na Signetu i nauči obnoviti novčanik i potpisivati offline. Mainnet pripremi tek nakon uspješnih vježbi oporavka."
-              )}
+              Start with your threat model, take control of a clean Linux
+              machine, and prove you can restore an encrypted Bitcoin Core
+              wallet using valueless test coins. Add offline signing and
+              advanced policies only when they solve a real threat.
             </p>
             <div className="course-hero__actions">
               <button
@@ -118,26 +114,24 @@ export function CurriculumOverview({
                 onClick={returning && continueEntry ? onContinue : onStart}
               >
                 {returning && continueEntry
-                  ? tr("Continue: ", "Nastavi: ") + continueEntry.lesson.title
+                  ? `Continue: ${continueEntry.lesson.title}`
                   : done === milestones.length
                     ? "Review your completed foundation"
-                    : tr("Start with first principles", "Kreni od osnova")}
+                    : "Start Part I: Threat model"}
                 <ArrowRight aria-hidden="true" />
               </button>
             </div>
             <p className="course-local-note">
-              {tr(
-                "No real bitcoin is needed for the main course. Progress stays in this browser.",
-                "Za prve vježbe ne trebaju stvarni bitcoini. Napredak ostaje u ovom pregledniku."
-              )}
+              No real bitcoin is needed for the main course. Progress stays in
+              this browser.
             </p>
           </div>
           <aside
             className="course-progress-card"
-            aria-label={tr("Your learning progress", "Tvoj napredak")}
+            aria-label="Your learning progress"
           >
             <div className="course-progress-card__heading">
-              <span>{tr("The main path", "Glavni put")}</span>
+              <span>The main path</span>
               <strong>
                 {done} / {milestones.length}
               </strong>
@@ -146,15 +140,12 @@ export function CurriculumOverview({
             <progress
               value={done}
               max={milestones.length}
-              aria-label={tr("Main path progress", "Napredak glavnog puta")}
+              aria-label="Main path progress"
             />
             <p>
-              {tr(
-                drafts
-                  ? `${drafts} exercises remain in review.`
-                  : "Expand a milestone below to see its steps and your progress. Optional lessons and Part III never count against completion.",
-                `${drafts} obaveznih vježbi još čeka tehničku provjeru. Vođeni put na njima staje; svi nacrti dostupni su za čitanje.`
-              )}
+              {drafts
+                ? `${drafts} exercises remain in review.`
+                : "Expand a milestone below to see its steps and your progress. Optional lessons and Part III never count against completion."}
             </p>
             {hasRetainedProgress && (
               <p className="course-local-note">
@@ -163,7 +154,7 @@ export function CurriculumOverview({
                 skills need their own results.
               </p>
             )}
-            {language === "en" && syncState && onImportProgress && (
+            {syncState && onImportProgress && (
               <CurriculumProgressSync
                 lessons={entries.map((entry) => entry.lesson)}
                 state={syncState}
@@ -173,7 +164,7 @@ export function CurriculumOverview({
             {returning && (
               <button type="button" className="course-reset" onClick={onReset}>
                 <RefreshCcw aria-hidden="true" />
-                {tr("Reset local progress", "Poništi lokalni napredak")}
+                Reset local progress
               </button>
             )}
           </aside>
@@ -442,86 +433,54 @@ export function CurriculumOverview({
           </details>
           <CurriculumHelp overview />
           <details className="course-lesson-details">
-            <summary>
-              {tr(
-                "Computers, software and versions",
-                "Alati, arhitektura i verzije"
-              )}
-            </summary>
+            <summary>Computers, software and versions</summary>
             <p>
-              {tr(
-                "Start with one ordinary computer reserved for practice, running Debian Stable and Bitcoin Core. Learn creation, encryption, payments, backups and restoration before the one-wallet mastery checkpoint. After that checkpoint, the recommended savings setup separates online verification and coordination from offline private-key signing on a second dedicated Debian computer.",
-                "Zadana postava koristi dva namjenska generička računala s Debianom Stable i Bitcoin Coreom. Online puni čvor ima watch-only novčanik za štednju. Trajni offline potpisnik čuva šifrirane privatne ključeve i ne treba blockchain. Javni descriptori i PSBT prelaze kontroliranu granicu."
-              )}
+              Start with one ordinary computer reserved for practice, running
+              Debian Stable and Bitcoin Core. Learn creation, encryption,
+              payments, backups and restoration before the one-wallet mastery
+              checkpoint. After that checkpoint, the recommended savings setup
+              separates online verification and coordination from offline
+              private-key signing on a second dedicated Debian computer.
             </p>
             <p>
-              {tr(
-                "The examples use x86-64 computers, the processor family also called amd64. Other maintained Linux systems can work too. Tails, an operating system started from a USB drive, is an optional later topic. You do not need to choose between these alternatives before learning the default setup.",
-                "Primjeri koriste Debian Stable na x86-64 hardveru. Druge održavane Linux distribucije ostaju valjane alternative. Tails je izboran kada modelu prijetnji koristi smanjenje trajnog stanja OS-a. Prvo nauči zadanu postavu."
-              )}
+              The examples use x86-64 computers, the processor family also
+              called amd64. Other maintained Linux systems can work too. Tails,
+              an operating system started from a USB drive, is an optional later
+              topic. You do not need to choose between these alternatives before
+              learning the default setup.
             </p>
             <p>
-              {referenceVersion} · {tr("Curriculum", "Kurikulum")} v{version}.{" "}
-              {tr(
-                "Baseline procedures and the Regtest lab pin Bitcoin Core 31.1, while current Vault v0.9.0 and Node interface captures run Bitcoin Core 32.1. Review scope and source links are listed in each lesson. A content update does not imply that every operating-system combination has been tested. Lesson times separate hands-on work from time spent waiting for synchronization or confirmations.",
-                "Opseg pregleda i izvori navedeni su u svakoj lekciji. Dorada sadržaja ne znači da je svaka kombinacija sustava praktično provjerena. Aktivan rad i čekanje sinkronizacije ili potvrda odvojeni su."
-              )}
+              {referenceVersion} · Curriculum v{version}.{" "}
+              Baseline procedures and the Regtest lab pin Bitcoin Core 31.1,
+              while current Vault v0.9.0 and Node interface captures run Bitcoin
+              Core 32.1. Review scope and source links are listed in each lesson.
+              A content update does not imply that every operating-system
+              combination has been tested. Lesson times separate hands-on work
+              from time spent waiting for synchronization or confirmations.
             </p>
-            <CustodyArchitecture language={language} />
+            <CustodyArchitecture />
             <p>
-              {tr("Content updated", "Sadržaj ažuriran")}:{" "}
-              {CUSTODY_CONTENT_UPDATED}.{" "}
-              {tr(
-                "Hands-on scope is recorded per lesson; a source review does not certify an operating-system installation or physical setup.",
-                "Ovo nije novi datum praktične provjere."
-              )}
+              Content updated: {CUSTODY_CONTENT_UPDATED}. Hands-on scope is
+              recorded per lesson; a source review does not certify an
+              operating-system installation or physical setup.
             </p>
             <TutorialMetadata
               language={language}
-              goal={tr(
-                "Practice signing and independent wallet recovery.",
-                "Uvježbaj potpisivanje i neovisni oporavak novčanika."
-              )}
-              difficulty={tr(
-                "Beginner, then guided practice",
-                "Početnik, zatim vođena vježba"
-              )}
-              estimatedTime={tr(
-                "Per lesson; synchronization and confirmations take additional time",
-                "Po lekciji; sinkronizacija i potvrde traže dodatno vrijeme"
-              )}
-              realBitcoin={tr(
-                "Signet first; a limited mainnet test after recovery",
-                "Prvo Signet; ograničen mainnet test nakon oporavka"
-              )}
+              goal="Practice signing and independent wallet recovery."
+              difficulty="Beginner, then guided practice"
+              estimatedTime="Per lesson; synchronization and confirmations take additional time"
+              realBitcoin="Signet first; a limited mainnet test after recovery"
               softwareVersion={`${referenceVersion} · Curriculum v${version}`}
-              operatingSystems={tr(
-                "Examples use Debian Stable on x86-64; other supported Core platforms can be used for practice",
-                "Referentni Debian Stable x86-64; drugi Core sustavi za vježbu"
-              )}
-              recommendedOs={tr(
-                "Debian Stable for the online node and persistent offline signer",
-                "Debian Stable za online čvor i trajni offline potpisnik"
-              )}
-              prerequisites={tr(
-                "Basic file handling; practical prerequisites are listed at each checkpoint",
-                "Osnovni rad s datotekama; praktični preduvjeti navedeni su uz svaku provjeru"
-              )}
-              outcome={tr(
-                "Written instructions for receiving, signing, backing up and recovering",
-                "Dokumentiran postupak primanja, potpisivanja, backupa i obnove"
-              )}
-              lastReviewed={tr(
-                "Source and hands-on review dates and scope are listed per lesson",
-                "Datumi i opseg navedeni su po lekciji; nacrti čekaju praktičnu provjeru"
-              )}
+              operatingSystems="Examples use Debian Stable on x86-64; other supported Core platforms can be used for practice"
+              recommendedOs="Debian Stable for the online node and persistent offline signer"
+              prerequisites="Basic file handling; practical prerequisites are listed at each checkpoint"
+              outcome="Written instructions for receiving, signing, backing up and recovering"
+              lastReviewed="Source and hands-on review dates and scope are listed per lesson"
             />
           </details>
           <p className="course-local-note">
-            {tr(
-              "Never enter a password, recovery words, private key or wallet file on this website.",
-              "Na ovoj stranici nikada ne unosi lozinku, seed, privatni ključ ni datoteku novčanika."
-            )}
+            Never enter a password, recovery words, private key or wallet file on
+            this website.
           </p>
         </section>
       </CurriculumSearch>

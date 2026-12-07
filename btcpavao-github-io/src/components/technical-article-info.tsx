@@ -5,7 +5,7 @@ type SourceLink = {
 }
 
 type TechnicalArticleInfoProps = {
-  language: "en" | "hr"
+  language?: "en"
   published: string
   updated: string
   coreVersion: string
@@ -16,57 +16,43 @@ type TechnicalArticleInfoProps = {
 const REPOSITORY_URL = "https://github.com/btcpavao/btcpavao.github.io"
 
 export function TechnicalArticleInfo({
-  language,
   published,
   updated,
   coreVersion,
   sourcePath,
   sources,
 }: TechnicalArticleInfoProps) {
-  const isEnglish = language === "en"
   const correctionUrl = `${REPOSITORY_URL}/issues/new?title=${encodeURIComponent(
     `Correction: ${sourcePath}`
   )}`
 
   return (
     <aside
-      aria-label={
-        isEnglish
-          ? "Technical article information"
-          : "Tehnički podaci o članku"
-      }
+      aria-label="Technical article information"
       className="article-shell mt-8 rounded-[1.75rem] border border-border/70 bg-card/76 p-5 shadow-sm sm:p-7"
     >
       <p className="text-xs font-semibold tracking-[0.18em] text-bitcoin uppercase">
-        {isEnglish ? "Technical article record" : "Tehnički zapis članka"}
+        Technical article record
       </p>
 
       <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <dt className="font-semibold text-foreground">
-            {isEnglish ? "Published" : "Objavljeno"}
-          </dt>
+          <dt className="font-semibold text-foreground">Published</dt>
           <dd className="mt-1 leading-6 text-muted-foreground">{published}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-foreground">
-            {isEnglish ? "Last updated" : "Posljednje ažuriranje"}
-          </dt>
+          <dt className="font-semibold text-foreground">Last updated</dt>
           <dd className="mt-1 leading-6 text-muted-foreground">{updated}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-foreground">
-            {isEnglish ? "Technical review" : "Tehnička provjera"}
-          </dt>
+          <dt className="font-semibold text-foreground">Technical review</dt>
           <dd className="mt-1 leading-6 text-muted-foreground">
-            {isEnglish
-              ? "Checked against primary sources"
-              : "Provjereno prema primarnim izvorima"}
+            Checked against primary sources
           </dd>
         </div>
         <div>
           <dt className="font-semibold text-foreground">
-            {isEnglish ? "Core reference version" : "Referentna Core verzija"}
+            Core reference version
           </dt>
           <dd className="mt-1 leading-6 text-muted-foreground">
             Bitcoin Core {coreVersion}
@@ -75,9 +61,7 @@ export function TechnicalArticleInfo({
       </dl>
 
       <div className="mt-6 border-t border-border/60 pt-5">
-        <p className="text-sm font-semibold text-foreground">
-          {isEnglish ? "Sources" : "Izvori"}
-        </p>
+        <p className="text-sm font-semibold text-foreground">Sources</p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3 text-sm">
           {sources.map((source) => (
             <a
@@ -96,7 +80,7 @@ export function TechnicalArticleInfo({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {isEnglish ? "Report a correction" : "Prijavite ispravak"}
+            Report a correction
           </a>
           <a
             className="font-medium text-bitcoin underline decoration-bitcoin/35 underline-offset-4 hover:decoration-bitcoin"
@@ -104,7 +88,7 @@ export function TechnicalArticleInfo({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {isEnglish ? "View source" : "Pogledajte izvor"}
+            View source
           </a>
         </div>
       </div>

@@ -31,6 +31,7 @@ const footerGroups = [
       { label: "Value for Value", href: "/support/" },
       { label: "GitHub", href: "https://github.com/btcpavao", external: true },
       { label: "PGP signing key", href: "/pgp.txt" },
+      { label: "RSS feed", href: "/feed.xml" },
       { label: "Report a correction", href: "https://github.com/btcpavao/btcpavao.github.io/issues/new", external: true },
     ],
   },
@@ -44,7 +45,7 @@ export function SiteFooter() {
           <div>
             <SiteBrandLink />
             <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
-              Bitcoin Standard advisory and first-principles Bitcoin Core education.
+              First-principles Bitcoin Core self-custody education and practical Bitcoin Standard advisory.
             </p>
             <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">
               This work follows Value for Value: use what helps, share it when useful,

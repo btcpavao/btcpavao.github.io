@@ -1,14 +1,13 @@
 export const SITE_URL = "https://btcpavao.com"
 
 const coreEn = "/bitcoin-core/"
-const coreHr = "/hr/bitcoin-core/"
 
 export const contentRegistry = [
 {
   "id": "en-core-hardware-wallets-backups",
   "path": "/bitcoin-core/three-hardware-wallets-twenty-backups/",
   "locale": "en",
-  "title": "Three Hardware Wallets That Scream Bitcoin. Twenty Backups That Don't.",
+  "title": "Three Hardware Wallets That Scream Bitcoin. Twenty Backups That Don't. | BTC Pavao",
   "description": "2-of-3 multisig vs. 2-of-20 singlesig. The economics of Bitcoin self-custody, privacy, and why we've made a simple problem so complicated.",
   "contentType": "article",
   "section": "core-research",
@@ -30,7 +29,7 @@ export const contentRegistry = [
     id: "en-core-economic-security",
     path: "/bitcoin-core/hardware-wallets-are-an-economic-security-failure/",
     locale: "en",
-    title: "Hardware Wallets Are an Economic Security Failure",
+    title: "Hardware Wallets Are an Economic Security Failure | BTC Pavao",
     description:
       "Why Bitcoin-specific supply chains and concentrated rewards change the economics of attacking hardware wallets.",
     contentType: "article",
@@ -55,7 +54,7 @@ export const contentRegistry = [
     id: "en-core-self-custody-got-weird",
     path: "/bitcoin-core/bitcoin-self-custody-got-weird/",
     locale: "en",
-    title: "Bitcoin Self-Custody Got Weird. It’s Time to Simplify It.",
+    title: "Bitcoin Self-Custody Got Weird. It’s Time to Simplify It. | BTC Pavao",
     description:
       "How hardware wallets, BIP39 ceremonies and fragmented security stacks became the default — and why Bitcoin Core on generic hardware deserves another look.",
     contentType: "article",
@@ -79,7 +78,7 @@ export const contentRegistry = [
     id: "en-core-single-sig-multisig",
     path: "/bitcoin-core/single-sig-and-multisig-from-first-principles/",
     locale: "en",
-    title: "Single-Sig and Multisig from First Principles",
+    title: "Single-Sig and Multisig from First Principles | BTC Pavao",
     description:
       "Start with people and spending authority. Then choose the signing policy that enforces the arrangement you actually need.",
     contentType: "article",
@@ -104,7 +103,7 @@ export const contentRegistry = [
     id: "en-core-hardware-wallet-detour",
     path: "/bitcoin-core/the-hardware-wallet-detour/",
     locale: "en",
-    title: "The Hardware Wallet Detour",
+    title: "The Hardware Wallet Detour | BTC Pavao",
     description:
       "How Bitcoiners turned a software-security problem into a culture of devices, seed rituals and vendor dependencies.",
     contentType: "article",
@@ -127,7 +126,7 @@ export const contentRegistry = [
     id: "en-core-self-custody-harder",
     path: "/bitcoin-core/we-made-bitcoin-self-custody-harder-than-it-had-to-be/",
     locale: "en",
-    title: "We Made Bitcoin Self-Custody Harder Than It Had to Be",
+    title: "We Made Bitcoin Self-Custody Harder Than It Had to Be | BTC Pavao",
     description:
       "Separate the encrypted wallet, its passphrase, validation and recovery — and rethink what a backup should preserve.",
     contentType: "article",
@@ -152,9 +151,9 @@ export const contentRegistry = [
     id: "en-core-debian-images",
     path: "/bitcoin-core/debian-images/",
     locale: "en",
-    title: "Bitcoin Core Vault and Node — Two Dedicated Debian Linux Systems",
+    title: "Bitcoin Core Vault and Node — Two Dedicated Debian Linux Systems | BTC Pavao",
     description:
-      "Download and verify Bitcoin Core Vault for offline signing or Bitcoin Core Node for online validation. Follow the USB setup, wallet backup and recovery guides.",
+      "Download Bitcoin Core Vault for offline signing or Bitcoin Core Node for online validation. Follow the USB setup, wallet backup, and recovery guides.",
     contentType: "page",
     section: "core-practical",
     publishedAt: null,
@@ -175,9 +174,9 @@ export const contentRegistry = [
     id: "en-core-debian-image-verification",
     path: "/bitcoin-core/debian-images/verification/",
     locale: "en",
-    title: "Review the Bitcoin Core Vault and Node images",
+    title: "Review the Bitcoin Core Vault and Node Images | BTC Pavao",
     description:
-      "Inspect the source of Bitcoin Core Vault and Node, check the original programs, share a reviewer brief and compare a rebuild with the published image.",
+      "Inspect the source of Bitcoin Core Vault and Node, check the original programs, share a reviewer brief, and compare a rebuild with the published image.",
     contentType: "page",
     section: "core-practical",
     publishedAt: null,
@@ -198,92 +197,23 @@ export const contentRegistry = [
     id: "home",
     path: "/",
     locale: "en",
-    title: "BTC Pavao — Bitcoin Core, Bitcoin Standard and open writing",
+    title: "BTC Pavao — Bitcoin Core Self-Custody & Bitcoin Standard Advisory",
     description:
-      "Practical Bitcoin Standard advisory and first-principles Bitcoin Core education for people who want to understand, recover, and maintain their setup.",
+      "Own Bitcoin without turning your life into a hardware project. First-principles Bitcoin Core self-custody education and practical Bitcoin Standard advisory.",
     contentType: "page",
     section: "home",
     publishedAt: null,
-    updatedAt: "2026-10-12",
+    updatedAt: "2026-12-07",
     featured: true,
     order: 0,
     status: "published",
     socialCardKey: "homepage",
     heroImage: "/btcpavao-home-share-v3.jpg",
-    translationPath: "/hr/",
+    translationPath: null,
     indexable: true,
     rss: false,
     imageAlt:
       "BTC Pavao, Bitcoin Standard advisory and Bitcoin Core education.",
-    imageWidth: 1200,
-    imageHeight: 630,
-  },
-  {
-    id: "hr-home",
-    path: "/hr/",
-    locale: "hr",
-    title: "Hrvatski tekstovi | BTC Pavao",
-    description:
-      "Hrvatski tekstovi o Bitcoinu, Bitcoin Coreu, walletima, validaciji i sigurnosti samostalnog čuvanja.",
-    contentType: "collection",
-    section: "additional",
-    publishedAt: null,
-    updatedAt: "2026-08-24",
-    featured: false,
-    order: 1,
-    status: "published",
-    socialCardKey: "default",
-    heroImage: null,
-    translationPath: "/",
-    indexable: true,
-    rss: false,
-    imageAlt: "BTC Pavao, Bitcoin Standard advisory.",
-    imageWidth: 1200,
-    imageHeight: 630,
-  },
-  {
-    id: "hr-core-hub",
-    path: coreHr,
-    locale: "hr",
-    title: "Bitcoin Core | BTC Pavao",
-    description:
-      "Hrvatski tekstovi o Bitcoin Coreu, walletima, validaciji i sigurnosnim temeljima Bitcoin sustava.",
-    contentType: "collection",
-    section: "core",
-    publishedAt: null,
-    updatedAt: "2026-09-14",
-    featured: true,
-    order: 10,
-    status: "published",
-    socialCardKey: "bitcoinCore",
-    heroImage: null,
-    translationPath: coreEn,
-    indexable: true,
-    rss: false,
-    imageAlt: "Bitcoin Core self-custody kurikulum.",
-    imageWidth: 1200,
-    imageHeight: 630,
-  },
-  {
-    id: "hr-core-entropy",
-    path: `${coreHr}kako-bitcoin-core-generira-entropiju-kada-napravimo-novi-wallet/`,
-    locale: "hr",
-    title: "Kako Bitcoin Core generira entropiju kada napravimo novi wallet",
-    description:
-      "Kako Bitcoin Core prikuplja i kriptografski miješa entropiju, provjerava privatni ključ i iz njega gradi BIP32 wallet.",
-    contentType: "article",
-    section: "core-research",
-    publishedAt: "2026-08-05",
-    updatedAt: "2026-09-14",
-    featured: false,
-    order: 15,
-    status: "published",
-    socialCardKey: "bitcoinCore",
-    heroImage: "/bitcoin-core-entropija-cover-v2.webp",
-    translationPath: `${coreEn}how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/`,
-    indexable: true,
-    rss: true,
-    imageAlt: "Kriptografski proces nastanka Bitcoin Core walleta.",
     imageWidth: 1200,
     imageHeight: 630,
   },
@@ -293,17 +223,17 @@ export const contentRegistry = [
     locale: "en",
     title: "Bitcoin Core | BTC Pavao",
     description:
-      "Start with the first-principles self-custody curriculum. Use quick Core practice and the wallet guide for mechanics, and essays for the reasoning.",
+      "Start with the first-principles self-custody curriculum, practice with an empty wallet in 30 minutes, use the step-by-step wallet manual, or download Vault and Node.",
     contentType: "collection",
     section: "core",
     publishedAt: null,
-    updatedAt: "2026-10-12",
+    updatedAt: "2026-12-07",
     featured: true,
     order: 2,
     status: "published",
     socialCardKey: "bitcoinCore",
     heroImage: null,
-    translationPath: coreHr,
+    translationPath: null,
     indexable: true,
     rss: false,
     imageAlt: "Bitcoin Core self-custody curriculum.",
@@ -316,7 +246,7 @@ export const contentRegistry = [
     locale: "en",
     title: "Practical Bitcoin Self-Custody with Bitcoin Core | BTC Pavao",
     description:
-      "A first-principles self-custody course: threat model, Bitcoin Core and generic Linux hardware, one encrypted wallet and proven recovery, then offline signing and policies only as needed.",
+      "The main course: threat model, generic Linux hardware, one encrypted Core wallet, proven recovery, offline PSBT signing, and advanced policies only when needed.",
     contentType: "tutorial",
     section: "core-practical",
     publishedAt: null,
@@ -340,7 +270,7 @@ export const contentRegistry = [
     locale: "en",
     title: "Quick Bitcoin Core Practice | BTC Pavao",
     description:
-      "Practice with Bitcoin Core 32.1 on your desktop or with Vault. Verify your download, create an empty practice wallet and save a backup you can restore.",
+      "Have 30 minutes? Verify Bitcoin Core 32.1 (or Vault), create an empty practice wallet, and save an encrypted backup you can restore.",
     contentType: "tutorial",
     section: "core-practical",
     publishedAt: null,
@@ -361,9 +291,9 @@ export const contentRegistry = [
     id: "en-core-wallet-guide",
     path: `${coreEn}wallet-setup-backup-recovery/`,
     locale: "en",
-    title: "Bitcoin Core Wallet: Setup, Encryption, Backup and Recovery",
+    title: "Bitcoin Core Wallet: Setup, Encryption, Backup and Recovery | BTC Pavao",
     description:
-      "Create, encrypt and restore a Bitcoin Core 32.1 practice wallet on desktop or Vault. Check its receiving address and label, then set up a watch-only Node.",
+      "Step-by-step manual for creating, encrypting, backing up with GPG, and restoring a Bitcoin Core 32.1 wallet on desktop or Vault.",
     contentType: "tutorial",
     section: "core-practical",
     publishedAt: "2026-08-18",
@@ -384,7 +314,7 @@ export const contentRegistry = [
     id: "en-core-bip39",
     path: `${coreEn}bip39-made-the-wrong-thing-human-readable/`,
     locale: "en",
-    title: "BIP39 Made the Wrong Thing Human-Readable",
+    title: "BIP39 Made the Wrong Thing Human-Readable | BTC Pavao",
     description:
       "Why a machine-readable Bitcoin Core wallet backup can preserve more recovery context than a mnemonic root secret.",
     contentType: "article",
@@ -408,7 +338,7 @@ export const contentRegistry = [
     id: "en-core-entropy",
     path: `${coreEn}how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/`,
     locale: "en",
-    title: "How Bitcoin Core Generates Entropy When You Create a New Wallet",
+    title: "How Bitcoin Core Generates Entropy When You Create a New Wallet | BTC Pavao",
     description:
       "How Bitcoin Core gathers and cryptographically mixes entropy, validates a private key, and builds a BIP32 wallet from it.",
     contentType: "article",
@@ -420,7 +350,7 @@ export const contentRegistry = [
     status: "published",
     socialCardKey: "bitcoinCore",
     heroImage: "/bitcoin-core-entropija-cover-v2.webp",
-    translationPath: `${coreHr}kako-bitcoin-core-generira-entropiju-kada-napravimo-novi-wallet/`,
+    translationPath: null,
     indexable: true,
     rss: true,
     imageAlt: "The cryptographic process of creating a Bitcoin Core wallet.",
@@ -431,7 +361,7 @@ export const contentRegistry = [
     id: "en-core-long-road",
     path: `${coreEn}the-long-road-back-to-bitcoin-core/`,
     locale: "en",
-    title: "The Long Road Back to Bitcoin Core",
+    title: "The Long Road Back to Bitcoin Core | BTC Pavao",
     description:
       "How a hardware-wallet controversy, an entropy rabbit hole, and simple restore tests ended my search for the perfect Bitcoin wallet.",
     contentType: "article",
@@ -455,7 +385,7 @@ export const contentRegistry = [
     id: "en-core-multisig-not-dollar-amount",
     path: `${coreEn}multisig-is-not-a-dollar-amount/`,
     locale: "en",
-    title: "Multisig Is Not a Dollar Amount",
+    title: "Multisig Is Not a Dollar Amount | BTC Pavao",
     description:
       "Multisig is not “singlesig, but for more money.” Multisig is a different authorization model.",
     contentType: "article",
@@ -552,13 +482,4 @@ export function findContentByPath(pathname) {
 
 export function getPublishedContent() {
   return contentRegistry.filter((entry) => entry.status === "published")
-}
-
-export function getLanguageTarget(pathname, locale) {
-  const entry = findContentByPath(pathname)
-  if (!entry) return locale === "hr" ? coreHr : coreEn
-  if (entry.locale === locale) return entry.path
-  if (entry.translationPath) return entry.translationPath
-  if (entry.section.startsWith("core")) return locale === "hr" ? coreHr : coreEn
-  return locale === "hr" ? "/hr/" : "/"
 }

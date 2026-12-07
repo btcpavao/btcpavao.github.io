@@ -9,13 +9,18 @@ First-principles Bitcoin Core and Bitcoin Standard education: define the threat 
 - [Bitcoin Core research and essays](https://btcpavao.com/bitcoin-core/#essays)
 - [Bitcoin Core Vault and Node downloads and first-time setup](https://btcpavao.com/bitcoin-core/debian-images/)
 - [Review the Vault and Node images, inspect the source and compare rebuilds](https://btcpavao.com/bitcoin-core/debian-images/verification/)
+- [Three Hardware Wallets That Scream Bitcoin. Twenty Backups That Don't.](https://btcpavao.com/bitcoin-core/three-hardware-wallets-twenty-backups/)
 - [Hardware Wallets Are an Economic Security Failure](https://btcpavao.com/bitcoin-core/hardware-wallets-are-an-economic-security-failure/)
 - [Bitcoin Self-Custody Got Weird. It’s Time to Simplify It.](https://btcpavao.com/bitcoin-core/bitcoin-self-custody-got-weird/)
 - [Single-Sig and Multisig from First Principles](https://btcpavao.com/bitcoin-core/single-sig-and-multisig-from-first-principles/)
 - [The Hardware Wallet Detour](https://btcpavao.com/bitcoin-core/the-hardware-wallet-detour/)
+- [Multisig Is Not a Dollar Amount](https://btcpavao.com/bitcoin-core/multisig-is-not-a-dollar-amount/)
 - [We Made Bitcoin Self-Custody Harder Than It Had to Be](https://btcpavao.com/bitcoin-core/we-made-bitcoin-self-custody-harder-than-it-had-to-be/)
+- [BIP39 Made the Wrong Thing Human-Readable](https://btcpavao.com/bitcoin-core/bip39-made-the-wrong-thing-human-readable/)
+- [How Bitcoin Core Generates Entropy When You Create a New Wallet](https://btcpavao.com/bitcoin-core/how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/)
+- [The Long Road Back to Bitcoin Core](https://btcpavao.com/bitcoin-core/the-long-road-back-to-bitcoin-core/)
 - [Support](https://btcpavao.com/support/)
 
 The curriculum is the canonical learning path. It recommends Bitcoin Core on dedicated generic hardware with Debian Stable, encrypted redundant wallet backups and a separately recoverable passphrase. Learn one wallet before separating node and signer; add advanced spending policies only when the threat model requires them.
 
-The curriculum is in English. Published Croatian essays are available through the [Croatian Bitcoin Core hub](https://btcpavao.com/hr/bitcoin-core/).
+All guides, curriculum lessons, and essays are published in English.

@@ -100,9 +100,9 @@ try {
   })
   await check("www host redirects permanently to apex and preserves path and query", async () => {
     const s = setup()
-    const response = await s.handle(new Request("https://www.btcpavao.com/hr/?via=test"), s.env)
+    const response = await s.handle(new Request("https://www.btcpavao.com/bitcoin-core/?via=test"), s.env)
     assert.equal(response.status, 301)
-    assert.equal(response.headers.get("Location"), "https://btcpavao.com/hr/?via=test")
+    assert.equal(response.headers.get("Location"), "https://btcpavao.com/bitcoin-core/?via=test")
   })
   await check("Non-API routes delegate to ASSETS fetcher when bound", async () => {
     const s = setup()
@@ -157,6 +157,7 @@ try {
         { name: null },
         { email: [] },
         { locale: "de" },
+        { locale: "hr" },
         { turnstileToken: "" },
         { turnstileToken: "t".repeat(2049) },
         { name: "x".repeat(151) },

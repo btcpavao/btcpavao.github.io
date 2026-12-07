@@ -1,7 +1,3 @@
-export const AI_SERIES_PATH = "/hr/ai-u-praksi/"
-export const HR_HOME_PATH = "/hr/"
-export const BITCOIN_CORE_SERIES_PATH = "/hr/bitcoin-core/"
-export const BITCOIN_CORE_CURRICULUM_PATH = "/hr/bitcoin-core/self-custody/"
 export const EN_BITCOIN_CORE_SERIES_PATH = "/bitcoin-core/"
 export const EN_BITCOIN_CORE_CURRICULUM_PATH = "/bitcoin-core/self-custody/"
 export const DEBIAN_IMAGE_VERIFICATION_PATH = "/bitcoin-core/debian-images/verification/"
@@ -11,8 +7,6 @@ export const SUPPORT_THANK_YOU_PATH = "/support/thank-you/"
 export const NOT_FOUND_PATH = "/404/"
 export const BITCOIN_CORE_WALLET_GUIDE_PATH =
   "/bitcoin-core/wallet-setup-backup-recovery/"
-export const BITCOIN_CORE_ENTROPY_ARTICLE_PATH =
-  "/hr/bitcoin-core/kako-bitcoin-core-generira-entropiju-kada-napravimo-novi-wallet/"
 export const EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH =
   "/bitcoin-core/how-bitcoin-core-generates-entropy-when-you-create-a-new-wallet/"
 export const BIP39_WRONG_THING_ARTICLE_PATH =
@@ -21,12 +15,6 @@ export const LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH =
   "/bitcoin-core/the-long-road-back-to-bitcoin-core/"
 export const MULTISIG_NOT_DOLLAR_AMOUNT_ARTICLE_PATH =
   "/bitcoin-core/multisig-is-not-a-dollar-amount/"
-export const ARTICLE_PATH =
-  "/hr/ai-u-praksi/jedan-covjek-ai-i-dva-mjeseca-rada/"
-export const WORKFLOW_ARTICLE_PATH =
-  "/hr/ai-u-praksi/od-diktata-do-objavljene-stranice/"
-export const LEARNING_ARTICLE_PATH =
-  "/hr/ai-u-praksi/kako-sam-uz-ai-naucio-matematiku-bitcoin-trenda/"
 
 export function normalizePath(pathname: string) {
   if (pathname === "/") {
@@ -37,12 +25,7 @@ export function normalizePath(pathname: string) {
 }
 
 export function needsBitcoinCoreArticleSource(pathname: string) {
-  const normalizedPath = normalizePath(pathname)
-
-  return (
-    normalizedPath === BITCOIN_CORE_ENTROPY_ARTICLE_PATH ||
-    normalizedPath === EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH
-  )
+  return normalizePath(pathname) === EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH
 }
 
 export function needsLongRoadArticleSource(pathname: string) {

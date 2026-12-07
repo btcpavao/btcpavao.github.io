@@ -13,7 +13,7 @@ import {
 } from "@/site-config"
 import { SOCIAL_CARD_IMAGES } from "@/social-card-images"
 
-const title = "Thank You | Pavao"
+const title = "Thank You | BTC Pavao"
 const description =
   "Thank you for supporting open, practical Bitcoin education through Value for Value."
 const canonicalUrl = `${SITE_URL}${SUPPORT_THANK_YOU_PATH}`
@@ -156,7 +156,7 @@ export function SupportThankYouPage() {
                 className="mt-7 min-h-12 w-full rounded-full px-6"
               >
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                  Book a 15-minute introduction
+                  Book a free 15-min intro call
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>

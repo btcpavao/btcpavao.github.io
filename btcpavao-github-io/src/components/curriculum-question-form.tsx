@@ -1,6 +1,6 @@
 import { CurriculumTurnstile } from "@/components/curriculum-turnstile"
 import { useEffect, useId, useRef, useState, type FormEvent } from "react"
-import { CONTACT_EMAIL_URL } from "@/site-config"
+import { BOOKING_URL, CONTACT_EMAIL_URL } from "@/site-config"
 import {
   questionPayload,
   questionErrorMessage,
@@ -120,6 +120,50 @@ export function CurriculumQuestionForm({
       </div>
     )
 
+  if (!siteKey) {
+    return (
+      <div className="course-question" aria-label="Ask Pavao a question">
+        {isGuide && (
+          <p className="iso-contact-topic" id={`${id}-topic`}>
+            About {context.section} · {context.lesson}
+          </p>
+        )}
+        <p className="font-semibold text-foreground">
+          Have a specific question about this{" "}
+          {isGuide ? "setup step" : "lesson"}?
+        </p>
+        <p className="text-muted-foreground">
+          Send your question directly by email (note that email reveals your
+          sender address), or book a free 15-minute intro call to work through
+          your custody question live.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <a
+            className="course-action course-action--primary"
+            href={CONTACT_EMAIL_URL}
+          >
+            Email Pavao directly
+          </a>
+          <a
+            className="course-action"
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book a free 15-min call
+          </a>
+        </div>
+        <p className="course-question__security" id={`${id}-security`}>
+          Never share seed words, private keys, wallet passphrases, wallet
+          files, balances, or addresses.
+        </p>
+        <p className="course-local-note">
+          Questions come first. Value for Value is always optional.
+        </p>
+      </div>
+    )
+  }
+
   return (
     <form
       ref={form}
@@ -132,13 +176,6 @@ export function CurriculumQuestionForm({
       {import.meta.env.DEV && siteKey === "1x00000000000000000000AA" && (
         <p className="course-question__unavailable">
           Local preview: submissions are simulated. No email is sent.
-        </p>
-      )}
-      {!siteKey && (
-        <p className="course-question__unavailable" role="status">
-          The question form is temporarily unavailable. For now, you can{" "}
-          <a href={CONTACT_EMAIL_URL}>email Pavao</a>; email reveals your sender
-          address.
         </p>
       )}
       {isGuide && (

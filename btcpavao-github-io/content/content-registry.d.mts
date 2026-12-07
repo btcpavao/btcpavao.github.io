@@ -1,4 +1,4 @@
-export type ContentLocale = "en" | "hr"
+export type ContentLocale = "en"
 export type ContentStatus = "published" | "planned" | "system"
 
 export interface ContentRegistryEntry {
@@ -45,4 +45,3 @@ export const SITE_URL: string
 export const contentRegistry: ContentRegistryEntry[]
 export function findContentByPath(pathname: string): ContentRegistryEntry | null
 export function getPublishedContent(): ContentRegistryEntry[]
-export function getLanguageTarget(pathname: string, locale: ContentLocale): string

@@ -281,13 +281,13 @@ export function BitcoinCoreStartPage() {
                 href={watchOnlyUrl}
                 className="inline-flex min-h-11 items-center justify-center text-center text-sm font-semibold text-white/74 hover:text-white"
               >
-                Use Vault with a watch-only Node
+                Move to Vault + watch-only Node
               </a>
               <a
                 href={EN_BITCOIN_CORE_CURRICULUM_PATH}
                 className="inline-flex min-h-11 items-center justify-center text-center text-sm font-semibold text-white/74 hover:text-white"
               >
-                Open the full self-custody curriculum
+                Open the full self-custody course
               </a>
             </div>
           </div>

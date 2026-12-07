@@ -14,26 +14,26 @@ Key expires: 2028-11-03
 Public key:
 https://btcpavao.com/btcpavao-pgp.asc
 
-Bitcoin Core Vault v0.8.0:
-https://github.com/btcpavao/bitcoin-core-vault-releases/releases/tag/v0.8.0
+Bitcoin Core Vault v0.9.0:
+https://github.com/btcpavao/bitcoin-core-vault-releases/releases/tag/v0.9.0
 
 Signed checksum list:
-https://github.com/btcpavao/bitcoin-core-vault-releases/releases/download/v0.8.0/SHA256SUMS
+https://github.com/btcpavao/bitcoin-core-vault-releases/releases/download/v0.9.0/SHA256SUMS
 
 Detached signature:
-https://github.com/btcpavao/bitcoin-core-vault-releases/releases/download/v0.8.0/SHA256SUMS.asc
+https://github.com/btcpavao/bitcoin-core-vault-releases/releases/download/v0.9.0/SHA256SUMS.asc
 
-Bitcoin Core Node v0.1.0-rc.3
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v0.1.0-rc.3
+Bitcoin Core Node v0.1.0-rc.5 (checksum list published; OpenPGP signature pending):
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v0.1.0-rc.5
 
-Signed Node checksum list
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.3/SHA256SUMS
+Node checksum list:
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SHA256SUMS
 
-Detached signature for the Node checksum list
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.3/SHA256SUMS.asc
+Pending detached signature for the Node checksum list:
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SHA256SUMS.asc
 
-Detached signature for the Node ISO
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.3/bitcoin-core-node-v0.1.0-rc.3-core32.1-amd64.iso.asc
+Pending detached signature for the Node ISO:
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/bitcoin-core-node-v0.1.0-rc.5-core32.1-amd64.iso.asc
 
 Verification
 

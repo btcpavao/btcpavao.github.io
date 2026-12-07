@@ -33,64 +33,64 @@ const PRACTICAL_BITCOIN_STANDARD_URL =
 const pathTopics = [
   {
     eyebrow: "Path one",
-    title: "Live on a Bitcoin standard",
+    title: "Run your money on a Bitcoin standard",
     description:
-      "Turn Bitcoin conviction into a practical financial system for everyday life.",
+      "Move beyond stacking sats as an isolated trade. Build coherent household or company rules for income, reserves, debt, and spending.",
     topics: [
-      "Budgeting, cash flow, spending, and liquidity",
-      "Debt, fiat exposure, risk, and time preference",
-      "Money coordination for couples and families",
+      "Cash flow, liquidity buffers, and treasury discipline",
+      "Debt structure, fiat exposure, and time preference",
+      "Household financial rules couples actually follow",
       "Practical Bitcoin processes for small companies",
-      "A gradual path toward self-custody",
+      "A steady transition toward independent custody",
     ],
-    cta: "Discuss your Bitcoin Standard question",
+    cta: "Book a Bitcoin Standard call",
     href: BOOKING_URL,
     icon: RefreshCcw,
   },
   {
     eyebrow: "Path two",
-    title: "Learn Bitcoin Core without becoming a developer",
+    title: "Master Bitcoin Core—zero coding needed",
     description:
-      "Start with the threat model and learn why I recommend Bitcoin Core, dedicated generic hardware and Debian Stable. No programming background required.",
+      "Stop treating self-custody like hardware-wallet roulette. Learn threat modeling, verified Debian Linux, disposable practice wallets, and recovery drills that hold up.",
     topics: [
-      "Define the threat model and understand why Bitcoin Core",
-      "Create, encrypt, back up, and restore a test wallet",
-      "Practice recovery before using real funds",
-      "Learn watch-only wallets, PSBTs, and offline signing",
-      "Add multisig and advanced policies only when needed",
+      "Threat-model the failures you actually need to survive",
+      "Create, encrypt, back up, and restore a disposable wallet",
+      "Practice full recovery before touching real funds",
+      "Move signing offline with watch-only Node + Vault PSBTs",
+      "Add multisig only when your authorization problem earns it",
     ],
-    cta: "Explore Bitcoin Core",
+    cta: "Explore the Bitcoin Core hub",
     href: EN_BITCOIN_CORE_SERIES_PATH,
     icon: KeyRound,
   },
 ]
 
-const custodySteps = ["Understand", "Test", "Recover", "Operate", "Review"]
+const custodySteps = ["Understand", "Test", "Recover", "Separate", "Review"]
 
 const coreStages = [
   {
-    title: "Understand the threat model",
-    copy: "Name the failures you must survive and the cost of each protection.",
+    title: "Define your threat model",
+    copy: "Name the failures you actually need to survive—device loss, fire, coercion, inheritance, or theft—before choosing software.",
   },
   {
-    title: "Understand why Bitcoin Core",
-    copy: "Learn why the course chooses generic hardware, Debian Stable and independent Bitcoin verification. Initial synchronization is part of that work.",
+    title: "Choose verifiable tools first",
+    copy: "Start directly with Bitcoin Core and generic Debian hardware instead of opaque proprietary firmware. Running your own node is part of trusting nothing.",
   },
   {
-    title: "Master one simple wallet",
-    copy: "Create, encrypt, receive and spend with one disposable Core wallet and valueless test coins.",
+    title: "Master one disposable wallet",
+    copy: "Create, encrypt, receive, and spend inside one practice wallet using valueless test coins until every button and warning makes sense.",
   },
   {
-    title: "Prove backup and recovery",
-    copy: "Restore, spend again, change the passphrase and repeat. Make recovery ordinary before adding another computer.",
+    title: "Prove backup and recovery repeatedly",
+    copy: "Destroy the practice environment, restore from your encrypted backup + passphrase, and spend again. Make recovery boring before trusting a sat.",
   },
   {
-    title: "Separate node and signer",
-    copy: "Move familiar signing work offline. Learn watch-only coordination and PSBTs after mastering one wallet.",
+    title: "Separate watch-only Node from offline Vault",
+    copy: "Keep balance tracking and unsigned PSBT creation online, while wallet creation and private signing happen strictly offline in volatile memory.",
   },
   {
-    title: "Add advanced policies only when required",
-    copy: "Multisig changes spending authority; it is not a backup strategy. Add a policy only when you can name the threat it solves.",
+    title: "Earn any extra policy complexity",
+    copy: "Multisig solves shared authorization—not bad backups. Only add threshold scripts when you can name the exact risk they remove.",
   },
 ]
 
@@ -100,18 +100,18 @@ const audiences: Array<{
   icon: LucideIcon
 }> = [
   {
-    title: "Individuals",
-    copy: "Build a clear system for income, spending, saving, liquidity, and custody.",
+    title: "Long-term holders",
+    copy: "Replace seed-phrase anxiety and hardware-wallet lock-in with plain Bitcoin Core, verified Linux, and backups you have actually restored.",
     icon: KeyRound,
   },
   {
     title: "Couples and families",
-    copy: "Create shared understanding and recovery procedures that do not depend on one person’s memory.",
+    copy: "Turn fragile single-person trivia into clear household budgets and documented recovery procedures your partner can execute under pressure.",
     icon: Users,
   },
   {
-    title: "Companies and communities",
-    copy: "Develop practical processes, internal knowledge, education, and long-term continuity.",
+    title: "Companies and treasuries",
+    copy: "Establish clean Bitcoin Standard treasury habits, transparent signing authority, and self-verified custody without fragile vendor dependencies.",
     icon: Building2,
   },
 ]
@@ -140,29 +140,29 @@ const latestPosts = contentRegistry
 const projects = [
   {
     title: "Saifedean.com",
-    label: "My work: education operations",
-    copy: "I contributed to the systems that deliver Bitcoin and Austrian economics education.",
+    label: "Education operations",
+    copy: "Contributed to the platform operations and systems delivering Bitcoin and Austrian economics education.",
     href: "https://saifedean.com",
     logo: "/project-logos/saifedean.avif",
   },
   {
     title: "TheSaifHouse.com",
-    label: "My work: publishing operations",
-    copy: "I contributed to the publishing, customer experience, and operational side of the project.",
+    label: "Publishing operations",
+    copy: "Contributed to the publishing workflows, storefront logistics, and customer operations.",
     href: "https://thesaifhouse.com",
     logo: "/project-logos/the-saif-house.png",
   },
   {
     title: "TwentyOne.World",
-    label: "My work: community operations",
-    copy: "I contribute to a network built around local Bitcoin communities and coordination.",
+    label: "Community operations",
+    copy: "Contributing to operational tooling for local Bitcoin communities and peer coordination.",
     href: "https://twentyone.world",
     logo: "/project-logos/twentyone-world-v2.svg",
   },
   {
     title: "Practical Bitcoin Standard",
-    label: "My work: open writing",
-    copy: "I write and maintain this open guide to putting Bitcoin principles into everyday practice.",
+    label: "Open writing",
+    copy: "Open handbook on applying Bitcoin monetary principles to daily budgeting, business, and long-term planning.",
     href: PRACTICAL_BITCOIN_STANDARD_URL,
     logo: "/project-logos/practical-bitcoin-standard.png",
   },
@@ -274,19 +274,19 @@ export function Homepage() {
           <div className="mx-auto flex min-h-[37rem] max-w-7xl items-center px-4 py-14 sm:min-h-[40rem] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <div className="home-hero-copy max-w-3xl">
               <Eyebrow>
-                Bitcoin Standard advisory · Bitcoin Core education
+                Bitcoin Core self-custody · Bitcoin Standard advisory
               </Eyebrow>
               <h1 className="mt-5 max-w-[14ch] font-display text-5xl leading-[0.96] font-bold tracking-[-0.055em] text-balance sm:text-6xl lg:text-[4.75rem]">
-                Build a Bitcoin life you can explain, recover, and maintain.
+                Own your Bitcoin without renting trust.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
-                Practical Bitcoin Standard advisory and first-principles
-                self-custody education for individuals, families, and businesses
-                who want fewer hidden assumptions in their setup.
+                First-principles Bitcoin Core self-custody education and practical
+                Bitcoin Standard advisory—built on boring Linux, verified
+                software, and backups you have actually restored.
               </p>
               <p className="mt-5 max-w-xl text-base leading-7 font-semibold text-foreground">
-                Fewer assumptions. Fewer moving parts. More clarity for the
-                decades ahead.
+                Fewer hidden assumptions. Fewer black boxes. Backups that hold
+                up ten years from now.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button
@@ -295,7 +295,7 @@ export function Homepage() {
                   className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center px-6"
                 >
                   <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
-                    Start with first principles
+                    Start the Self-Custody Course
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
                 </Button>
@@ -310,14 +310,14 @@ export function Homepage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Book a 15-minute introduction
+                    Book a free 15-min call
                   </a>
                 </Button>
               </div>
               <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-                Start with a 15-minute introduction. If a longer advisory
-                session would help, we can arrange it on a Value for Value
-                basis: afterward, you decide what it was worth.
+                Start with a free 15-minute intro call to map out your question.
+                Longer sessions run on Value for Value: afterward, you decide
+                what it was worth.
               </p>
             </div>
           </div>
@@ -327,22 +327,22 @@ export function Homepage() {
           <div className="principles-panel mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-[36px] px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-14 lg:py-16">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.22em] text-white/62 uppercase">
-                The principle
+                First principles
               </p>
               <h2 className="mt-4 max-w-[15ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-white sm:text-5xl">
-                Simplicity is not fewer clicks. It is fewer assumptions.
+                Simplicity is fewer assumptions—not fewer clicks.
               </h2>
             </div>
             <div className="space-y-5 text-base leading-8 text-white/76 sm:text-lg">
               <p>
-                Wallets change. Devices disappear. Vendors change direction.
-                Software interfaces and recovery standards evolve.
+                Hardware wallets get discontinued. Seed-phrase apps rewrite
+                defaults. Vendors change direction or lock you into their stack.
               </p>
-              <p>The principles underneath them change much more slowly.</p>
+              <p>Cryptographic verification and boring, open standards endure.</p>
               <p className="font-medium text-white">
-                My work is to understand those principles, test the complete
-                process, and help you build a Bitcoin setup you can explain,
-                recover, and maintain with confidence.
+                Everything here starts by removing hidden trust and proving
+                full recovery on worthless test coins before real savings enter
+                the picture.
               </p>
             </div>
           </div>
@@ -354,8 +354,8 @@ export function Homepage() {
         >
           <SectionIntro
             eyebrow="Two connected paths"
-            title="Organize the life. Understand the tools."
-            copy="Both paths start from the same place: reduce assumptions, test the whole process, and keep only the complexity you can explain."
+            title="Secure your Bitcoin. Structure your life around it."
+            copy="Custody without financial clarity leads to panic selling; financial clarity without real custody leaves you exposed. Both paths share one rule: understand every layer you rely on."
           />
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -429,32 +429,28 @@ export function Homepage() {
             })}
           </div>
           <p className="mt-7 max-w-3xl text-sm leading-7 text-muted-foreground">
-            In my framework, budgeting, debt freedom, giving and a balanced personal balance sheet come before optimizing custody. Understand the money you intend to keep, then learn how to secure it.{' '}
-            <a className="text-primary underline underline-offset-4" href={EN_BITCOIN_CORE_CURRICULUM_PATH}>Start with the self-custody introduction</a>.
+            Clear personal cash flow, low debt, and an emergency runway come before optimizing custody. Steady your balance sheet first, then make self-custody boring.{" "}
+            <a className="text-primary underline underline-offset-4" href={EN_BITCOIN_CORE_CURRICULUM_PATH}>Start with the threat model</a>.
           </p>
         </section>
 
         <section className="border-y border-border/60 bg-card/54">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <SectionIntro
-              eyebrow="Custody philosophy"
-              title="Custody is a progression, not a purity test."
-              copy="A custody system is useful only if the people responsible for it understand it, can maintain it, and can recover it under pressure."
+              eyebrow="How we practice"
+              title="Self-custody is a skill you test, not trivia you memorize."
+              copy="Any custody setup that fails when a laptop dies, a passphrase changes, or an heir opens your notes isn't finished yet."
             />
             <div className="mt-8 grid gap-5 text-base leading-8 text-muted-foreground lg:grid-cols-2 lg:gap-12">
               <p>
-                You do not need the final savings architecture on day one.
-                Begin with disposable test wallets and valueless coins. Learn
-                one wallet, practice the full lifecycle, and prove recovery
-                before creating a fresh setup for real funds.
+                Skip trying to design a final vault on day one. Every serious
+                habit here is built on disposable practice wallets and
+                valueless test coins until restore drills feel routine.
               </p>
               <p>
-                For long-term self-custody, I recommend Bitcoin Core on
-                dedicated generic hardware running Debian Stable. Independent
-                verification, encrypted redundant backups and a separately
-                recoverable passphrase form the foundation. Learn offline
-                signing after recovery is routine, and add further policies
-                only when your threat model requires them.
+                Once you can create, encrypt, delete, and cleanly restore one
+                wallet on demand, adding offline signing or shared policies stops
+                feeling intimidating—it becomes ordinary engineering.
               </p>
             </div>
 
@@ -483,9 +479,9 @@ export function Homepage() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20">
             <div>
               <SectionIntro
-                eyebrow="Bitcoin Core learning path"
-                title="Start small. Add complexity only when it earns its place."
-                copy="The curriculum begins with the threat model and the reasons for each architectural choice. Master one wallet and prove recovery before separating the node and signer. Advanced policies remain optional."
+                eyebrow="The 6-stage curriculum"
+                title="One path from threat model to offline signing."
+                copy="Eighteen structured lessons move in strict sequence: understand threats first, verify your OS second, prove single-wallet recovery repeatedly, and only then separate online coordination from offline signing."
               />
               <figure className="mt-10 rounded-[32px] bg-card p-2 shadow-[var(--shadow-border)]">
                 <picture>
@@ -532,7 +528,7 @@ export function Homepage() {
           <div className="mt-10 flex flex-wrap gap-3 lg:pl-[calc(41%+5rem)]">
             <Button asChild className="min-h-11 rounded-full px-5">
               <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
-                Start with first principles
+                Open the 18-lesson course
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </Button>
@@ -542,7 +538,7 @@ export function Homepage() {
               className="min-h-11 rounded-full px-5"
             >
               <a href={EN_BITCOIN_CORE_SERIES_PATH}>
-                Browse Bitcoin Core writing
+                Browse all Core resources
               </a>
             </Button>
           </div>
@@ -554,14 +550,14 @@ export function Homepage() {
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <SectionIntro
-              eyebrow="Bitcoin Core tutorials"
-              title="Choose the depth that fits your next step."
-              copy="Follow the complete self-custody learning path, or use the focused wallet guide when you need a practical setup, backup, and recovery walkthrough."
+              eyebrow="Hands-on tools & guides"
+              title="Pick today’s practical starting point."
+              copy="Try a 15-minute disposable Bitcoin Core session right now, or jump straight into the step-by-step desktop backup and recovery reference."
             />
 
             <div className="mt-10 grid gap-5 lg:grid-cols-2">
               <a
-                href={EN_BITCOIN_CORE_CURRICULUM_PATH}
+                href={START_HERE_PATH}
                 className="group flex min-h-[20rem] flex-col rounded-[32px] bg-background p-6 shadow-[var(--shadow-border)] transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-[var(--shadow-border-hover)] active:translate-y-0 active:scale-[0.96] sm:p-9"
               >
                 <div className="flex items-center justify-between gap-4">
@@ -569,19 +565,19 @@ export function Homepage() {
                     <KeyRound className="size-5" aria-hidden="true" />
                   </span>
                   <span className="rounded-full bg-card px-3 py-2 text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase shadow-[var(--shadow-border)]">
-                    Canonical learning path
+                    15-minute practice
                   </span>
                 </div>
                 <h3 className="mt-8 max-w-[18ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-4xl">
-                  Bitcoin self-custody
+                  Quick Bitcoin Core practice
                 </h3>
                 <p className="mt-4 max-w-xl text-base leading-8 text-pretty text-muted-foreground">
-                  Start with threats and the reasons for choosing Core. Master
-                  one wallet, prove recovery, then separate signing from online
-                  coordination. Add advanced policies only for a concrete need.
+                  Boot a clean temporary session on ordinary hardware, create a
+                  disposable wallet, encrypt it, save the backup, and prove it
+                  opens cleanly without putting real money at risk.
                 </p>
                 <span className="mt-auto inline-flex min-h-11 items-center gap-2 pt-7 text-sm font-semibold group-hover:text-primary">
-                  Open the curriculum
+                  Try the 15-min exercise
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </span>
               </a>
@@ -595,16 +591,16 @@ export function Homepage() {
                     <Check className="size-5" aria-hidden="true" />
                   </span>
                   <span className="rounded-full bg-card px-3 py-2 text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase shadow-[var(--shadow-border)]">
-                    Focused reference
+                    Desktop reference
                   </span>
                 </div>
                 <h3 className="mt-8 max-w-[20ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-balance sm:text-4xl">
                   Wallet setup, backup & recovery
                 </h3>
                 <p className="mt-4 max-w-xl text-base leading-8 text-pretty text-muted-foreground">
-                  A focused step-by-step guide to creating an encrypted Bitcoin
-                  Core wallet, making redundant backups, and proving that you
-                  can restore it.
+                  Screenshot-by-screenshot reference for creating an encrypted
+                  Bitcoin Core wallet, building two-layer GPG backups, and
+                  verifying every recovery assumption.
                 </p>
                 <span className="mt-auto inline-flex min-h-11 items-center gap-2 pt-7 text-sm font-semibold group-hover:text-primary">
                   Open the wallet guide
@@ -639,18 +635,17 @@ export function Homepage() {
                 Old-fashioned in the best possible way.
               </h2>
               <div className="mt-6 space-y-5 text-base leading-8 text-muted-foreground">
-                <p>For custody, novelty is not the goal. Understanding is.</p>
+                <p>For custody, novelty is a liability. Legibility is the edge.</p>
                 <p>
-                  Bitcoin Core can look less polished than newer wallet
-                  products, but its model becomes coherent once you learn it:
-                  create the wallet, protect it, back it up, test the restore,
-                  and understand what must survive.
+                  Bitcoin Core skips consumer gimmicks. In return, you get a
+                  decades-old codebase built around explicit wallet creation,
+                  full node verification, and direct cryptographic backups that
+                  do not depend on a vendor surviving.
                 </p>
                 <p className="rounded-2xl bg-background p-5 text-sm leading-7 shadow-[var(--shadow-border)] sm:p-6">
-                  For long-term self-custody, I recommend Bitcoin Core on
-                  dedicated generic Linux hardware. The curriculum teaches
-                  Debian Stable and explains the threat model before asking you
-                  to trust that recommendation.
+                  Why generic laptops + Debian Stable? Because commoditized,
+                  auditable Linux hardware keeps you free from supply-chain
+                  specialties, proprietary firmware, and closed recovery flows.
                 </p>
               </div>
               <Button
@@ -659,7 +654,7 @@ export function Homepage() {
                 className="mt-5 h-auto max-w-full w-fit justify-start whitespace-normal px-0 text-left"
               >
                 <a href={LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH}>
-                  Read why I returned to Bitcoin Core
+                  Read: The Long Road Back to Bitcoin Core
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
               </Button>
@@ -670,9 +665,9 @@ export function Homepage() {
         <section className="border-y border-border/60 bg-card/48">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <SectionIntro
-              eyebrow="Who this work is for"
-              title="Built for responsibility shared over time."
-              copy="The goal is a system that makes sense on an ordinary Tuesday and still makes sense under pressure."
+              eyebrow="Who this is for"
+              title="Built for responsibility that lasts across decades."
+              copy="Whether you are securing personal savings, coordinating with a spouse, or running a company treasury, the system has to hold up on an ordinary Tuesday and under stress."
             />
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {audiences.map((audience) => {
@@ -706,9 +701,9 @@ export function Homepage() {
         >
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionIntro
-              eyebrow="Latest writing"
-              title="Notes, essays, and practical guides."
-              copy="Writing on Bitcoin Core, custody, life on a Bitcoin standard, and the workflows behind the work."
+              eyebrow="Latest essays"
+              title="Field notes on Bitcoin Core and self-custody."
+              copy="Long-form essays challenging BIP39 orthodoxy, proprietary hardware wallets, multisig cargo cults, and untested backups."
             />
             <div
               className="flex max-w-xl flex-wrap gap-2"
@@ -716,8 +711,8 @@ export function Homepage() {
             >
               {[
                 "Bitcoin Core",
-                "Bitcoin Standard",
                 "Self-custody",
+                "Backups & recovery",
               ].map((label) => (
                 <span
                   key={label}
@@ -753,7 +748,7 @@ export function Homepage() {
                     {post.copy}
                   </p>
                   <span className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold">
-                    Read article
+                    Read essay
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </a>
@@ -767,13 +762,15 @@ export function Homepage() {
               variant="outline"
               className="min-h-11 rounded-full px-5"
             >
-              <a href={EN_BITCOIN_CORE_SERIES_PATH}>English Bitcoin Core</a>
+              <a href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}>
+                Browse all 10 Bitcoin Core essays
+              </a>
             </Button>
           </div>
         </section>
 
         <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
-          <ValueForValueCard language="en" className="mx-auto max-w-7xl" />
+          <ValueForValueCard className="mx-auto max-w-7xl" />
         </section>
 
         <section
@@ -795,28 +792,27 @@ export function Homepage() {
             <div className="max-w-4xl">
               <Eyebrow>About Pavao</Eyebrow>
               <h2 className="mt-4 max-w-[20ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] sm:text-5xl">
-                Education, advisory, operations, and community-building.
+                Independent research, operations, and plain-English custody teaching.
               </h2>
               <div className="mt-7 grid gap-5 text-base leading-8 text-muted-foreground lg:grid-cols-2 lg:gap-10">
                 <div className="space-y-5">
                   <p>
-                    I am not a Bitcoin Core developer. I study the software,
-                    test the workflows, and document them for people who are not
-                    programmers, cryptographers, or full-time Bitcoin
-                    technologists.
+                    I am not a Bitcoin Core C++ developer. I read the codebase,
+                    build Debian live systems around it, stress-test every restore
+                    path, and explain the mechanics in plain language for people
+                    without a cryptography background.
                   </p>
                   <p>
-                    I am learning in public, starting with the threat model
-                    and testing the simplest system that covers it. Wallet
-                    practice and recovery come before offline signing; more
-                    complex policies need a reason.
+                    Everything here is learned and tested in the open: threat
+                    modeling first, disposable recovery drills second, offline
+                    signing and complex policies only when justified.
                   </p>
                 </div>
                 <p>
-                  I have spent more than 10,000 hours studying, teaching,
-                  building, and working in Bitcoin. My work includes
-                  Saifedean.com, TheSaifHouse.com, TwentyOne.World, and the
-                  Practical Bitcoin Standard project.
+                  With more than 10,000 hours spent studying, teaching, and
+                  operating Bitcoin projects, my work spans Saifedean.com,
+                  TheSaifHouse.com, TwentyOne.World, and the Practical Bitcoin
+                  Standard handbook.
                 </p>
               </div>
             </div>
@@ -826,8 +822,8 @@ export function Homepage() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <SectionIntro
             eyebrow="Work and projects"
-            title="Work in the Bitcoin space."
-            copy="These projects are where the ideas meet education, publishing, commerce, and community operations."
+            title="Where these ideas run in production."
+            copy="Projects spanning Bitcoin education, publishing, peer communities, and open standards."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {projects.map((project) => (
@@ -877,21 +873,20 @@ export function Homepage() {
                 The next step
               </p>
               <h2 className="mt-4 max-w-[17ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-white sm:text-5xl">
-                Start with the simplest next step.
+                Take one concrete step today.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/74 sm:text-lg">
-                You do not need to redesign your financial life or custody setup
-                in one weekend. Begin with one conversation or one test wallet.
-                Understand one step, verify it, and continue.
+                You don’t need to overhaul your finances or cold storage in one
+                weekend. Spin up one disposable test wallet—or bring your real
+                setup question onto a quick call.
               </p>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/72">
-                The calendar opens a 15-minute introduction. If we arrange a
-                longer advisory session, it works on a Value for Value basis:
-                afterward, you decide what it was worth. No fixed fee or
-                obligation.
+                Start with a free 15-minute intro call to map out your question.
+                If we schedule a longer advisory session, it runs on Value for
+                Value: afterward, you decide what it was worth.
               </p>
               <p className="mt-6 text-sm text-white/60">
-                Practical education and guidance. Not investment, legal, or tax
+                Practical education and advisory. Not investment, legal, or tax
                 advice.
               </p>
             </div>
@@ -902,7 +897,7 @@ export function Homepage() {
                 className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center bg-white px-6 text-[#0d3153] hover:bg-white/90"
               >
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                  Book a 15-minute introduction
+                  Book a free 15-min intro call
                 </a>
               </Button>
               <Button
@@ -912,7 +907,7 @@ export function Homepage() {
                 className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center border-white/28 bg-white/8 px-6 text-white hover:bg-white/14 hover:text-white"
               >
                 <a href={START_HERE_PATH}>
-                  Quick Bitcoin Core practice
+                  Try 15-min Core practice
                 </a>
               </Button>
             </div>

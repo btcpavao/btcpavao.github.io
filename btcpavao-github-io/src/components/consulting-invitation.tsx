@@ -5,12 +5,14 @@ import { BOOKING_URL } from "@/site-config"
 type ConsultingInvitationProps = {
   question: string
   detail: string
+  ctaLabel?: string
   className?: string
 }
 
 export function ConsultingInvitation({
   question,
   detail,
+  ctaLabel = "Book a free 15-min intro call",
   className = "",
 }: ConsultingInvitationProps) {
   return (
@@ -33,10 +35,9 @@ export function ConsultingInvitation({
             {detail}
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
-            Book a 15-minute introduction to outline the question and decide
-            whether a longer session would help. If we arrange one, that session
-            is Value for Value: afterward, you decide what it was worth. No
-            fixed fee or obligation.
+            Start with a free 15-minute intro call to map out your question.
+            If we book a longer session, it runs on Value for Value: afterward,
+            you decide what it was worth.
           </p>
           <a
             href={BOOKING_URL}
@@ -44,7 +45,7 @@ export function ConsultingInvitation({
             rel="noopener noreferrer"
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-[background-color,transform] duration-200 hover:bg-primary/90 active:scale-[0.98]"
           >
-            Book a 15-minute introduction
+            {ctaLabel}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
           <p className="mt-4 text-xs leading-5 text-muted-foreground">

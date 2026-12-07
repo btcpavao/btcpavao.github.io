@@ -1,7 +1,6 @@
 export {
   contentRegistry,
   findContentByPath,
-  getLanguageTarget,
   getPublishedContent,
 } from "../content/content-registry.mjs"
 

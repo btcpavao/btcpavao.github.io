@@ -53,7 +53,7 @@ import {
   stepKey,
 } from "@/curriculum-learning"
 
-type Language = "en" | "hr"
+type Language = "en"
 const copy = {
   en: {
     phase: "Part",
@@ -105,56 +105,6 @@ const copy = {
     linkCopied: "Link copied",
     secrets:
       "Never enter a password, recovery words, private key or wallet file on this website.",
-  },
-  hr: {
-    phase: "Faza",
-    lesson: "Lekcija",
-    reading: "Čitanje",
-    practice: "Vježba",
-    checkpoint: "Provjera",
-    optional: "Izborno",
-    published: "Objavljeno",
-    review: "Nacrt · čeka praktičnu provjeru",
-    planned: "Planirano",
-    metadata: "Verzije i pregled",
-    reference: "Referentna verzija",
-    date: "Prethodni tehnički pregled",
-    origin: "Opseg pregleda",
-    noReview: "Nije dovršen",
-    draft:
-      "Ovo je nacrt za čitanje. Dovršavanje je dostupno nakon praktične provjere i objave postupka.",
-    background: "Zašto je ovo važno i dodatno čitanje",
-    details: "Tehnički detalji",
-    sources: "Izvori",
-    step: "Korak",
-    of: "od",
-    result: "Očekivani rezultat",
-    help: "Moj rezultat je drukčiji",
-    confirm: "Rezultat odgovara — nastavi",
-    last: "Potvrdi zadnji rezultat",
-    back: "Prethodni korak",
-    preview: "Pročitaj sljedeći korak",
-    repeat: "Ponovi od ovog koraka",
-    confirmed: "Rezultat potvrđen",
-    checks: "Potvrdi što si stvarno napravio",
-    readingChecks: "Provjeri svoje razumijevanje",
-    prerequisites: "Prvo dovrši ove preduvjete",
-    open: "Otvori lekciju",
-    saved:
-      "Sprema se samo u ovom pregledniku. Ovo su tvoje potvrde, a ne neovisna provjera novčanika.",
-    read: "Označi kao pročitano",
-    done: "Potvrdi izvedenu vježbu",
-    checkpointDone: "Potvrdi provjeru",
-    completed: "Dovršeno",
-    undo: "Poništi završetak",
-    remaining: "Potvrdi svaki rezultat prije dovršavanja vježbe.",
-    unavailable: "Dovršavanje vježbe čeka tehničku provjeru.",
-    copy: "Kopiraj",
-    copied: "Kopirano",
-    link: "Kopiraj poveznicu na lekciju",
-    linkCopied: "Poveznica kopirana",
-    secrets:
-      "Na ovoj stranici nikada ne unosi lozinku, seed, privatni ključ ni datoteku novčanika.",
   },
 }
 
@@ -244,7 +194,7 @@ function GuidedExercise({
     ? selected
     : Math.min(selected, firstMissing < 0 ? steps.length - 1 : firstMissing)
   const original = steps[index]
-  const imageNote = language === "en" && original
+  const imageNote = original
     ? imagePractice[lesson.slug]?.steps?.[original.id]
     : undefined
   const replacement = imageMode && imageNote?.replacesStep ? imageNote : undefined
@@ -318,7 +268,7 @@ function GuidedExercise({
       {replacement ? <>
         <PracticeFigures slug={lesson.slug} step={step.id} />
         <PracticeLinks links={replacement.links} />
-      </> : language === "en" && !imageNote?.replacesStep && (
+      </> : !imageNote?.replacesStep && (
         <ImagePracticeNote slug={lesson.slug} step={step.id} note={imageNote}>
           {imageNote?.command && (
             <Command
@@ -476,7 +426,7 @@ export function CurriculumLesson({
   onSelectLesson: (lesson: PlayerLesson) => void
 }) {
   const t = copy[language]
-  const imageLesson = language === "en" ? imagePractice[lesson.slug] : undefined
+  const imageLesson = imagePractice[lesson.slug]
   const hasImagePath = Object.values(imageLesson?.steps ?? {}).some(step => step.replacesStep)
   const imageMode = imagesSelected && Boolean(imageLesson?.steps)
   const available =
@@ -591,7 +541,7 @@ export function CurriculumLesson({
         </div>
       </dl>
       {hasImagePath && <PracticeSetupChoice images={imageMode} onChange={onSelectSetup} />}
-      {language === "en" && (!hasImagePath || imageMode) && (
+      {(!hasImagePath || imageMode) && (
         <ImagePracticeNote slug={lesson.slug} note={imageLesson?.overview} />
       )}
       {lesson.guidedSteps?.length ? (
@@ -718,7 +668,7 @@ export function CurriculumLesson({
           </div>
         </section>
       ) : null}
-      {lesson.id === "2.4" && <CustodyArchitecture language={language} />}
+      {lesson.id === "2.4" && <CustodyArchitecture />}
       {Boolean(
         (lesson.guidedSteps?.length && paragraphs.length) ||
         lesson.callouts?.length ||
@@ -899,11 +849,7 @@ export function CurriculumLesson({
           </div>
           {lesson.contentUpdated && (
             <div>
-              <dt>
-                {language === "en"
-                  ? "Content updated"
-                  : "Sadržaj ažuriran; bez novog praktičnog testa"}
-              </dt>
+              <dt>Content updated</dt>
               <dd>{lesson.contentUpdated}</dd>
             </div>
           )}

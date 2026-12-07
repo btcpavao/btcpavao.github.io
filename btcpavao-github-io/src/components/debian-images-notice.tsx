@@ -1,4 +1,4 @@
-import { vaultBuild } from "../iso-releases"
+import { nodeBuild, vaultBuild } from "../iso-releases"
 export const DEBIAN_IMAGES_PATH = "/bitcoin-core/debian-images/"
 
 export function DebianImagesNotice({ compact = false }: { compact?: boolean }) {
@@ -21,14 +21,18 @@ export function DebianImagesNotice({ compact = false }: { compact?: boolean }) {
           memory and clears when you shut down.
         </p>
         <p>
-          <strong>Node stays online.</strong> Its watch-only wallet lets you check your balance
+          <strong>Node {nodeBuild.tag} stays online.</strong> Its watch-only wallet lets you check your balance
           and prepare a payment as a partially signed Bitcoin transaction (PSBT). Take the
           PSBT to Vault to sign it, then bring it back to Node to broadcast the payment.
         </p>
         <p>
-          Both releases publish source archives and signed checksums. Before writing your USB,
-          verify the signature on the checksum list for your chosen release using Pavao’s confirmed key,
-          then compare your ISO with its SHA-256 entry.
+          Vault {vaultBuild.tag} publishes source archives, SHA-256 checksums, and a signed
+          OpenPGP manifest.{" "}
+          {nodeBuild.signatureStatus === "pending"
+            ? `Node ${nodeBuild.tag} currently publishes its source archive and SHA-256 checksum list, with the OpenPGP .asc signature pending.`
+            : `Node ${nodeBuild.tag} publishes source archives and signed checksums.`}{" "}
+          Before writing your USB, verify every signed checksum manifest with Pavao’s confirmed
+          key, compare your ISO with its SHA-256 entry, and read the full verification status.
           Installing the online Node erases the selected disk. Start with a
           disposable wallet and prove a backup and restore before relying on it.
         </p>
