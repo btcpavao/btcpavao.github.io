@@ -10671,10 +10671,542 @@ button:hover svg.lucide-arrow-up {
   .v4v-inline-note::after,
   .debian-images-notice::after,
   .article-contents::after,
+  .course-progress-card::after,
+  .course-track-card::after,
+  .course-roadmap__grid > li::after,
+  .course-guided::after,
+  .course-takeaway::after,
+  .course-counterargument::after,
+  .course-advisory-bridge::after,
+  .course-human-help::after,
+  .course-sim::after,
+  .course-xray::after,
+  .course-scenario-drill::after,
   .v4v-inline-note__cta::after,
   .v4v-popover__primary::after,
   .value-for-value-card__button::after,
   .home-hero-copy a[href*="self-custody"]::after {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Curriculum Delight, 12-Medallion Progress, Labs & Earned V4V
+   ========================================================================== */
+
+@keyframes course-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes course-complete-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 38%, transparent);
+  }
+  65% {
+    box-shadow: 0 0 0 12px color-mix(in oklab, var(--primary) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Spotlight & reveal surfaces inside curriculum */
+.course-track-card,
+.course-roadmap__grid > li,
+.course-guided,
+.course-takeaway,
+.course-counterargument,
+.course-advisory-bridge,
+.course-human-help,
+.course-sim,
+.course-xray,
+.course-scenario-drill {
+  position: relative;
+  overflow: hidden;
+}
+
+.course-progress-card > *,
+.course-track-card > *,
+.course-roadmap__grid > li > *,
+.course-guided > *,
+.course-takeaway > *,
+.course-counterargument > *,
+.course-advisory-bridge > *,
+.course-human-help > *,
+.course-sim > *,
+.course-xray > *,
+.course-scenario-drill > * {
+  position: relative;
+  z-index: 1;
+}
+
+.course-progress-card::after,
+.course-track-card::after,
+.course-roadmap__grid > li::after,
+.course-guided::after,
+.course-takeaway::after,
+.course-counterargument::after,
+.course-advisory-bridge::after,
+.course-human-help::after,
+.course-sim::after,
+.course-xray::after,
+.course-scenario-drill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--delight-x, 50%) var(--delight-y, 50%),
+    color-mix(in oklab, var(--primary) 11%, transparent),
+    color-mix(in oklab, #168dd1 5%, transparent) 44%,
+    transparent 72%
+  );
+  transition: opacity 260ms ease;
+}
+
+.course-progress-card[data-delight-lit="true"]::after,
+.course-track-card[data-delight-lit="true"]::after,
+.course-roadmap__grid > li[data-delight-lit="true"]::after,
+.course-guided[data-delight-lit="true"]::after,
+.course-takeaway[data-delight-lit="true"]::after,
+.course-counterargument[data-delight-lit="true"]::after,
+.course-advisory-bridge[data-delight-lit="true"]::after,
+.course-human-help[data-delight-lit="true"]::after,
+.course-sim[data-delight-lit="true"]::after,
+.course-xray[data-delight-lit="true"]::after,
+.course-scenario-drill[data-delight-lit="true"]::after {
+  opacity: 1;
+}
+
+/* Cobalt-to-Amber-Gold gradient on all curriculum progress indicators */
+.course-page progress::-webkit-progress-bar {
+  background: color-mix(in oklab, var(--border) 78%, var(--background));
+}
+
+.course-page progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #168dd1 0%, var(--primary) 62%, #f5b942 100%);
+  border-radius: 999px;
+}
+
+.course-page progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #168dd1 0%, var(--primary) 62%, #f5b942 100%);
+  border-radius: 999px;
+}
+
+.course-progress-track > span {
+  background: linear-gradient(90deg, #168dd1 0%, var(--primary) 62%, #f5b942 100%);
+}
+
+/* Warm up secondary curriculum links */
+.course-copy-link,
+.course-reset,
+.course-outline__toggle,
+.course-prerequisites button {
+  color: var(--primary);
+}
+
+.course-copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Foundation verified badge & 12-medallion milestone instrument */
+.course-progress-card.is-foundation-complete {
+  border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+}
+
+.course-foundation-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin-top: 0.65rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 36%, var(--border));
+  background: color-mix(in oklab, var(--primary) 12%, var(--background));
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-medallion-bar {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.9rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid color-mix(in oklab, var(--border) 84%, transparent);
+  border-radius: 999px;
+  background: var(--background);
+}
+
+.course-medallion-dot {
+  position: relative;
+  justify-self: center;
+  width: 0.72rem;
+  height: 0.72rem;
+  padding: 0;
+  border: 1px solid color-mix(in oklab, var(--border) 95%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 88%, var(--background));
+  cursor: pointer;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.course-medallion-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.course-medallion-dot.is-partial {
+  border-color: var(--primary);
+  background: linear-gradient(
+    90deg,
+    var(--primary) 50%,
+    color-mix(in oklab, var(--muted) 85%, var(--background)) 50%
+  );
+}
+
+.course-medallion-dot.is-done {
+  border-color: color-mix(in oklab, var(--primary) 75%, #b57a2a);
+  background: linear-gradient(145deg, #f5b942, var(--primary));
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--primary) 26%, transparent);
+}
+
+.course-medallion-dot:not(:disabled):hover {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* Richer lesson rows inside overview milestones */
+.course-milestone ol li button {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.course-milestone ol li button:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+}
+
+.course-milestone__lesson-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.course-milestone__check {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+/* Overview Value for Value card spacing */
+.course-overview-v4v {
+  margin-block: 2.5rem 1.5rem;
+}
+
+/* Mobile top bar with outline drawer trigger + search button */
+.course-mobile-bar {
+  display: none;
+}
+
+.course-mobile-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-mobile-search-btn:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  background: var(--background);
+}
+
+.course-mobile-search-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 1023px) {
+  .course-mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto 2rem;
+  }
+
+  .course-mobile-bar .course-mobile-outline-trigger {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+/* Milestone toast celebration inside lesson player */
+.course-milestone-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 42%, var(--border));
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--primary) 9%, var(--card));
+  box-shadow:
+    0 2px 6px rgba(33, 26, 20, 0.06),
+    0 12px 28px color-mix(in oklab, var(--primary) 12%, transparent);
+  animation: course-step-enter 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-milestone-toast > svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.course-milestone-toast > div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.course-milestone-toast strong {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+.course-milestone-toast span {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.course-milestone-toast button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.course-milestone-toast button:hover {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+}
+
+/* Guided exercise step rail, stage transition & clean repeat button */
+.course-step-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.course-step-rail__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-step-rail__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.course-step-rail__item.is-done {
+  border-color: color-mix(in oklab, var(--primary) 34%, var(--border));
+  background: color-mix(in oklab, var(--primary) 10%, var(--background));
+  color: var(--primary);
+}
+
+.course-step-rail__item.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.course-step-rail__item:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.course-guided__stage {
+  animation: course-step-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-guided__repeat {
+  margin-right: auto;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-guided__repeat:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+.course-guided__repeat:active {
+  transform: scale(0.96);
+}
+
+.course-code[data-copied="true"] {
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
+  transition: border-color 200ms ease;
+}
+
+/* System X-Ray detail panel smooth transition */
+.course-xray__detail {
+  animation: course-step-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* PSBT Split-Screen Simulator: full 50/50 split on desktop with top Transfer bridge */
+@media (min-width: 720px) {
+  .course-psbt-sim {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-psbt-sim .course-sim__card--usb {
+    grid-column: 1 / -1;
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.25rem;
+  }
+
+  .course-psbt-sim .course-sim__card--usb .course-sim__note {
+    margin: 0;
+  }
+}
+
+/* Practice setup choice (no broken legend border on mobile) + capture outline */
+.practice-setup-choice {
+  padding: 1rem 1.1rem;
+  margin: 1.35rem 0;
+  border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--card) 75%, var(--background));
+}
+
+.practice-setup-choice__title {
+  margin: 0 0 0.7rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.practice-setup-choice label:has(input:checked) {
+  border-color: color-mix(in oklab, var(--primary) 48%, var(--border));
+  background: color-mix(in oklab, var(--primary) 10%, var(--card));
+}
+
+.practice-capture img {
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  background: color-mix(in oklab, var(--card) 85%, var(--muted));
+}
+
+/* Checklist, scenario drill & completion feedback */
+.course-checklist__items label {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-checklist__items label.is-checked {
+  border-color: color-mix(in oklab, var(--primary) 34%, var(--border));
+  background: color-mix(in oklab, var(--primary) 6%, var(--background));
+}
+
+.course-scenario-drill__feedback {
+  animation: course-step-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-lesson__completion.is-just-completed {
+  border-color: color-mix(in oklab, var(--primary) 60%, var(--border));
+  background: color-mix(in oklab, var(--primary) 8%, var(--card));
+  animation: course-complete-pulse 1.1s ease-out 1;
+}
+
+.course-earned-v4v {
+  margin-top: 1.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-milestone-toast,
+  .course-guided__stage,
+  .course-xray__detail,
+  .course-scenario-drill__feedback,
+  .course-lesson__completion.is-just-completed {
+    animation: none !important;
   }
 }

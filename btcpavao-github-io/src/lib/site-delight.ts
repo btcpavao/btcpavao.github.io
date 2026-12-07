@@ -1,10 +1,10 @@
 import { useEffect } from "react"
 
 const SURFACE_SELECTOR =
-  ".principles-panel, .final-cta, .home-path-card, .home-project, .value-for-value-card, .essay-card, .essay-takeaways, .essay-visual-card, .v4v-inline-note, .debian-images-notice, .article-contents"
+  ".principles-panel, .final-cta, .home-path-card, .home-project, .value-for-value-card, .essay-card, .essay-takeaways, .essay-visual-card, .v4v-inline-note, .debian-images-notice, .article-contents, .course-progress-card, .course-track-card, .course-roadmap__grid > li, .course-guided, .course-takeaway, .course-counterargument, .course-advisory-bridge, .course-human-help, .course-sim, .course-xray, .course-scenario-drill"
 
 const REVEAL_SELECTOR =
-  ".principles-panel, .final-cta, .home-path-card, .custody-progression, .value-for-value-card, .essay-takeaways, .essay-visual-card, .v4v-inline-note, .essay-card, .debian-images-notice, .published-article-body figure, .bitcoin-core-article-body figure"
+  ".principles-panel, .final-cta, .home-path-card, .custody-progression, .value-for-value-card, .essay-takeaways, .essay-visual-card, .v4v-inline-note, .essay-card, .debian-images-notice, .published-article-body figure, .bitcoin-core-article-body figure, .course-track-card, .course-roadmap__grid > li, .course-takeaway, .course-counterargument, .course-advisory-bridge, .course-human-help, .course-sim, .course-xray, .course-scenario-drill"
 
 const HEADING_SELECTOR = ".essay-section-heading"
 

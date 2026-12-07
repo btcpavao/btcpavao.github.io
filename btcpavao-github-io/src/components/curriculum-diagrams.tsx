@@ -276,22 +276,7 @@ export function CurriculumSystemXray({
         </svg>
       </div>
 
-      <div className="course-xray__tabs" role="tablist" aria-label="System zones">
-        {XRAY_STAGES.map((stage) => (
-          <button
-            key={stage.id}
-            type="button"
-            role="tab"
-            aria-selected={stage.id === activeId}
-            className={stage.id === activeId ? "is-active" : undefined}
-            onClick={() => setActiveId(stage.id)}
-          >
-            {stage.shortLabel}
-          </button>
-        ))}
-      </div>
-
-      <div className="course-xray__detail">
+      <div key={active.id} className="course-xray__detail">
         <h4>{active.title}</h4>
         <dl>
           <div>

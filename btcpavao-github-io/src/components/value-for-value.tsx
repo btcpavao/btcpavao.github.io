@@ -99,7 +99,11 @@ export function ValueForValueInlineNote({
   )
 }
 
-export function ValueForValueReaderBar() {
+export function ValueForValueReaderBar({
+  curriculumProgress,
+}: {
+  curriculumProgress?: { done: number; total: number }
+} = {}) {
   const [visible, setVisible] = useState(false)
   const [percent, setPercent] = useState(0)
   const [open, setOpen] = useState(false)
@@ -109,6 +113,23 @@ export function ValueForValueReaderBar() {
 
   useEffect(() => {
     const updateScroll = () => {
+      const footerTop =
+        document.querySelector("footer")?.getBoundingClientRect().top ??
+        Number.POSITIVE_INFINITY
+      const cardTop =
+        document
+          .querySelector('[data-v4v-card="true"]')
+          ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+      const hideForBottom =
+        footerTop < window.innerHeight - 12 ||
+        cardTop < window.innerHeight - 24
+      setCardVisible(hideForBottom)
+      if (hideForBottom) setOpen(false)
+
+      if (curriculumProgress) {
+        setVisible(window.scrollY > 180)
+        return
+      }
       const target = document.querySelector("[data-reading-content]")
       if (!target) return
       const rect = target.getBoundingClientRect()
@@ -120,26 +141,19 @@ export function ValueForValueReaderBar() {
     }
 
     updateScroll()
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(updateScroll)
+        : null
+    resizeObserver?.observe(document.body)
     window.addEventListener("scroll", updateScroll, { passive: true })
     window.addEventListener("resize", updateScroll, { passive: true })
     return () => {
+      resizeObserver?.disconnect()
       window.removeEventListener("scroll", updateScroll)
       window.removeEventListener("resize", updateScroll)
     }
-  }, [])
-
-  useEffect(() => {
-    const card = document.querySelector('[data-v4v-card="true"]')
-    if (!card || typeof IntersectionObserver === "undefined") return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setCardVisible(Boolean(entries[0]?.isIntersecting))
-      },
-      { threshold: 0.15 }
-    )
-    observer.observe(card)
-    return () => observer.disconnect()
-  }, [])
+  }, [curriculumProgress])
 
   useEffect(() => {
     if (!open) return
@@ -169,7 +183,31 @@ export function ValueForValueReaderBar() {
   }, [copied])
 
   const showPill = visible && !cardVisible
-  const litCount = Math.max(1, Math.min(12, Math.round((percent / 100) * 12)))
+  const isCourse = Boolean(curriculumProgress)
+  const courseTotal = Math.max(1, curriculumProgress?.total ?? 12)
+  const courseDone = Math.min(
+    courseTotal,
+    Math.max(0, curriculumProgress?.done ?? 0)
+  )
+  const ratio = isCourse ? courseDone / courseTotal : percent / 100
+  const litCount = isCourse
+    ? Math.min(12, Math.max(0, Math.round(ratio * 12)))
+    : Math.max(1, Math.min(12, Math.round(ratio * 12)))
+  const isComplete = isCourse ? courseDone >= courseTotal : percent >= 90
+  const pillMetric = isCourse ? `${courseDone}/${courseTotal}` : `${percent}%`
+  const popoverTitle = isCourse
+    ? isComplete
+      ? "Foundation complete — 12/12!"
+      : "Learning from the course?"
+    : "Enjoying this essay?"
+  const shareLabel = copied
+    ? "Link copied"
+    : isCourse
+      ? "Share lesson link"
+      : "Share essay link"
+  const pillAriaLabel = isCourse
+    ? `Value for Value support (${courseDone} of ${courseTotal} milestones complete)`
+    : `Value for Value support (${percent}% read)`
   const ringCircumference = 56.55
 
   async function copyEssayLink() {
@@ -214,7 +252,7 @@ export function ValueForValueReaderBar() {
               />
             ))}
           </div>
-          <p className="v4v-popover__title">Enjoying this essay?</p>
+          <p className="v4v-popover__title">{popoverTitle}</p>
           <p className="v4v-popover__copy">
             Zero paywalls, sponsors, or hardware affiliates. Support open work in
             seconds:
@@ -243,7 +281,7 @@ export function ValueForValueReaderBar() {
                 <Copy className="delight-icon-morph__a size-4" />
                 <Check className="delight-icon-morph__b size-4 text-primary" />
               </span>
-              <span>{copied ? "Link copied" : "Share essay link"}</span>
+              <span>{shareLabel}</span>
             </button>
             <a
               href={BOOKING_URL}
@@ -264,10 +302,10 @@ export function ValueForValueReaderBar() {
       <button
         type="button"
         className="v4v-reader-pill"
-        data-complete={percent >= 90 ? "true" : "false"}
+        data-complete={isComplete ? "true" : "false"}
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={`Value for Value support (${percent}% read)`}
+        aria-label={pillAriaLabel}
         tabIndex={showPill || open ? 0 : -1}
       >
         <svg className="v4v-ring" viewBox="0 0 24 24" aria-hidden="true">
@@ -279,11 +317,11 @@ export function ValueForValueReaderBar() {
             r="9"
             style={{
               strokeDasharray: ringCircumference,
-              strokeDashoffset: ringCircumference * (1 - percent / 100),
+              strokeDashoffset: ringCircumference * (1 - ratio),
             }}
           />
         </svg>
-        <span className="v4v-reader-pill__pct">{percent}%</span>
+        <span className="v4v-reader-pill__pct">{pillMetric}</span>
         <span className="v4v-reader-pill__sep" aria-hidden="true" />
         <Zap className="size-4 shrink-0 text-primary" aria-hidden="true" />
         <span>Support</span>

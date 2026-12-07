@@ -73,8 +73,8 @@ export function ImagePracticeNote({ note, slug, step, children }: { note?: Image
 
 export function PracticeSetupChoice({ images, onChange }: { images: boolean; onChange: (images: boolean) => void }) {
   return (
-    <fieldset className="practice-setup-choice">
-      <legend>Choose your setup</legend>
+    <div className="practice-setup-choice" role="radiogroup" aria-labelledby="practice-setup-title">
+      <p id="practice-setup-title" className="practice-setup-choice__title">Choose your setup</p>
       <div>
         <label><input type="radio" name="practice-setup" checked={!images} onChange={() => onChange(false)} />Bitcoin Core on Debian</label>
         <label><input type="radio" name="practice-setup" checked={images} onChange={() => onChange(true)} />Vault &amp; Node</label>
@@ -83,6 +83,6 @@ export function PracticeSetupChoice({ images, onChange }: { images: boolean; onC
         Reference commands and the downloadable Regtest lab target Bitcoin Core 31.1+; Vault v0.9.0 and Node interface captures run Bitcoin Core 32.1.
       </p>
       {images && <p>Browse the examples with <strong>Next example</strong>. Confirm a result after you reproduce it on your own practice setup.</p>}
-    </fieldset>
+    </div>
   )
 }

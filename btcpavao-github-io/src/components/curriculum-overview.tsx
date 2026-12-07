@@ -7,7 +7,8 @@ import {
 } from "@/components/curriculum-context"
 import { CustodyArchitecture } from "@/components/custody-architecture"
 import { CUSTODY_CONTENT_UPDATED } from "@/bitcoin-core-curriculum-player-en-data"
-import { ArrowRight, RefreshCcw } from "lucide-react"
+import { ArrowRight, CheckCircle2, RefreshCcw, ShieldCheck } from "lucide-react"
+import { ValueForValueCard } from "@/components/value-for-value"
 import { CurriculumProgressSync } from "@/components/curriculum-progress-sync"
 import type {
   CurriculumSyncState,
@@ -127,7 +128,7 @@ export function CurriculumOverview({
             </p>
           </div>
           <aside
-            className="course-progress-card"
+            className={`course-progress-card ${done === milestones.length && milestones.length > 0 ? "is-foundation-complete" : ""}`.trim()}
             aria-label="Your learning progress"
           >
             <div className="course-progress-card__heading">
@@ -136,7 +137,47 @@ export function CurriculumOverview({
                 {done} / {milestones.length}
               </strong>
             </div>
+            {done === milestones.length && milestones.length > 0 && (
+              <p className="course-foundation-seal">
+                <ShieldCheck aria-hidden="true" size={15} />
+                <span>Foundation verified</span>
+              </p>
+            )}
             <p>Milestones completed · Parts I and II</p>
+            <div
+              className="course-medallion-bar"
+              role="group"
+              aria-label="Main path milestone medallions"
+            >
+              {milestones.map((milestone, idx) => {
+                const chapterLessons =
+                  phases
+                    .find((p) => p.id === milestone.phaseId)
+                    ?.lessons.filter((l) => l.chapter === milestone.title) ?? []
+                const targetLesson =
+                  chapterLessons.find((l) => !completedLessons.has(l.id)) ??
+                  chapterLessons[0]
+                return (
+                  <button
+                    key={milestone.id}
+                    type="button"
+                    disabled={!targetLesson}
+                    title={`${String(idx + 1).padStart(2, "0")}. ${milestone.title} (${milestone.done}/${milestone.total})`}
+                    aria-label={`Open milestone: ${milestone.title} (${milestone.done} of ${milestone.total} steps)`}
+                    className={`course-medallion-dot ${
+                      milestone.complete
+                        ? "is-done"
+                        : milestone.done > 0
+                          ? "is-partial"
+                          : ""
+                    }`.trim()}
+                    onClick={() => {
+                      if (targetLesson) onSelectLesson(targetLesson)
+                    }}
+                  />
+                )
+              })}
+            </div>
             <progress
               value={done}
               max={milestones.length}
@@ -338,23 +379,42 @@ export function CurriculumOverview({
                                     (lesson) =>
                                       lesson.chapter === milestone.title
                                   )
-                                  .map((lesson) => (
-                                    <li key={lesson.id}>
-                                      <button
-                                        type="button"
-                                        onClick={() => onSelectLesson(lesson)}
-                                      >
-                                        <span>{lesson.title}</span>
-                                        <small>
-                                          {completedLessons.has(lesson.id)
-                                            ? "Completed"
-                                            : lesson.optional
-                                              ? "Optional"
-                                              : "Open step"}
-                                        </small>
-                                      </button>
-                                    </li>
-                                  ))}
+                                  .map((lesson) => {
+                                    const isDone = completedLessons.has(lesson.id)
+                                    const kindLabel =
+                                      lesson.kind === "checkpoint"
+                                        ? "Checkpoint"
+                                        : lesson.kind === "practice"
+                                          ? "Practice"
+                                          : "Reading"
+                                    const hasLab = Boolean(
+                                      lesson.widget || lesson.diagram
+                                    )
+                                    return (
+                                      <li key={lesson.id}>
+                                        <button
+                                          type="button"
+                                          className={isDone ? "is-completed" : undefined}
+                                          onClick={() => onSelectLesson(lesson)}
+                                        >
+                                          <span className="course-milestone__lesson-title">
+                                            {isDone && (
+                                              <CheckCircle2
+                                                aria-hidden="true"
+                                                size={16}
+                                                className="course-milestone__check"
+                                              />
+                                            )}
+                                            <span>{lesson.title}</span>
+                                          </span>
+                                          <small>
+                                            {`${kindLabel}${lesson.estimatedTime ? ` · ${lesson.estimatedTime}` : ""}${hasLab ? " · Interactive lab" : ""}`}{" "}
+                                            · {isDone ? "Completed" : lesson.optional ? "Optional" : "Open step"}
+                                          </small>
+                                        </button>
+                                      </li>
+                                    )
+                                  })}
                               </ol>
                             </details>
                           </li>
@@ -389,21 +449,39 @@ export function CurriculumOverview({
                                     lesson.optional &&
                                     lesson.chapter === chapter
                                 )
-                                .map((lesson) => (
-                                  <li key={lesson.id}>
-                                    <button
-                                      type="button"
-                                      onClick={() => onSelectLesson(lesson)}
-                                    >
-                                      <span>{lesson.title}</span>
-                                      <small>
-                                        {completedLessons.has(lesson.id)
-                                          ? "Completed · optional"
-                                          : "Open optional step"}
-                                      </small>
-                                    </button>
-                                  </li>
-                                ))}
+                                .map((lesson) => {
+                                  const isDone = completedLessons.has(lesson.id)
+                                  const kindLabel =
+                                    lesson.kind === "checkpoint"
+                                      ? "Checkpoint"
+                                      : lesson.kind === "practice"
+                                        ? "Practice"
+                                        : "Reading"
+                                  return (
+                                    <li key={lesson.id}>
+                                      <button
+                                        type="button"
+                                        className={isDone ? "is-completed" : undefined}
+                                        onClick={() => onSelectLesson(lesson)}
+                                      >
+                                        <span className="course-milestone__lesson-title">
+                                          {isDone && (
+                                            <CheckCircle2
+                                              aria-hidden="true"
+                                              size={16}
+                                              className="course-milestone__check"
+                                            />
+                                          )}
+                                          <span>{lesson.title}</span>
+                                        </span>
+                                        <small>
+                                          {`${kindLabel}${lesson.estimatedTime ? ` · ${lesson.estimatedTime}` : ""}`}{" "}
+                                          · {isDone ? "Completed · optional" : "Open optional step"}
+                                        </small>
+                                      </button>
+                                    </li>
+                                  )
+                                })}
                             </ol>
                           </details>
                         </li>
@@ -478,6 +556,7 @@ export function CurriculumOverview({
               lastReviewed="Source and hands-on review dates and scope are listed per lesson"
             />
           </details>
+          <ValueForValueCard className="course-overview-v4v" />
           <p className="course-local-note">
             Never enter a password, recovery words, private key or wallet file on
             this website.

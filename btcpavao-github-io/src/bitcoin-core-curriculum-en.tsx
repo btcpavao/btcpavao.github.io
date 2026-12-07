@@ -34,6 +34,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   ShieldAlert,
+  ShieldCheck,
   Search,
   X,
 } from "lucide-react"
@@ -50,7 +51,10 @@ import {
   type CurriculumCodeBlock,
   type PlayerLesson,
 } from "@/bitcoin-core-curriculum-player-en-data"
+import { ReadingProgress } from "@/components/reading-progress"
+import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { ValueForValueReaderBar } from "@/components/value-for-value"
 import {
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_SERIES_PATH,
@@ -388,12 +392,29 @@ export function BitcoinCoreCurriculumEnPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [copiedLink, setCopiedLink] = useState(false)
   const [syncNotice, setSyncNotice] = useState<string | null>(null)
+  const [milestoneToast, setMilestoneToast] = useState<{
+    title: string
+    done: number
+    total: number
+  } | null>(null)
   const [lastAvailableSlug, setLastAvailableSlug] = useState<string | null>(
     null
   )
   const mobileCloseRef = useRef<HTMLButtonElement>(null)
   const mobileDrawerRef = useRef<HTMLElement>(null)
   const mobileTriggerRef = useRef<HTMLButtonElement>(null)
+
+  const mainMilestones = useMemo(
+    () => milestoneProgress(curriculumMilestones(curriculumPhases), completedLessons),
+    [completedLessons]
+  )
+  const milestonesDone = mainMilestones.filter((m) => m.complete).length
+
+  useEffect(() => {
+    if (!milestoneToast) return
+    const timer = window.setTimeout(() => setMilestoneToast(null), 6000)
+    return () => window.clearTimeout(timer)
+  }, [milestoneToast])
 
   const activeEntry = useMemo(() => findLessonBySlug(activeSlug), [activeSlug])
   const activeIndex = activeEntry
@@ -767,6 +788,7 @@ export function BitcoinCoreCurriculumEnPage() {
         Skip to content
       </a>
       <SiteHeader />
+      {activeEntry && activeLesson ? <ReadingProgress /> : null}
 
       <div className="curriculum-header curriculum-header--course">
         <div>
@@ -852,17 +874,52 @@ export function BitcoinCoreCurriculumEnPage() {
             </aside>
 
             <div className="course-player__main">
-              <button
-                type="button"
-                className="course-mobile-outline-trigger"
-                ref={mobileTriggerRef}
-                onClick={() => setMobileOutlineOpen(true)}
-                aria-expanded={mobileOutlineOpen}
-              >
-                <Menu aria-hidden="true" />
-                <span>Parts and milestones</span>
-                <small>{activeEntry.lessonNumber}</small>
-              </button>
+              <div className="course-mobile-bar">
+                <button
+                  type="button"
+                  className="course-mobile-outline-trigger"
+                  ref={mobileTriggerRef}
+                  onClick={() => setMobileOutlineOpen(true)}
+                  aria-expanded={mobileOutlineOpen}
+                >
+                  <Menu aria-hidden="true" />
+                  <span>Parts and milestones</span>
+                  <small>{activeEntry.lessonNumber}</small>
+                </button>
+                <button
+                  type="button"
+                  className="course-mobile-search-btn"
+                  aria-label="Search curriculum"
+                  onClick={() => {
+                    showOverview(true)
+                    window.setTimeout(
+                      () => document.getElementById("curriculum-search")?.focus(),
+                      0
+                    )
+                  }}
+                >
+                  <Search aria-hidden="true" size={18} />
+                </button>
+              </div>
+              {milestoneToast && (
+                <aside className="course-milestone-toast" role="status">
+                  <ShieldCheck aria-hidden="true" size={18} />
+                  <div>
+                    <strong>
+                      Milestone {milestoneToast.done} / {milestoneToast.total}{" "}
+                      complete
+                    </strong>
+                    <span>{milestoneToast.title}</span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Dismiss milestone notification"
+                    onClick={() => setMilestoneToast(null)}
+                  >
+                    <X aria-hidden="true" size={16} />
+                  </button>
+                </aside>
+              )}
 
               <CurriculumLesson
                 key={activeLesson.id}
@@ -903,6 +960,22 @@ export function BitcoinCoreCurriculumEnPage() {
                     })
                     return
                   }
+                  const checkMilestoneCelebration = (nextIds: Set<string>) => {
+                    const nextMilestones = milestoneProgress(
+                      curriculumMilestones(curriculumPhases),
+                      nextIds
+                    )
+                    const newlyDone = nextMilestones.find(
+                      (m, idx) => m.complete && !mainMilestones[idx]?.complete
+                    )
+                    if (newlyDone) {
+                      setMilestoneToast({
+                        title: newlyDone.title,
+                        done: nextMilestones.filter((m) => m.complete).length,
+                        total: nextMilestones.length,
+                      })
+                    }
+                  }
                   const scenarioSolved =
                     !activeLesson.scenarioDrill ||
                     solvedScenarios.has(activeLesson.scenarioDrill.id)
@@ -933,6 +1006,9 @@ export function BitcoinCoreCurriculumEnPage() {
                       next.add(activeLesson.id)
                       return next
                     })
+                    checkMilestoneCelebration(
+                      new Set(completedLessons).add(activeLesson.id)
+                    )
                     return
                   }
                   if (
@@ -947,6 +1023,9 @@ export function BitcoinCoreCurriculumEnPage() {
                       next.add(activeLesson.id)
                       return next
                     })
+                    checkMilestoneCelebration(
+                      new Set(completedLessons).add(activeLesson.id)
+                    )
                   }
                 }}
               />
@@ -1159,12 +1238,15 @@ export function BitcoinCoreCurriculumEnPage() {
         )}
       </main>
 
-      <footer className="curriculum-footer course-footer">
-        <p>
-          Educational content for hands-on testing and step-by-step learning.
-        </p>
-        <a href={EN_BITCOIN_CORE_SERIES_PATH}>Bitcoin Core on btcpavao.com</a>
-      </footer>
+      {activeEntry && activeLesson ? (
+        <ValueForValueReaderBar
+          curriculumProgress={{
+            done: milestonesDone,
+            total: mainMilestones.length,
+          }}
+        />
+      ) : null}
+      <SiteFooter />
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { ImagePracticeNote, PracticeFigures, PracticeLinks, PracticeRole, Practi
 import { SectionIcon } from "@/components/section-icon"
 import { articleLinkProps } from "@/article-links"
 import { CurriculumHelp } from "@/components/curriculum-context"
+import { ValueForValueInlineNote } from "@/components/value-for-value"
 import { BackupMediaExplorer } from "@/components/curriculum-explorers"
 import { GpgLayerExplorer } from "@/components/gpg-layer-explorer"
 import { PassphraseExplorer } from "@/components/passphrase-explorer"
@@ -121,7 +122,7 @@ function Command({
 }) {
   const t = copy[language]
   return (
-    <section className="course-code">
+    <section className="course-code" data-copied={copiedId === block.id ? "true" : "false"}>
       <div className="course-code__header">
         <h3 className="learning-heading">
           <SectionIcon topic="core command" />
@@ -133,11 +134,14 @@ function Command({
           onClick={() => onCopy(block)}
           aria-label={`${t.copy}: ${block.title}`}
         >
-          {copiedId === block.id ? (
-            <Check aria-hidden="true" />
-          ) : (
-            <Clipboard aria-hidden="true" />
-          )}
+          <span
+            className="delight-icon-morph"
+            data-state={copiedId === block.id ? "active" : "idle"}
+            aria-hidden="true"
+          >
+            <Clipboard className="delight-icon-morph__a size-4" />
+            <Check className="delight-icon-morph__b size-4 text-primary" />
+          </span>
           <span>{copiedId === block.id ? t.copied : t.copy}</span>
         </button>
       </div>
@@ -232,70 +236,96 @@ function GuidedExercise({
         max={steps.length}
         aria-label={`${t.step} ${index + 1} ${t.of} ${steps.length}`}
       />
-      <h2
-        ref={heading}
-        tabIndex={-1}
-        id="guided-step-title"
-        className="learning-heading"
+      <div className="course-step-rail" role="group" aria-label="Exercise steps">
+        {steps.map((s, i) => {
+          const stepDone = checkedItems.has(stepKey(lesson.id, s.id))
+          const unlocked = draft || imageMode || firstMissing < 0 || i <= firstMissing
+          return (
+            <button
+              key={s.id}
+              type="button"
+              disabled={!unlocked}
+              aria-current={i === index ? "step" : undefined}
+              title={s.title}
+              className={`course-step-rail__item ${
+                i === index ? "is-active" : ""
+              } ${stepDone ? "is-done" : ""}`.trim()}
+              onClick={() => setSelected(i)}
+            >
+              <span>{String(i + 1).padStart(2, "0")}</span>
+            </button>
+          )
+        })}
+      </div>
+      <div
+        key={`${step.id}-${imageMode ? "img" : "deb"}`}
+        className="course-guided__stage"
       >
-        <SectionIcon topic={step.title} />
-        <span>{step.title}</span>
-      </h2>
-      {step.warning && (
-        <aside className="course-guided__warning">
-          <AlertTriangle aria-hidden="true" />
-          <p>{step.warning}</p>
-        </aside>
-      )}
-      <div className="course-guided__instructions">
-        {step.instructions.map((text, i) => (
-          <p key={i}>{text}</p>
-        ))}
+        <h2
+          ref={heading}
+          tabIndex={-1}
+          id="guided-step-title"
+          className="learning-heading"
+        >
+          <SectionIcon topic={step.title} />
+          <span>{step.title}</span>
+        </h2>
+        {step.warning && (
+          <aside className="course-guided__warning">
+            <AlertTriangle aria-hidden="true" />
+            <p>{step.warning}</p>
+          </aside>
+        )}
+        <div className="course-guided__instructions">
+          {step.instructions.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
+        </div>
+        {step.command && (
+          <Command
+            block={{
+              id: `${lesson.id}-${step.id}`,
+              title: step.commandContext ?? "Bitcoin Core",
+              code: step.command,
+              explanation: "",
+            }}
+            copiedId={copiedId}
+            onCopy={onCopyCode}
+            language={language}
+          />
+        )}
+        {replacement ? <>
+          <PracticeFigures slug={lesson.slug} step={step.id} />
+          <PracticeLinks links={replacement.links} />
+        </> : !imageNote?.replacesStep && (
+          <ImagePracticeNote slug={lesson.slug} step={step.id} note={imageNote}>
+            {imageNote?.command && (
+              <Command
+                block={{ id: `${lesson.id}-${step.id}-image`, ...imageNote.command, explanation: "" }}
+                copiedId={copiedId}
+                onCopy={onCopyCode}
+                language={language}
+              />
+            )}
+          </ImagePracticeNote>
+        )}
+        <div className="course-guided__result">
+          <strong className="learning-heading">
+            <SectionIcon topic="result" />
+            <span>{t.result}</span>
+          </strong>
+          <p>{step.expectedResult}</p>
+        </div>
+        {step.help && (
+          <details key={step.id} className="course-lesson-details">
+            <summary>
+              <SectionIcon topic="review" />
+              {t.help}
+            </summary>
+            <p>{step.help}</p>
+          </details>
+        )}
       </div>
-      {step.command && (
-        <Command
-          block={{
-            id: `${lesson.id}-${step.id}`,
-            title: step.commandContext ?? "Bitcoin Core",
-            code: step.command,
-            explanation: "",
-          }}
-          copiedId={copiedId}
-          onCopy={onCopyCode}
-          language={language}
-        />
-      )}
-      {replacement ? <>
-        <PracticeFigures slug={lesson.slug} step={step.id} />
-        <PracticeLinks links={replacement.links} />
-      </> : !imageNote?.replacesStep && (
-        <ImagePracticeNote slug={lesson.slug} step={step.id} note={imageNote}>
-          {imageNote?.command && (
-            <Command
-              block={{ id: `${lesson.id}-${step.id}-image`, ...imageNote.command, explanation: "" }}
-              copiedId={copiedId}
-              onCopy={onCopyCode}
-              language={language}
-            />
-          )}
-        </ImagePracticeNote>
-      )}
-      <div className="course-guided__result">
-        <strong className="learning-heading">
-          <SectionIcon topic="result" />
-          <span>{t.result}</span>
-        </strong>
-        <p>{step.expectedResult}</p>
-      </div>
-      {step.help && (
-        <details key={step.id} className="course-lesson-details">
-          <summary>
-            <SectionIcon topic="review" />
-            {t.help}
-          </summary>
-          <p>{step.help}</p>
-        </details>
-      )}
       <div className="course-guided__actions">
         {index > 0 && (
           <button
@@ -343,23 +373,23 @@ function GuidedExercise({
             Return to first unfinished step
           </button>
         )}
+        {confirmed && !draft && (
+          <button
+            type="button"
+            className="course-guided__repeat"
+            onClick={() =>
+              setCheckedItems((current) => {
+                const next = new Set(current)
+                for (const later of steps.slice(index))
+                  next.delete(stepKey(lesson.id, later.id))
+                return next
+              })
+            }
+          >
+            {t.repeat}
+          </button>
+        )}
       </div>
-      {confirmed && !draft && (
-        <button
-          type="button"
-          className="course-copy-link"
-          onClick={() =>
-            setCheckedItems((current) => {
-              const next = new Set(current)
-              for (const later of steps.slice(index))
-                next.delete(stepKey(lesson.id, later.id))
-              return next
-            })
-          }
-        >
-          {t.repeat}
-        </button>
-      )}
     </section>
   )
 }
@@ -425,6 +455,21 @@ export function CurriculumLesson({
   language: Language
   onSelectLesson: (lesson: PlayerLesson) => void
 }) {
+  const [justCompleted, setJustCompleted] = useState(false)
+  const prevCompletedRef = useRef(completed)
+
+  useEffect(() => {
+    const flipped = !prevCompletedRef.current && completed
+    prevCompletedRef.current = completed
+    if (!flipped) return
+    const showTimer = window.setTimeout(() => setJustCompleted(true), 0)
+    const hideTimer = window.setTimeout(() => setJustCompleted(false), 2400)
+    return () => {
+      window.clearTimeout(showTimer)
+      window.clearTimeout(hideTimer)
+    }
+  }, [completed])
+
   const t = copy[language]
   const imageLesson = imagePractice[lesson.slug]
   const hasImagePath = Object.values(imageLesson?.steps ?? {}).some(step => step.replacesStep)
@@ -456,6 +501,7 @@ export function CurriculumLesson({
     : [lesson.summary]
   return (
     <article
+      data-reading-content
       className="course-lesson course-lesson--focused"
       aria-labelledby="lesson-title"
     >
@@ -546,7 +592,7 @@ export function CurriculumLesson({
       )}
       {lesson.guidedSteps?.length ? (
         <GuidedExercise
-          key={lesson.id}
+          key={`guided-${lesson.id}`}
           lesson={lesson}
           imageMode={imageMode}
           checkedItems={checklistItems}
@@ -556,7 +602,7 @@ export function CurriculumLesson({
           onCopyCode={onCopyCode}
         />
       ) : kind === "reading" ? (
-        <ReadingSection key={lesson.id} lesson={lesson} />
+        <ReadingSection key={`reading-${lesson.id}`} lesson={lesson} />
       ) : (
         <section className="course-reading course-reading--full">
           {paragraphs.map((p) => (
@@ -573,36 +619,36 @@ export function CurriculumLesson({
         />
       )}
       {lesson.diagram && lesson.diagram !== "system-xray" && (
-        <CurriculumArchitectureDiagram key={lesson.id} kind={lesson.diagram} />
+        <CurriculumArchitectureDiagram key={`diagram-${lesson.id}`} kind={lesson.diagram} />
       )}
       {(lesson.widget === "entropy-table" || lesson.widget === "brute-force") && (
         <PassphraseExplorer />
       )}
       {lesson.widget === "backup-media" && <BackupMediaExplorer />}
-      {lesson.widget === "gpg-layers" && <GpgLayerExplorer key={lesson.id} />}
+      {lesson.widget === "gpg-layers" && <GpgLayerExplorer key={`gpg-${lesson.id}`} />}
       {lesson.widget === "runbook" && (
         <CurriculumRunbookBuilder
           defaultSetup={imagesSelected ? "vault-node" : "debian"}
         />
       )}
       {lesson.widget === "wallet-timeline" && (
-        <WalletTimelineSimulator key={lesson.id} />
+        <WalletTimelineSimulator key={`timeline-${lesson.id}`} />
       )}
       {lesson.widget === "psbt-simulator" && (
-        <PsbtSplitScreenSimulator key={lesson.id} />
+        <PsbtSplitScreenSimulator key={`psbt-${lesson.id}`} />
       )}
-      {lesson.widget === "tamper-lab" && <ReleaseTamperLab key={lesson.id} />}
+      {lesson.widget === "tamper-lab" && <ReleaseTamperLab key={`tamper-${lesson.id}`} />}
       {lesson.widget === "checksum-entropy" && (
-        <ChecksumEntropyPlayground key={lesson.id} />
+        <ChecksumEntropyPlayground key={`checksum-${lesson.id}`} />
       )}
       {lesson.widget === "descriptor-xray" && (
-        <DescriptorXrayExplorer key={lesson.id} lessonId={lesson.id} />
+        <DescriptorXrayExplorer key={`descriptor-${lesson.id}`} lessonId={lesson.id} />
       )}
       {lesson.widget === "dependency-footprint" && (
-        <DependencyFootprintCalculator key={lesson.id} />
+        <DependencyFootprintCalculator key={`footprint-${lesson.id}`} />
       )}
       {lesson.widget === "artifact-inspector" && (
-        <PracticeArtifactInspector key={lesson.id} />
+        <PracticeArtifactInspector key={`inspector-${lesson.id}`} />
       )}
       {lesson.counterargument && (
         <aside
@@ -794,15 +840,16 @@ export function CurriculumLesson({
           </a>
         </aside>
       )}
-      {[
-        "0.2",
-        "move-to-real-bitcoin",
-        "mainnet-readiness",
-        "complexity-after-the-lab",
-        "advanced-mastery",
-        "backup-redundancy-freshness",
-        "lab-community",
-      ].includes(lesson.id) && (
+      {(kind !== "reading" ||
+        [
+          "0.2",
+          "move-to-real-bitcoin",
+          "mainnet-readiness",
+          "complexity-after-the-lab",
+          "advanced-mastery",
+          "backup-redundancy-freshness",
+          "lab-community",
+        ].includes(lesson.id)) && (
         <CurriculumHelp
           key={`help-${lesson.id}`}
           context={{
@@ -871,7 +918,11 @@ export function CurriculumLesson({
           </ul>
         ) : null}
       </details>
-      <footer className="course-lesson__completion">
+      <footer
+        className={`course-lesson__completion ${
+          justCompleted ? "is-just-completed" : ""
+        }`.trim()}
+      >
         <div>
           <strong>
             {!available
@@ -910,13 +961,20 @@ export function CurriculumLesson({
           </button>
         )}
       </footer>
+      {["single-sig-mastery", "move-to-real-bitcoin", "advanced-mastery"].includes(
+        lesson.id
+      ) &&
+        completed && <ValueForValueInlineNote className="course-earned-v4v" />}
       {kind !== "reading" && <p className="course-local-note">{t.secrets}</p>}
       <button type="button" className="course-copy-link" onClick={onCopyLink}>
-        {copiedLink ? (
-          <Check aria-hidden="true" />
-        ) : (
-          <Link2 aria-hidden="true" />
-        )}
+        <span
+          className="delight-icon-morph"
+          data-state={copiedLink ? "active" : "idle"}
+          aria-hidden="true"
+        >
+          <Link2 className="delight-icon-morph__a size-4" />
+          <Check className="delight-icon-morph__b size-4 text-primary" />
+        </span>
         {copiedLink ? t.linkCopied : t.link}
       </button>
     </article>
