@@ -73,10 +73,12 @@ try {
     }
   )
   check(
-    "Label transfer queries lead to backup guidance with an explicit coverage gap",
+    "Label transfer queries lead to dedicated label backup guidance and freshness coverage",
     () => {
-      for (const q of ["export labels", "import labels", "backup labels"])
-        assert.equal(search(q)[0]?.lesson.id, "backup-redundancy-freshness")
+      for (const q of ["export labels", "import labels", "backup labels"]) {
+        assert.equal(search(q)[0]?.lesson.id, "utxo-labels-and-tor-privacy", q)
+        assert.ok(search(q).some((r) => r.lesson.id === "backup-redundancy-freshness"), q)
+      }
       assert.ok(isLabelTransferQuery("IMPORT LABELS"))
       assert.ok(!isLabelTransferQuery("import descriptors"))
     }

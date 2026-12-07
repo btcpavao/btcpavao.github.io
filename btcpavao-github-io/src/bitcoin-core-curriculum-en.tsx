@@ -64,6 +64,8 @@ const RETAINED_PROGRESS_KEY = "btcpavao-core-curriculum-en-retained-v4.1"
 const RETAINED_V41_KEY = "btcpavao-core-curriculum-en-retained-v4.2"
 const LAST_LESSON_STORAGE_KEY =
   "btcpavao-core-curriculum-en-last-available-lesson-v3"
+const SETUP_STORAGE_KEY = "btcpavao-core-curriculum-setup-v1"
+const SCENARIO_STORAGE_KEY = "btcpavao-core-curriculum-scenarios-v1"
 
 type CurriculumEntry = (typeof curriculumLessons)[number]
 
@@ -337,9 +339,17 @@ export function BitcoinCoreCurriculumEnPage() {
     if (images) url.searchParams.set("setup", "vault-node")
     else url.searchParams.delete("setup")
     window.history.replaceState(window.history.state, "", url)
+    try {
+      localStorage.setItem(SETUP_STORAGE_KEY, images ? "vault-node" : "debian")
+    } catch {
+      // In-memory preference still applies when storage is unavailable.
+    }
     setImagesSelected(images)
   }
   const [completionMarks, setCompletedLessons] = useState<Set<string>>(
+    new Set()
+  )
+  const [solvedScenarios, setSolvedScenarios] = useState<Set<string>>(
     new Set()
   )
   const [retainedSnapshot, setRetainedSnapshot] = useState<Set<string>>(
@@ -419,8 +429,10 @@ export function BitcoinCoreCurriculumEnPage() {
     const storageTimer = window.setTimeout(() => {
       const marks = readStoredSet(PROGRESS_STORAGE_KEY)
       const checks = readStoredSet(CHECKLIST_STORAGE_KEY)
+      const scenarios = readStoredSet(SCENARIO_STORAGE_KEY)
       setCompletedLessons(marks)
       setChecklistItems(checks)
+      setSolvedScenarios(scenarios)
       try {
         if (localStorage.getItem(RETAINED_PROGRESS_KEY) === null) {
           const retained = validatedV4Completions(marks, checks)
@@ -458,7 +470,21 @@ export function BitcoinCoreCurriculumEnPage() {
     }, 0)
 
     const syncFromUrl = () => {
-      setImagesSelected(new URLSearchParams(window.location.search).get("setup") === "vault-node")
+      const setupParam = new URLSearchParams(window.location.search).get("setup")
+      if (setupParam === "vault-node") {
+        setImagesSelected(true)
+      } else if (setupParam === "debian") {
+        setImagesSelected(false)
+      } else {
+        try {
+          const savedSetup = localStorage.getItem(SETUP_STORAGE_KEY)
+          if (savedSetup === "vault-node") setImagesSelected(true)
+          else if (savedSetup === "debian") setImagesSelected(false)
+          else setImagesSelected(false)
+        } catch {
+          setImagesSelected(false)
+        }
+      }
       const slug = getHashLessonSlug()
       setActiveSlug(slug)
       if (!slug)
@@ -492,6 +518,10 @@ export function BitcoinCoreCurriculumEnPage() {
   useEffect(() => {
     if (storageReady) writeStoredSet(CHECKLIST_STORAGE_KEY, checklistItems)
   }, [checklistItems, storageReady])
+
+  useEffect(() => {
+    if (storageReady) writeStoredSet(SCENARIO_STORAGE_KEY, solvedScenarios)
+  }, [solvedScenarios, storageReady])
 
   function applyImportedProgress(
     decoded: DecodedCurriculumSyncState,
@@ -654,6 +684,14 @@ export function BitcoinCoreCurriculumEnPage() {
     if (setupVaultNode !== undefined) {
       if (setupVaultNode) nextUrl.searchParams.set("setup", "vault-node")
       else nextUrl.searchParams.delete("setup")
+      try {
+        localStorage.setItem(
+          SETUP_STORAGE_KEY,
+          setupVaultNode ? "vault-node" : "debian"
+        )
+      } catch {
+        // Optional preference persistence.
+      }
       setImagesSelected(setupVaultNode)
     }
     nextUrl.hash = `#lesson/${encodeURIComponent(lesson.slug)}`
@@ -708,10 +746,12 @@ export function BitcoinCoreCurriculumEnPage() {
       return
     setCompletedLessons(new Set())
     setChecklistItems(new Set())
+    setSolvedScenarios(new Set())
     setRetainedSnapshot(new Set())
     setRetainedV41Snapshot(new Set())
     writeStoredSet(RETAINED_V41_KEY, new Set())
     writeStoredSet(RETAINED_PROGRESS_KEY, new Set())
+    writeStoredSet(SCENARIO_STORAGE_KEY, new Set())
     setLastAvailableSlug(null)
     try {
       localStorage.removeItem(LAST_LESSON_STORAGE_KEY)
@@ -846,6 +886,15 @@ export function BitcoinCoreCurriculumEnPage() {
                 onCopyCode={copyCode}
                 onCopyLink={copyLessonLink}
                 copiedLink={copiedLink}
+                solvedScenarios={solvedScenarios}
+                onSolveScenario={(drillId) => {
+                  setSolvedScenarios((current) => {
+                    if (current.has(drillId)) return current
+                    const next = new Set(current)
+                    next.add(drillId)
+                    return next
+                  })
+                }}
                 onToggleComplete={() => {
                   const isFullReading =
                     (activeLesson.kind ?? "reading") === "reading" &&
@@ -858,6 +907,10 @@ export function BitcoinCoreCurriculumEnPage() {
                     })
                     return
                   }
+                  const scenarioSolved =
+                    !activeLesson.scenarioDrill ||
+                    solvedScenarios.has(activeLesson.scenarioDrill.id)
+                  if (!scenarioSolved) return
                   if (isFullReading) {
                     const prereqsMet = (activeLesson.prerequisites ?? []).every(
                       (id) => completedLessons.has(id)
@@ -954,6 +1007,19 @@ export function BitcoinCoreCurriculumEnPage() {
                       onClick={() => openLesson(curriculumPhases[2].lessons[0])}
                     >
                       Explore optional advanced policies
+                      <ArrowRight aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="course-action course-action--secondary"
+                      onClick={() => {
+                        const runbookLesson = findLessonBySlug(
+                          "document-the-procedure-without-exposing-secrets"
+                        )?.lesson
+                        if (runbookLesson) openLesson(runbookLesson)
+                      }}
+                    >
+                      Build &amp; print your Recovery Runbook
                       <ArrowRight aria-hidden="true" />
                     </button>
                   </section>
@@ -1063,6 +1129,8 @@ export function BitcoinCoreCurriculumEnPage() {
             version={CURRICULUM_VERSION}
             referenceVersion={CORE_REFERENCE_VERSION}
             completedLessons={completedLessons}
+            imagesSelected={imagesSelected}
+            onSelectSetup={selectSetup}
             onStart={() => {
               const first = primaryCurriculumLessons[0]
               if (first) openLesson(first.lesson)

@@ -30,6 +30,21 @@ const independentRecovery = {
 }
 
 export const imagePractice: Record<string, ImageLesson> = {
+  "choose-a-computer-and-model-malware-risk": {
+    overview: {
+      role: "Vault and Node",
+      title: "Map Vault and Node onto dedicated practice hardware",
+      instructions: [
+        "On the Vault & Node track, the online Node runs from an installed dedicated disk (at least 128 GB SSD for pruned validation, or 2 TB SSD for a full archive). The offline Vault boots a live session into RAM from a USB drive on a dedicated x86-64 laptop with at least 4 GB of memory.",
+        "Beginners can practice the single-wallet Signet exercises on one computer first, or prepare both dedicated machines following the Debian images download guide.",
+      ],
+      result: "You know which computer plays the online Node role and which holds the offline Vault live session.",
+      links: [
+        { label: "Vault and Node hardware requirements", href: downloads },
+        { label: "Review the offline Vault setup", href: imageCourse + "prepare-offline-signer" },
+      ],
+    },
+  },
   "ibd-does-not-block-wallet-learning": {
     overview: {
       role: "Node",
@@ -64,6 +79,15 @@ export const imagePractice: Record<string, ImageLesson> = {
     },
   },
   "debian-setup": {
+    overview: {
+      role: "Vault and Node",
+      title: "Prepared images vs. installing stock Debian yourself",
+      instructions: [
+        "Vault & Node bundles minimal Debian Stable specifically configured for Bitcoin Core, KeePassXC, and GnuPG so you do not have to assemble every package manually. Reading the stock Debian installer steps below still explains what lies underneath your prepared images.",
+        "On this track, verify the signed SHA-256 manifest on the Debian images page before writing Node or Vault to a USB drive.",
+      ],
+      links: [downloadCheck, rebuild],
+    },
     steps: {
       "verify-image": {
         role: "Vault and Node",
@@ -80,6 +104,15 @@ export const imagePractice: Record<string, ImageLesson> = {
     },
   },
   "install-and-verify-bitcoin-core": {
+    overview: {
+      role: "Vault and Node",
+      title: "Vault v0.9.0 and Node include verified Core 32.1",
+      instructions: [
+        "Both prepared Debian images already bundle Bitcoin Core 32.1 with published build provenance and signed checksums. You do not need to download and unpack a separate upstream tarball inside Vault or Node unless you are running the stock Debian DIY path.",
+        "Read the SHA-256 and GPG builder-signature steps below anyway: the exact same verification logic protects you when verifying the Vault and Node ISOs themselves.",
+      ],
+      links: [downloadCheck, rebuild],
+    },
     steps: {
       signature: {
         role: "Vault and Node",

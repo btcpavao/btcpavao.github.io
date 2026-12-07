@@ -150,9 +150,35 @@ export function decodeCurriculumSyncCode(
   const token = extractToken(rawInput)
   if (!token) return null
   const bytes = base64UrlToBytes(token)
+  if (!bytes) return null
+
+  const primary = decodeSyncPayload(lessons, bytes)
+  if (primary) return primary
+
+  // Backward compatibility: allow v4.3 (98-lesson) sync tokens to import cleanly into Wave 2 (102 lessons).
+  const preWave2Lessons = lessons.filter(
+    (lesson) =>
+      ![
+        "utxo-labels-and-tor-privacy",
+        "hw-migration-clean-break",
+        "hw-migration-staged-utxos",
+        "hw-migration-decommission",
+      ].includes(lesson.id)
+  )
+  if (preWave2Lessons.length !== lessons.length && preWave2Lessons.length > 0) {
+    return decodeSyncPayload(preWave2Lessons, bytes)
+  }
+
+  return null
+}
+
+function decodeSyncPayload(
+  lessons: readonly SyncLesson[],
+  bytes: Uint8Array
+): DecodedCurriculumSyncState | null {
   const maskByteCount = Math.ceil(lessons.length / 8)
   const headerLength = 3 + maskByteCount + 1
-  if (!bytes || bytes.length < headerLength + 2) return null
+  if (bytes.length < headerLength + 2) return null
 
   const payloadLength = bytes.length - 2
   const expectedCrc = (bytes[payloadLength] << 8) | bytes[payloadLength + 1]

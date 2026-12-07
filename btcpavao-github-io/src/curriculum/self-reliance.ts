@@ -310,6 +310,30 @@ export const selfRelianceLessons: PlayerLesson[] = [
     checklist: [
       "I can explain why a playground application may have no place on my future signer.",
     ],
+    scenarioDrill: {
+      id: "drill-ai-opsec",
+      prompt:
+        "During Linux practice, Bob hits a confusing error while inspecting wallet descriptors. To speed things up, he copies the full output of listdescriptors true from his wallet console and pastes it into a web AI chat to ask what the fields mean.",
+      question: "What did Bob just expose, and how should he have asked instead?",
+      options: [
+        {
+          id: "public",
+          label: "Nothing serious—descriptors are public text and cannot spend funds.",
+          explanation: "listdescriptors WITHOUT true prints public descriptors; passing true includes private extended keys (xprv) that allow spending.",
+        },
+        {
+          id: "xprv",
+          label: "Passing true included his private extended keys (xprv); he should have asked using a sanitized example or read-only help output.",
+          correct: true,
+          explanation: "Correct. Never paste seed words, private keys, xprv strings, passphrases, or wallet.dat into an AI chat or website. Use disposable examples or official documentation.",
+        },
+        {
+          id: "incognito",
+          label: "It is safe as long as he used an incognito browser tab.",
+          explanation: "An incognito tab still transmits everything typed to the remote AI service over the internet.",
+        },
+      ],
+    },
     takeaway:
       "Being able to install something is only the beginning of deciding whether to trust it.",
   }),
@@ -476,6 +500,30 @@ export const productionLesson = lesson({
     "I restored and signed from backups and can explain wallet encryption and separate passphrase recovery.",
     "I have chosen a clean production environment and will create fresh keys, passphrases and backups offline.",
   ],
+  scenarioDrill: {
+    id: "drill-mainnet-canary",
+    prompt:
+      "After passing Signet recovery, Alice generates a fresh mainnet wallet offline, encrypts it with a GPG outer layer, restores the empty wallet once to verify the first receiving address, and immediately transfers her entire life savings in one transaction to save on fees.",
+    question: "What critical mainnet safety step did Alice skip?",
+    options: [
+      {
+        id: "canary",
+        label: "She skipped proving an actual small real-bitcoin deposit and restored-signer spend before trusting the setup with full savings.",
+        correct: true,
+        explanation: "Exactly. Proving an empty restore checks the backup and first address; completing one bounded small mainnet spend from the restored offline signer proves the entire real-network pipeline before meaningful capital enters.",
+      },
+      {
+        id: "signet-reuse",
+        label: "She should have converted her already-tested Signet wallet into mainnet instead of generating fresh keys.",
+        explanation: "Never reuse training keys or training passphrases for real savings.",
+      },
+      {
+        id: "multisig",
+        label: "You can never send full savings to a single-sig offline wallet without upgrading to 2-of-3 multisig first.",
+        explanation: "A well-tested single-sig system is valid for serious savings when it fits the threat model; skipping the small live spend test is the mistake.",
+      },
+    ],
+  },
   takeaway:
     "Proceed only when you understand the operations and can recover without the originals.",
 })

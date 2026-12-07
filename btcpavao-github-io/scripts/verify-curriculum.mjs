@@ -79,16 +79,16 @@ try {
     console.log(`✓ ${name}`)
   }
   check(
-    "98 unique lessons in three parts; 67 lessons on the foundation and single-sig path",
+    "102 unique lessons in three parts; 67 lessons on the foundation and single-sig path",
     () => {
-      assert.equal(en.CURRICULUM_VERSION, "4.3")
+      assert.equal(en.CURRICULUM_VERSION, "4.4")
       assert.deepEqual(
         en.curriculumPhases.map((p) => p.lessons.length),
-        [27, 51, 20]
+        [27, 55, 20]
       )
-      assert.equal(lessons.length, 98)
-      assert.equal(new Set(ids).size, 98)
-      assert.equal(new Set(lessons.map((l) => l.slug)).size, 98)
+      assert.equal(lessons.length, 102)
+      assert.equal(new Set(ids).size, 102)
+      assert.equal(new Set(lessons.map((l) => l.slug)).size, 102)
       assert.equal(en.primaryCurriculumLessons.length, 67)
       for (const e of entries) {
         assert.equal(en.findLessonBySlug(e.lesson.slug)?.lesson.id, e.lesson.id)
@@ -306,11 +306,11 @@ try {
     }
   )
   check(
-    "With all declared results, all 98 lessons are reachable; removing foundation results revokes downstream completion",
+    "With all declared results, all 102 lessons are reachable; removing foundation results revokes downstream completion",
     () => {
       const marks = new Set(ids),
         checks = new Set(lessons.flatMap(requiredChecks))
-      assert.equal(effectiveCompletions(lessons, marks, checks).size, 98)
+      assert.equal(effectiveCompletions(lessons, marks, checks).size, 102)
       checks.delete(readingKey("0.1", 0))
       assert.equal(effectiveCompletions(lessons, marks, checks).size, 0)
     }
@@ -1193,6 +1193,7 @@ try {
   const searchMod = await bundle("src/curriculum-search.ts", "search")
   const syncMod = await bundle("src/curriculum-progress-sync.ts", "sync")
   const qrMod = await bundle("src/qr-svg.ts", "qr")
+  const runbookMod = await bundle("src/curriculum-runbook.ts", "runbook")
 
   check(
     "Zero lessons have duplicate objective/why boilerplate or generic failure-mode text",
@@ -1259,11 +1260,81 @@ try {
       const moveNumbers = part2Numbers
         .filter((x) => x.chapter === "Move to real Bitcoin")
         .map((x) => x.num)
+      const migrationNumbers = part2Numbers
+        .filter((x) => x.chapter === "Migrate from a hardware wallet and BIP39")
+        .map((x) => x.num)
       const optNumbers = part2Numbers
         .filter((x) => x.chapter === "Optional extensions")
         .map((x) => x.num)
-      assert.deepEqual(moveNumbers, ["2.42", "2.43", "2.44", "2.45", "2.46", "2.47"])
-      assert.deepEqual(optNumbers, ["2.48", "2.49", "2.50", "2.51"])
+      assert.deepEqual(moveNumbers, ["2.42", "2.43", "2.44", "2.45", "2.46", "2.47", "2.48"])
+      assert.deepEqual(migrationNumbers, ["2.49", "2.50", "2.51"])
+      assert.deepEqual(optNumbers, ["2.52", "2.53", "2.54", "2.55"])
+    }
+  )
+
+  check(
+    "Zero-secret Runbook blocks secret-like inputs and exports clean Markdown and annual ICS calendar drills",
+    () => {
+      assert.equal(Object.keys(runbookMod.validateRunbookDraft(runbookMod.DEFAULT_RUNBOOK_DRAFT)).length, 0)
+      assert.ok(runbookMod.detectSecretLikeInput("correct horse battery staple zebra muffin"))
+      assert.ok(runbookMod.detectSecretLikeInput("xprv9s21ZrQH143K24Mfq5zL53WK9nexamplekey"))
+      assert.ok(
+        runbookMod.detectSecretLikeInput(
+          "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+        )
+      )
+      assert.ok(
+        runbookMod.detectSecretLikeInput("bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq")
+      )
+      assert.equal(
+        Object.keys(
+          runbookMod.validateRunbookDraft({
+            ...runbookMod.DEFAULT_RUNBOOK_DRAFT,
+            customNotes: "xprv9s21ZrQH143K24Mfq5zL53WK9nexamplekey",
+          })
+        ).length,
+        1
+      )
+      const cleanDraft = {
+        ...runbookMod.DEFAULT_RUNBOOK_DRAFT,
+        ownerLabel: "Home savings vault",
+        backupCopy1Location: "Safe A in basement closet",
+        backupCopy2Location: "Trusted executor envelope B",
+        customNotes: "Confirm watch-only balance on local node before signing.",
+      }
+      assert.equal(Object.keys(runbookMod.validateRunbookDraft(cleanDraft)).length, 0)
+      const md = runbookMod.formatRunbookMarkdown(cleanDraft)
+      assert.match(md, /Home savings vault/)
+      assert.match(md, /Bitcoin Custody & Recovery Runbook/)
+      assert.match(md, /ZERO-SECRET DOCUMENT/)
+      const ics = runbookMod.createAnnualDrillIcs(cleanDraft, new Date("2026-12-07T10:00:00Z"))
+      assert.match(ics, /BEGIN:VCALENDAR/)
+      assert.match(ics, /RRULE:FREQ=YEARLY/)
+    }
+  )
+
+  check(
+    "Fourteen interactive Red-Team Scenario Drills exist, pass schema invariants, and are indexed by search",
+    () => {
+      const drills = lessons.filter((l) => Boolean(l.scenarioDrill))
+      assert.equal(drills.length, 14)
+      const drillIds = new Set(drills.map((l) => l.scenarioDrill.id))
+      assert.equal(drillIds.size, 14)
+      const index = searchMod.buildCurriculumSearchIndex(entries)
+      for (const l of drills) {
+        const d = l.scenarioDrill
+        assert.ok(d.prompt.length >= 25, l.id)
+        assert.ok(d.options.length >= 3, l.id)
+        assert.equal(d.options.filter((o) => o.correct).length, 1, l.id)
+        const token = d.prompt
+          .split(/\s+/)
+          .find((w) => w.length >= 8 && /^[a-z]+$/i.test(w))
+        assert.ok(token, l.id)
+        assert.ok(
+          searchMod.searchCurriculum(index, token).some((r) => r.lesson.id === l.id),
+          `Scenario drill not indexed for ${l.id} (${token})`
+        )
+      }
     }
   )
 
@@ -1317,7 +1388,31 @@ try {
         imagesSelected: true,
       })
       const allDecoded = syncMod.decodeCurriculumSyncCode(lessons, allCode)
-      assert.equal(effectiveCompletions(lessons, allDecoded.completionMarks, allDecoded.checklistItems).size, 98)
+      assert.equal(effectiveCompletions(lessons, allDecoded.completionMarks, allDecoded.checklistItems).size, 102)
+
+      // Verify pre-Wave-2 (98-lesson) sync tokens still decode cleanly inside Wave 2 (102-lesson) UI
+      const preWave2 = lessons.filter(
+        (l) =>
+          ![
+            "utxo-labels-and-tor-privacy",
+            "hw-migration-clean-break",
+            "hw-migration-staged-utxos",
+            "hw-migration-decommission",
+          ].includes(l.id)
+      )
+      assert.equal(preWave2.length, 98)
+      const legacyCode = syncMod.encodeCurriculumSyncCode(preWave2, {
+        completionMarks: new Set(["0.1", "move-to-real-bitcoin"]),
+        checklistItems: new Set([stepKey("0.2", "assets-horizon")]),
+        lastAvailableSlug: "start-bitcoin-core-on-signet",
+        imagesSelected: true,
+      })
+      const legacyDecoded = syncMod.decodeCurriculumSyncCode(lessons, legacyCode)
+      assert.ok(legacyDecoded)
+      assert.ok(legacyDecoded.completionMarks.has("0.1"))
+      assert.ok(legacyDecoded.completionMarks.has("move-to-real-bitcoin"))
+      assert.equal(legacyDecoded.lastAvailableSlug, "start-bitcoin-core-on-signet")
+      assert.equal(legacyDecoded.imagesSelected, true)
 
       for (const bad of ["", "BCP1.", "BCP2.AAAA", mainCode.slice(0, -2), mainCode.slice(0, 8) + (mainCode[8] === "A" ? "B" : "A") + mainCode.slice(9)]) {
         assert.equal(syncMod.decodeCurriculumSyncCode(lessons, bad), null)

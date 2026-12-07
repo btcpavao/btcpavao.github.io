@@ -1085,6 +1085,30 @@ export const part3Lessons: PlayerLesson[] = [
     chapter: "Build and recover policies",
     optional: true,
     sourceReviewed: "2026-09-13",
+    scenarioDrill: {
+      id: "drill-multisig-descriptor-loss",
+      prompt:
+        "Dave stores three independent 2-of-3 signer keys in three separate cities, confident that losing any one city cannot freeze his coins. He assumes two surviving keys alone are enough to rebuild the wallet in Bitcoin Core years later.",
+      question: "Why can Dave's heirs still lose everything if one key and the coordinator computer are lost?",
+      options: [
+        {
+          id: "quorum",
+          label: "In a 2-of-3 policy, recovering addresses and constructing a spend requires the full policy descriptor (including all three public keys and derivation paths), not just two keys.",
+          correct: true,
+          explanation: "Correct. Keys alone are not the whole multisig recovery. Without the complete descriptor or third xpub, two surviving signers cannot reconstruct the exact P2WSH/Taproot script or locate the UTXOs.",
+        },
+        {
+          id: "timelock",
+          label: "Bitcoin Core automatically freezes 2-of-3 scripts after one year unless refreshed on-chain.",
+          explanation: "Plain 2-of-3 scripts do not expire; missing public policy metadata is what breaks recovery.",
+        },
+        {
+          id: "passphrase",
+          label: "Two keys can spend, but only if all three keys shared the exact same wallet passphrase.",
+          explanation: "Independent signers should have independent passphrases; the missing piece is the shared policy descriptor.",
+        },
+      ],
+    },
     takeaway:
       "You can explain the added authority rules, demonstrate their failure cases and recover the tested policy from its saved artifacts.",
   },

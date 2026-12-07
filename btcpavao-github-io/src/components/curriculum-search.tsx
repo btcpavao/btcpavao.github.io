@@ -109,8 +109,9 @@ export function CurriculumSearch({
             <h1>Search results</h1>
             {isLabelTransferQuery(query) && (
               <p className="course-search__coverage">
-                Related backup guidance is listed below. The curriculum does not
-                yet include a dedicated label export/import procedure.
+                Bitcoin Core stores labels inside wallet.dat rather than in raw
+                descriptors or BIP-329 export files. See the watch-only label
+                backup and wallet freshness procedures below.
               </p>
             )}
             {results.length ? (

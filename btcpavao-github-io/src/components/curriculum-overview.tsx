@@ -14,6 +14,7 @@ import type {
   DecodedCurriculumSyncState,
 } from "@/curriculum-progress-sync"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
+import { CurriculumRunbookBuilder } from "@/components/curriculum-runbook"
 import {
   curriculumMilestones,
   milestoneProgress,
@@ -35,6 +36,8 @@ export function CurriculumOverview({
   version,
   referenceVersion,
   completedLessons,
+  imagesSelected,
+  onSelectSetup,
   onStart,
   onContinue,
   continueEntry,
@@ -52,6 +55,8 @@ export function CurriculumOverview({
   version: string
   referenceVersion: string
   completedLessons: Set<string>
+  imagesSelected: boolean
+  onSelectSetup: (images: boolean) => void
   onStart: () => void
   onContinue: () => void
   continueEntry: Entry | null
@@ -173,6 +178,101 @@ export function CurriculumOverview({
           </aside>
         </section>
         <section className="course-overview-details">
+          <section
+            className="course-tracks"
+            aria-labelledby="course-tracks-title"
+          >
+            <h2 id="course-tracks-title" className="learning-heading">
+              <SectionIcon topic="core" />
+              <span>Choose your starting track</span>
+            </h2>
+            <div className="course-tracks__grid">
+              <article
+                className={`course-track-card ${imagesSelected ? "is-selected" : ""}`}
+              >
+                <span className="course-track-card__kicker">
+                  Recommended clean path
+                </span>
+                <h3 className="course-track-card__title">
+                  Vault &amp; Node dedicated images
+                </h3>
+                <p className="course-track-card__body">
+                  Pre-pinned Debian appliances with reproducible build scripts
+                  and isolated roles—minimal manual setup before first signet
+                  practice.
+                </p>
+                <button
+                  type="button"
+                  className="course-track-card__cta course-track-card__cta--primary"
+                  onClick={() => {
+                    onSelectSetup(true)
+                    if (returning && continueEntry) onContinue()
+                    else onStart()
+                  }}
+                >
+                  {returning && continueEntry
+                    ? `Continue with Vault & Node (${continueEntry.lessonNumber})`
+                    : "Start with Vault & Node"}
+                  <ArrowRight aria-hidden="true" />
+                </button>
+              </article>
+
+              <article
+                className={`course-track-card ${!imagesSelected ? "is-selected" : ""}`}
+              >
+                <span className="course-track-card__kicker">Full DIY build</span>
+                <h3 className="course-track-card__title">
+                  Stock Debian Stable + Bitcoin Core
+                </h3>
+                <p className="course-track-card__body">
+                  Verify Debian ISO signatures, partition the system yourself,
+                  install upstream Bitcoin Core from PGP-signed releases, and
+                  configure every boundary by hand.
+                </p>
+                <button
+                  type="button"
+                  className="course-track-card__cta"
+                  onClick={() => {
+                    onSelectSetup(false)
+                    if (returning && continueEntry) onContinue()
+                    else onStart()
+                  }}
+                >
+                  {returning && continueEntry
+                    ? `Continue DIY build (${continueEntry.lessonNumber})`
+                    : "Start Stock Debian DIY"}
+                  <ArrowRight aria-hidden="true" />
+                </button>
+              </article>
+
+              <article className="course-track-card">
+                <span className="course-track-card__kicker">
+                  Transition track
+                </span>
+                <h3 className="course-track-card__title">
+                  Migrating from a hardware wallet &amp; BIP39
+                </h3>
+                <p className="course-track-card__body">
+                  Move off a vendor device cleanly via a verified descriptor
+                  vault, staged UTXO sweeps, and a timed decommission—never
+                  importing the old seed.
+                </p>
+                <button
+                  type="button"
+                  className="course-track-card__cta"
+                  onClick={() => {
+                    const target = entries.find(
+                      (entry) => entry.lesson.id === "hw-migration-clean-break"
+                    )?.lesson
+                    if (target) onSelectLesson(target)
+                  }}
+                >
+                  Open migration guide
+                  <ArrowRight aria-hidden="true" />
+                </button>
+              </article>
+            </div>
+          </section>
           <DebianImagesNotice compact />
           <CurriculumGateway />
           <section
@@ -314,6 +414,18 @@ export function CurriculumOverview({
             your actual threat model, you do not need a more complex spending
             policy.
           </p>
+          <details
+            id="curriculum-runbook-builder"
+            className="course-overview-runbook"
+          >
+            <summary>
+              Build &amp; print your zero-secret Recovery Runbook
+            </summary>
+            <CurriculumRunbookBuilder
+              compact
+              defaultSetup={imagesSelected ? "vault-node" : "debian"}
+            />
+          </details>
           <CurriculumHelp overview />
           <details className="course-lesson-details">
             <summary>

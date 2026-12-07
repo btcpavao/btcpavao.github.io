@@ -7,6 +7,9 @@ import { BackupMediaExplorer } from "@/components/curriculum-explorers"
 import { GpgLayerExplorer } from "@/components/gpg-layer-explorer"
 import { PassphraseExplorer } from "@/components/passphrase-explorer"
 import { CustodyArchitecture } from "@/components/custody-architecture"
+import { CurriculumRunbookBuilder } from "@/components/curriculum-runbook"
+import { CurriculumScenarioDrill } from "@/components/curriculum-scenario-drill"
+import { BOOKING_URL } from "@/site-config"
 import {
   useEffect,
   useRef,
@@ -434,6 +437,8 @@ export function CurriculumLesson({
   onCopyLink,
   copiedLink,
   onToggleComplete,
+  solvedScenarios,
+  onSolveScenario,
   language,
   onSelectLesson,
 }: {
@@ -452,6 +457,8 @@ export function CurriculumLesson({
   onCopyLink: () => void
   copiedLink: boolean
   onToggleComplete: () => void
+  solvedScenarios?: ReadonlySet<string>
+  onSolveScenario?: (drillId: string) => void
   language: Language
   onSelectLesson: (lesson: PlayerLesson) => void
 }) {
@@ -471,12 +478,16 @@ export function CurriculumLesson({
   const readingChecklistComplete = (lesson.checklist ?? []).every((_, index) =>
     checklistItems.has(checklistKey(lesson.id, index))
   )
+  const scenarioSolved =
+    !lesson.scenarioDrill ||
+    completed ||
+    Boolean(solvedScenarios?.has(lesson.scenarioDrill.id))
   const allChecks = isFullReading
     ? readingChecklistComplete
     : requiredChecks(lesson).every((key) => checklistItems.has(key))
   const canComplete = isFullReading
-    ? available && missing.length === 0 && readingChecklistComplete
-    : canCompleteLesson(lesson, checklistItems, completedLessons)
+    ? available && missing.length === 0 && readingChecklistComplete && scenarioSolved
+    : canCompleteLesson(lesson, checklistItems, completedLessons) && scenarioSolved
   const paragraphs = lesson.explanation?.length
     ? lesson.explanation
     : [lesson.summary]
@@ -595,6 +606,11 @@ export function CurriculumLesson({
       )}
       {lesson.widget === "backup-media" && <BackupMediaExplorer />}
       {lesson.widget === "gpg-layers" && <GpgLayerExplorer key={lesson.id} />}
+      {lesson.widget === "runbook" && (
+        <CurriculumRunbookBuilder
+          defaultSetup={imagesSelected ? "vault-node" : "debian"}
+        />
+      )}
       {lesson.counterargument && (
         <aside
           className="course-counterargument"
@@ -610,6 +626,13 @@ export function CurriculumLesson({
             {lesson.counterargument.response}
           </p>
         </aside>
+      )}
+      {lesson.scenarioDrill && (
+        <CurriculumScenarioDrill
+          drill={lesson.scenarioDrill}
+          solved={scenarioSolved}
+          onSolve={(drillId) => onSolveScenario?.(drillId)}
+        />
       )}
       {lesson.warnings?.map((p) => (
         <aside className="course-guided__warning" key={p}>
@@ -753,6 +776,33 @@ export function CurriculumLesson({
       )}
       {[
         "0.2",
+        "single-sig-mastery",
+        "move-to-real-bitcoin",
+        "advanced-mastery",
+      ].includes(lesson.id) && (
+        <aside
+          className="course-advisory-bridge"
+          aria-label="1-on-1 architecture review option"
+        >
+          <div className="course-advisory-bridge__copy">
+            <strong>Need a calm second opinion on your setup design?</strong>
+            <p>
+              Want a second pair of eyes on your architecture and recovery map
+              before committing real savings—without ever sharing keys,
+              passphrases, or balances?
+            </p>
+          </div>
+          <a
+            {...articleLinkProps(BOOKING_URL)}
+            className="course-advisory-bridge__link"
+          >
+            Book a 15-minute introduction
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </aside>
+      )}
+      {[
+        "0.2",
         "move-to-real-bitcoin",
         "mainnet-readiness",
         "complexity-after-the-lab",
@@ -841,11 +891,13 @@ export function CurriculumLesson({
                 ? "Complete the understanding check above before marking this lesson as read."
                 : !allChecks
                   ? t.remaining
-                  : completed
-                    ? t.completed
-                    : missing.length
-                      ? t.prerequisites
-                      : t[kind]}
+                  : !scenarioSolved
+                    ? "Solve the red-team scenario above before completing this milestone."
+                    : completed
+                      ? t.completed
+                      : missing.length
+                        ? t.prerequisites
+                        : t[kind]}
           </strong>
           <p>{t.saved}</p>
         </div>

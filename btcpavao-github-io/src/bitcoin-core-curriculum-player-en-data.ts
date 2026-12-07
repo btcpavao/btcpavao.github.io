@@ -10,13 +10,13 @@ import { part1Lessons } from "@/curriculum/part-1"
 import { part2Lessons } from "@/curriculum/part-2"
 import { part3Lessons } from "@/curriculum/part-3"
 
-export const CURRICULUM_VERSION = "4.3"
+export const CURRICULUM_VERSION = "4.4"
 export const CORE_REFERENCE_VERSION = "Bitcoin Core 31.1"
 export const SPARROW_REFERENCE_VERSION = "Sparrow 2.5.4"
 export const ELECTRUM_REFERENCE_VERSION =
   "Electrum history and server architecture"
 export const LAST_TECHNICAL_REVIEW = "2026-09-14"
-export const CUSTODY_CONTENT_UPDATED = "2026-10-16"
+export const CUSTODY_CONTENT_UPDATED = "2026-12-07"
 
 export const legacyEnglishLessonSlugAliases: Record<string, string> = {
   "optional-veracrypt": "optional-gpg-layers",
@@ -130,6 +130,20 @@ export type LessonCounterargument = {
   response: string
 }
 
+export type ScenarioOption = {
+  id: string
+  label: string
+  correct?: boolean
+  explanation: string
+}
+
+export type ScenarioDrill = {
+  id: string
+  prompt: string
+  question: string
+  options: ScenarioOption[]
+}
+
 export type PlayerLesson = Omit<CurriculumLesson, "status"> &
   LearningRequirements & {
     status: CurriculumStatus
@@ -143,12 +157,13 @@ export type PlayerLesson = Omit<CurriculumLesson, "status"> &
     optional?: boolean
     chapter?: string
     takeaway?: string
-    widget?: "entropy-table" | "brute-force" | "backup-media" | "gpg-layers"
+    widget?: "entropy-table" | "brute-force" | "backup-media" | "gpg-layers" | "runbook"
     sourceReviewed?: string
     practicalReview?: { date: string; scope: string }
     reviewNote?: string
     explanation?: string[]
     counterargument?: LessonCounterargument
+    scenarioDrill?: ScenarioDrill
     walkthrough?: {
       title: string
       intro?: string

@@ -579,6 +579,30 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Prepare Debian and Core",
     optional: false,
     sourceReviewed: "2026-09-14",
+    scenarioDrill: {
+      id: "drill-wrong-network-prefix",
+      prompt:
+        "Bob opens Bitcoin Core for his Signet practice session by double-clicking the desktop launcher without checking the network option. When he clicks Receive, the generated address starts with bc1q instead of tb1q.",
+      question: "What happened, and what should Bob do before creating or funding any wallet?",
+      options: [
+        {
+          id: "mainnet",
+          label: "Core opened on mainnet rather than Signet; close Core and relaunch explicitly with -signet so training wallets never touch mainnet.",
+          correct: true,
+          explanation: "Correct. Mainnet Bech32 addresses start with bc1, while Signet/testnet Bech32 addresses start with tb1. Never create practice wallets or run tests inside a mainnet data directory.",
+        },
+        {
+          id: "normal",
+          label: "All modern descriptor wallets start with bc1q regardless of network.",
+          explanation: "False—network prefixes exist precisely so you can distinguish mainnet (bc1) from Signet/testnet (tb1) at a glance.",
+        },
+        {
+          id: "rename",
+          label: "Rename the wallet to 'signet-practice' and it will automatically switch to Signet.",
+          explanation: "A wallet name does not change which chain the node is connected to.",
+        },
+      ],
+    },
     takeaway:
       "An explicit Signet data directory makes the training environment identifiable and keeps its working files separate.",
   },
@@ -1610,6 +1634,30 @@ export const part2Lessons: PlayerLesson[] = [
       "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
     why: "Every phase of a wallet's life—creation, encryption, spending, and recovery—must work as one unbroken chain before you add any complexity.",
     risk: "Checking off steps from memory without proving the restored spend leaves silent gaps that compound once real funds are involved.",
+    scenarioDrill: {
+      id: "drill-pre-encryption-backup",
+      prompt:
+        "Alice creates a new Core wallet, backs it up immediately to a USB stick, then encrypts the wallet with an 8-word passphrase and receives 0.5 BTC on a fresh address. Six months later her laptop dies and she restores that USB backup.",
+      question: "Why is Alice at risk of missing her 0.5 BTC when she restores that USB file?",
+      options: [
+        {
+          id: "keypool",
+          label: "First-time encryption replaces the wallet's active key-generation seed, so a pre-encryption backup cannot derive post-encryption addresses.",
+          correct: true,
+          explanation: "Exact mechanism. In Bitcoin Core, encrypting an unencrypted wallet rotates its active keypool/seed. Always save a fresh backup right after encrypting and retire the pre-encryption copy.",
+        },
+        {
+          id: "usb-wear",
+          label: "USB flash drives automatically wipe unencrypted files after 90 days.",
+          explanation: "Media wear is a separate issue; the immediate failure here is backing up before encryption rotated the wallet's keys.",
+        },
+        {
+          id: "passphrase-mismatch",
+          label: "She forgot to enter the 8-word passphrase on the pre-encryption copy.",
+          explanation: "A pre-encryption copy is unencrypted, and more importantly it does not contain the new post-encryption seed at all.",
+        },
+      ],
+    },
     takeaway:
       "You have practiced the complete test-wallet lifecycle. This checkpoint records your results; it cannot independently verify your computer.",
   },
@@ -1987,6 +2035,30 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Prove backup and recovery",
     optional: false,
     sourceReviewed: "2026-09-14",
+    scenarioDrill: {
+      id: "drill-unwrapped-cloud-backup",
+      prompt:
+        "Dave protects his Core wallet with a strong 8-word KeePassXC passphrase, saves wallet.dat via File → Backup Wallet, and uploads that raw wallet.dat directly to two cloud drives so it survives a house fire.",
+      question: "Even though his private keys stay locked, what did Dave leak to anyone who accesses his cloud storage?",
+      options: [
+        {
+          id: "nothing",
+          label: "Nothing—Core wallet encryption encrypts every byte of wallet.dat.",
+          explanation: "False. Core encrypts private key material, not labels, transaction history, or public descriptors.",
+        },
+        {
+          id: "metadata",
+          label: "He revealed that the file is a Bitcoin wallet along with its public descriptors, addresses, balances, and transaction labels; wrapping it in an outer GPG layer avoids that.",
+          correct: true,
+          explanation: "Correct. Core's passphrase protects spending keys, while an outer symmetric GPG layer hides the wallet metadata and disguises what the file contains.",
+        },
+        {
+          id: "signing",
+          label: "Cloud providers can sign transactions on his behalf using the unencrypted descriptors.",
+          explanation: "Public descriptors cannot sign payments, but they expose your entire financial history and mark you as a Bitcoin holder.",
+        },
+      ],
+    },
     takeaway:
       "One wallet now feels ordinary. You are ready to separate verification and payment coordination from private-key signing.",
   },
@@ -2447,6 +2519,30 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     why: "An offline signer is worthless if its keys vanish on reboot or silently leak onto persistent swap without a deliberate backup and shutdown test.",
     risk: "Assuming a newly prepared signer kept your wallet across a cold boot—without shutting down and verifying the address afterward—risks losing keys before your first real deposit.",
+    scenarioDrill: {
+      id: "drill-tampered-signer-unlock",
+      prompt:
+        "After returning from a trip, Charlie notices a small scratch around a screw on his dedicated offline signing laptop. Worried, he boots the laptop, opens Core, and enters his real passphrase to check whether his wallet still works.",
+      question: "What critical mistake did Charlie just make?",
+      options: [
+        {
+          id: "unlock",
+          label: "Unlocking a physically suspect signer hands his passphrase to any hardware or firmware implant; he should keep it locked and recover on a clean replacement machine.",
+          correct: true,
+          explanation: "Correct. Never test a suspect machine by typing real passphrases into it. If tampering is plausible, recover from external backups on trusted hardware and sweep to fresh keys if warranted.",
+        },
+        {
+          id: "wifi",
+          label: "He forgot to connect the suspect laptop to Wi-Fi to download an antivirus scan first.",
+          explanation: "Connecting an offline signer to the internet makes compromise worse; the right rule is never unlocking a suspect signer.",
+        },
+        {
+          id: "fee",
+          label: "Boots after travel require bumping the wallet's minimum fee setting.",
+          explanation: "Physical tampering has nothing to do with fee settings.",
+        },
+      ],
+    },
     takeaway:
       "Prepare and verify the environment before creating keys, keep the signer disconnected, and rehearse the recovery procedure that its storage requires.",
   },
@@ -2635,6 +2731,30 @@ export const part2Lessons: PlayerLesson[] = [
     notes: [],
     why: "The online node can prepare and broadcast while the spending keys stay on a disconnected machine.",
     risk: "A malicious or mistaken transaction must be caught before the offline wallet signs it.",
+    scenarioDrill: {
+      id: "drill-psbt-change-swap",
+      prompt:
+        "Alice builds an unsigned PSBT on her online Node to send 0.02 BTC to Bob, with 0.47999 BTC returning as change and a 1,000 sat fee. On her offline Vault, PSBT Operations shows Output 0 = 0.02 BTC (Bob), Output 1 = 0.47999 BTC NOT marked 'own address', and fee = 1,000 sats.",
+      question: "What does the missing 'own address' marker on Output 1 warn Alice about?",
+      options: [
+        {
+          id: "bug",
+          label: "It is normal—offline signers never recognize their own change addresses.",
+          explanation: "False! Your offline signing wallet owns the internal change branch and MUST recognize its own change output.",
+        },
+        {
+          id: "attacker-change",
+          label: "Malware on the online machine substituted an attacker's address for the change output; stop immediately and do NOT sign.",
+          correct: true,
+          explanation: "Critical catch. Verifying the recipient, fee, AND that change returns to 'own address' on the offline signer is what prevents compromised online coordinators from stealing change.",
+        },
+        {
+          id: "fee-bump",
+          label: "It means she needs to raise the fee slider before signing.",
+          explanation: "Fee rate has nothing to do with an unrecognized change output.",
+        },
+      ],
+    },
     practicalReview: {
       date: "2026-09-13",
       scope:
@@ -2788,6 +2908,7 @@ export const part2Lessons: PlayerLesson[] = [
     sourceReviewed: "2026-09-14",
     why: "A written recovery map lets a calmer future version of you—or your family—rebuild the exact setup without guessing software versions or artifact locations.",
     risk: "Mixing passphrases or decrypted backups into your written guide turns an inheritance map into a single point of theft.",
+    widget: "runbook",
     takeaway:
       "Recovery instructions explain which artifacts, software and people are needed without collecting the spending secrets in one document.",
     sources: [
@@ -2836,6 +2957,30 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Recover without the originals",
     optional: false,
     sourceReviewed: "2026-09-14",
+    scenarioDrill: {
+      id: "drill-same-machine-recovery",
+      prompt:
+        "To tick off his recovery drill, Bob opens his existing offline signing wallet, copies wallet.dat to a second folder on the same computer, opens that copy, and sees his balance.",
+      question: "Why does Bob's test fail to prove independent recovery?",
+      options: [
+        {
+          id: "originals",
+          label: "He never set the original machines aside, never tested his external backup media + separate passphrases, and never proved a restored spend.",
+          correct: true,
+          explanation: "Correct. A real recovery drill powers off the original devices, pulls the backup from an external storage location, retrieves passphrases from their separate records, and proves a spend in a clean session.",
+        },
+        {
+          id: "folder-name",
+          label: "Core requires restored wallets to keep the exact original wallet name.",
+          explanation: "Restored wallets can be given any local name; relying on the original live machine is the flaw.",
+        },
+        {
+          id: "watch-only",
+          label: "You must delete the online watch-only wallet before restoring the signer.",
+          explanation: "You can rebuild or keep a watch-only coordinator independently; the flaw is testing on the original signer instead of independent backup artifacts.",
+        },
+      ],
+    },
     takeaway:
       "You can keep private keys offline while receiving, coordinating, signing and recovering through a separate online node.",
   },
@@ -2982,6 +3127,7 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Maintain the setup",
     optional: false,
     sourceReviewed: "2026-09-14",
+    widget: "runbook",
     takeaway:
       "Someone else needs a workable route to recovery when you cannot help. Rehearse that route without exposing the secrets during teaching.",
   },
@@ -3028,6 +3174,30 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Maintain the setup",
     optional: false,
     sourceReviewed: "2026-09-14",
+    scenarioDrill: {
+      id: "drill-secrets-in-runbook",
+      prompt:
+        "To make inheritance easy for her spouse, Carol prints one clean binder containing the encrypted backup USB location, the GPG passphrase, and the Core wallet passphrase together in a home desk drawer.",
+      question: "What security boundary did Carol collapse?",
+      options: [
+        {
+          id: "single-point",
+          label: "She collapsed separated artifacts into one single point of theft; anyone who opens that drawer holds everything needed to spend.",
+          correct: true,
+          explanation: "Correct. Your printed runbook must map where to find each piece and in what order to combine them—never store the encrypted file and its passphrases together in one location.",
+        },
+        {
+          id: "paper",
+          label: "Printed paper always fades within two years.",
+          explanation: "Acid-free paper lasts decades; combining secrets and backup media in one place is the architectural failure.",
+        },
+        {
+          id: "core-format",
+          label: "Bitcoin Core cannot decrypt a wallet if a passphrase was written on paper.",
+          explanation: "Core accepts the exact passphrase regardless of medium; the risk is co-locating all recovery items.",
+        },
+      ],
+    },
     takeaway:
       "A tested single-sig setup can be your completed custody system. Add another spending authority only when it solves a concrete threat.",
   },
@@ -3390,6 +3560,257 @@ export const part2Lessons: PlayerLesson[] = [
     risk: "Depositing your entire balance before proving an end-to-end restored spend leaves operational bugs or fee misunderstandings to surface when the stakes are highest.",
     takeaway:
       "A confirmed payment signed by the restored offline wallet completes the small-value check before you consider adding more funds.",
+  },
+  {
+    id: "utxo-labels-and-tor-privacy",
+    slug: "preserve-wallet-labels-and-broadcast-privacy",
+    title: "Preserve wallet labels and protect broadcast privacy",
+    summary:
+      "Back up labels safely over years and route online node traffic over Tor so broadcasts do not expose your IP.",
+    objective:
+      "Back up watch-only labels safely and verify Tor-routed broadcasting on your online Bitcoin Core node.",
+    what: "Understand where Bitcoin Core stores labels and how Tor protects network-level privacy when broadcasting.",
+    why: "Public descriptors alone recover your balance and addresses without telling you which coin came from an exchange, a client, or a private peer—and broadcasting over clearnet leaks your home IP alongside your transaction.",
+    risk: "Rebuilding an online watch-only wallet from bare descriptors after disk failure erases years of UTXO labels, leading to accidental KYC/non-KYC coin merges during future spending.",
+    status: "published",
+    verification: "source-reviewed",
+    referenceVersion: "Debian Stable · Bitcoin Core 31.1 · Tor",
+    contentUpdated: "2026-12-07",
+    estimatedTime: "20–30 min active",
+    kind: "practice",
+    optional: true,
+    chapter: "Move to real Bitcoin",
+    prerequisites: ["mainnet-small-test", "move-to-real-bitcoin"],
+    explanation: [
+      "Bitcoin Core descriptor wallets store address and transaction labels inside that wallet's SQLite wallet.dat database. Raw descriptor strings returned by listdescriptors do not carry your human-written labels, and Core 31.1 does not implement BIP-329 label-export RPCs.",
+      "Because an older offline signing backup in a safe only contains labels that existed when that snapshot was made, your live online watch-only wallet accumulates newer coin-origin labels over time. Backing up that watch-only wallet.dat inside a symmetric GPG layer preserves your entire labeling history without placing any private keys in that file.",
+      "Broadcasting transactions and querying balances also carry network privacy consequences. Never paste your own addresses or transaction IDs into public web explorers from your home IP. Routing your online Node through Tor hides your home IP from peers when relaying and broadcasting signed PSBTs.",
+    ],
+    guidedSteps: [
+      {
+        id: "label-discipline",
+        title: "Label every deposit at receipt time",
+        instructions: [
+          "In your watch-only Node wallet, assign a short origin label to every receiving request before sharing the address (for example: 'exchange-2026-12' or 'private-sale-2026'). Avoid putting real names or bank account numbers in labels if others might inspect the watch-only screen.",
+          "Open Window → Console and check the wallet's Coin Control view or listreceivedbyaddress to verify that your labels appear beside each UTXO before creating any future spend.",
+        ],
+        expectedResult:
+          "Every UTXO in the watch-only wallet carries a concise origin label so you never merge separate privacy histories by accident.",
+        help: "If Coin Control is hidden, enable Settings → Options → Wallet → Enable coin control features.",
+      },
+      {
+        id: "watchonly-label-backup",
+        title: "Back up the watch-only wallet with GPG to preserve labels",
+        instructions: [
+          "Notice what happens when you rebuild a watch-only wallet from public descriptors alone: balances and addresses reappear, but human labels do not. Because the watch-only wallet has private_keys_enabled = false, its wallet.dat contains zero spending keys—only public descriptors, transaction history, and labels.",
+          "Whenever you add new labeled receipts on the online Node, use File → Backup Wallet to export watch-only-labels.dat, wrap it in symmetric AES-256 GPG (just like your offline backup, with its own passphrase), and store a redundant copy away from the Node disk.",
+        ],
+        command: "gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output watch-labels.gpg watch-only-labels.dat",
+        commandContext: "Online Node · preserve labeled watch-only metadata safely",
+        expectedResult:
+          "You have an encrypted backup of your watch-only wallet.dat that preserves all labels without ever exposing private spending keys.",
+        help: "Never skip the GPG wrapper on a watch-only backup if you store it externally; an unwrapped wallet.dat exposes all addresses and balances in plaintext.",
+      },
+      {
+        id: "tor-broadcast-check",
+        title: "Route online Node traffic and broadcasts through Tor",
+        instructions: [
+          "On a stock Debian Node, install Tor from Debian repositories (sudo apt update && sudo apt install tor) and add proxy=127.0.0.1:9050 (or onlynet=onion if you want onion peers only) to bitcoin.conf before restarting Core.",
+          "On the dedicated Node image, verify whether Tor is already configured in its settings, then run getnetworkinfo in Window → Console and inspect the networks array for onion reachability and proxy settings. Never query your own addresses on public web explorers from an unproxied browser.",
+        ],
+        command: "getnetworkinfo",
+        commandContext: "Online Node · Core console · verify onion/proxy network status",
+        expectedResult:
+          "getnetworkinfo confirms active Tor proxy routing (and onion network status) before you broadcast real-network transactions.",
+        help: "If Tor fails to connect, check systemctl status tor on Debian and confirm port 9050 is listening locally. Keep the offline signer completely disconnected regardless of Tor.",
+      },
+    ],
+    sources: [
+      {
+        label: "Bitcoin Core 31.1 · Tor support",
+        url: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/tor.md",
+      },
+      {
+        label: "Bitcoin Core 31.1 · Managing the wallet",
+        url: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/managing-wallets.md",
+      },
+    ],
+    reviewNote:
+      "Reviewed against Bitcoin Core 31.1 documentation and wallet source on 2026-12-07. Core 31.1 stores labels in wallet.dat SQLite tables rather than descriptor strings or BIP-329 RPCs.",
+    origin: "Wave 2 curriculum expansion",
+    sourceReviewed: "2026-12-07",
+    takeaway:
+      "Descriptors recover coins; an encrypted watch-only wallet.dat backup preserves your UTXO labels, and Tor protects your IP when broadcasting.",
+  },
+  {
+    id: "hw-migration-clean-break",
+    slug: "migrate-by-sending-not-importing-bip39",
+    title: "Migrate by sending, never by importing an old BIP39 seed",
+    summary:
+      "Retire old hardware-wallet supply-chain and plaintext-seed exposure by generating fresh keys offline and moving funds on-chain.",
+    objective:
+      "Explain why clean-break on-chain migration beats importing an old BIP39 mnemonic into a new setup.",
+    what: "Choose clean-break on-chain migration over re-importing legacy BIP39 words.",
+    why: "Importing a 24-word mnemonic into new software cannot erase years of vendor firmware, companion-app, or plaintext-metal exposure.",
+    risk: "Converting or importing an old seed leaves every past copy and device dependency silently capable of spending your coins.",
+    status: "published",
+    verification: "source-reviewed",
+    referenceVersion: "Bitcoin Core 31.1 · Vault v0.9.0",
+    contentUpdated: "2026-12-07",
+    estimatedTime: "8–12 min",
+    kind: "reading",
+    optional: true,
+    chapter: "Migrate from a hardware wallet and BIP39",
+    prerequisites: ["single-sig-mastery"],
+    explanation: [
+      "Most people arriving at Bitcoin Core already hold Bitcoin on a Coldcard, Trezor, Ledger, or BitBox with 12 or 24 BIP39 words stamped on paper or steel. The tempting shortcut is to ask how to convert or import those words into Bitcoin Core so nothing has to move on-chain.",
+      "Do not take that shortcut. Every security assumption that touched that seed—how the old hardware device generated its entropy, whether its firmware or companion app leaked metadata, who ever saw or photographed the words, and every unencrypted plate sitting in a drawer—would travel straight into your new setup.",
+      "Instead, treat migration as a clean cryptographic break. Generate fresh descriptor keys strictly offline inside Bitcoin Core using OS CSPRNG entropy, prove empty-wallet restore and a small test spend first, and then move funds via real Bitcoin transactions.",
+    ],
+    counterargument: {
+      objection:
+        "Sending on-chain costs miner fees and creates new transactions, whereas importing the existing 24 words into a new wallet costs zero sats.",
+      response:
+        "Saving a few thousand satoshis in transaction fees by keeping an old root secret leaves every historical hardware-vendor, RNG, and plaintext-seed exposure permanently live. Paying a deliberate on-chain fee once is the cheapest way to retire an entire legacy trust boundary.",
+    },
+    sources: [
+      {
+        label: "Bitcoin Core 31.1 · Managing the wallet",
+        url: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/managing-wallets.md",
+      },
+      {
+        label: "Why BIP39 made the wrong thing human-readable",
+        url: "/bitcoin-core/bip39-made-the-wrong-thing-human-readable/",
+      },
+    ],
+    reviewNote: "Editorial and technical review on 2026-12-07.",
+    origin: "Wave 2 curriculum migration track",
+    sourceReviewed: "2026-12-07",
+    takeaway:
+      "Never import an old hardware-wallet seed into your Core vault. Generate fresh keys offline and retire the old trust boundary on-chain.",
+  },
+  {
+    id: "hw-migration-staged-utxos",
+    slug: "staged-utxo-migration-without-merging-history",
+    title: "Move funds in staged waves without merging your history",
+    summary:
+      "Transfer UTXOs from legacy hardware wallets in deliberate, separated batches rather than one 'Send Max' sweep.",
+    objective:
+      "Plan and execute a staged on-chain migration that preserves coin isolation and proves recovery before large balances move.",
+    what: "Migrate separated UTXO clusters from a legacy hardware wallet to fresh offline Core descriptors.",
+    why: "Clicking 'Send Max' on an old wallet consolidates unrelated UTXOs into a single transaction, permanently linking KYC exchanges, business invoices, and private coins on the public blockchain.",
+    risk: "Consolidating everything blindly destroys years of financial privacy in one block, while moving the whole balance before a canary spend risks trapping funds if a backup record has an error.",
+    status: "published",
+    verification: "source-reviewed",
+    referenceVersion: "Bitcoin Core 31.1 · Vault v0.9.0 & Node",
+    contentUpdated: "2026-12-07",
+    estimatedTime: "30–60 min active + confirmations",
+    kind: "practice",
+    optional: true,
+    chapter: "Migrate from a hardware wallet and BIP39",
+    prerequisites: ["hw-migration-clean-break"],
+    explanation: [
+      "Before sending a single satoshi from your legacy hardware wallet, separate two problems: proving your new Core vault recovers cleanly, and avoiding an unnecessary privacy collapse when sweeping old UTXOs.",
+      "Do the migration in stages during calm fee windows rather than rushing a single massive sweep late at night.",
+    ],
+    guidedSteps: [
+      {
+        id: "inventory-utxos",
+        title: "Inventory and group legacy UTXOs before sending",
+        instructions: [
+          "Open your legacy wallet's coin/UTXO view and list every unspent output by origin—for example: regulated exchange withdrawals, peer-to-peer receipts, and business payments. Never mix unrelated privacy clusters unless you deliberately intend to consolidate tiny dust.",
+          "Plan one distinct, fresh receiving address in your new watch-only Core wallet for each separate UTXO group you want to keep distinct.",
+        ],
+        expectedResult:
+          "You have a written migration plan grouping legacy UTXOs by origin without merging incompatible histories.",
+        help: "If your legacy wallet holds tiny uneconomical outputs, compare fee cost vs. privacy before deciding whether to leave or batch them.",
+      },
+      {
+        id: "canary-roundtrip",
+        title: "Prove empty restore and a small canary spend first",
+        instructions: [
+          "Generate your new mainnet Core wallet offline, wrap its backup in GPG, and prove restoring it empty on a replacement session as practiced in the mainnet readiness lessons.",
+          "Send one small canary amount from the legacy device to a verified receiving address on the new Core wallet, wait for confirmation on your own Node, and spend part of it back to a fresh address using the restored offline signer before migrating larger waves.",
+        ],
+        expectedResult:
+          "Your new offline Core wallet has received and spent a real canary output after restoration from independent backup media.",
+        help: "Never send meaningful savings until both an empty restore and a real restored spend succeed.",
+      },
+      {
+        id: "staged-waves",
+        title: "Sweep separated waves and label every receipt",
+        instructions: [
+          "Verify each new receiving address directly on the offline Core signer before sending from the legacy hardware wallet.",
+          "Send each separated UTXO group in its own transaction (at separate times if timing correlation matters), labeling each incoming receipt in your watch-only Node wallet and backing up the updated watch-only labels with GPG.",
+        ],
+        expectedResult:
+          "Legacy funds now sit on fresh offline-generated Core descriptors with origin labels preserved and no unintended cross-cluster links.",
+        help: "Wait for a normal fee window if the mempool is congested; staged migration has no rush.",
+      },
+      {
+        id: "verify-final-backups",
+        title: "Verify final backups and update your recovery runbook",
+        instructions: [
+          "Confirm all waves have settled on your own Node, verify your final GPG backup copies sit in their separated locations, and update your Recovery Runbook so no family member looks for funds on the retired device.",
+        ],
+        expectedResult:
+          "All migrated funds are verified on your Node and documented cleanly in your non-secret runbook.",
+        help: "Keep the old hardware wallet notes clearly marked 'MIGRATED / EMPTY' during the retirement quarantine period.",
+      },
+    ],
+    sources: [
+      {
+        label: "Bitcoin Core 31.1 · Managing the wallet",
+        url: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/managing-wallets.md",
+      },
+    ],
+    reviewNote: "Reviewed against Core 31.1 PSBT and coin-control principles on 2026-12-07.",
+    origin: "Wave 2 curriculum migration track",
+    sourceReviewed: "2026-12-07",
+    takeaway:
+      "Prove recovery with a canary round-trip first, then sweep legacy UTXOs in separated, labeled waves so migration preserves both security and privacy.",
+  },
+  {
+    id: "hw-migration-decommission",
+    slug: "retire-old-hardware-wallets-and-seed-backups",
+    title: "Retire old devices and seed plates without stranding late payments",
+    summary:
+      "Rotate old deposit addresses, quarantine legacy backups briefly for stray payments, then wipe devices and update inheritance records.",
+    objective:
+      "Decommission legacy hardware wallets and BIP39 seed plates safely after migration.",
+    what: "Close out old addresses, quarantine retired seeds briefly, and update family recovery records.",
+    why: "Wiping or destroying an old seed the same afternoon you migrate can strand a stray payment sent to an old saved address on an exchange or invoice.",
+    risk: "Leaving old steel plates mixed with active inheritance records sends heirs hunting for empty wallets—while destroying them too early loses funds from forgotten recurring deposits.",
+    status: "published",
+    verification: "source-reviewed",
+    referenceVersion: "Bitcoin Core 31.1",
+    contentUpdated: "2026-12-07",
+    estimatedTime: "10–15 min",
+    kind: "checkpoint",
+    optional: true,
+    chapter: "Migrate from a hardware wallet and BIP39",
+    prerequisites: ["hw-migration-staged-utxos"],
+    explanation: [
+      "Once your staged UTXO waves have confirmed on your new Core Node, take a deliberate breath before taking an angle grinder to your old steel plate. Check every exchange withdrawal whitelist, recurring invoice, or employer payout address that still points to the old wallet and update them to fresh Core addresses.",
+      "Keep the retired legacy seed clearly quarantined and labeled 'EMPTY / RETIRED — DO NOT USE' for a defined grace window (for example 30–90 days) in case an external sender fires a stray payment to an old address. Once that window passes cleanly and all balances on the old derivation paths read zero, factory-wipe the hardware devices and physically destroy or retire the old seed plates so nobody ever confuses them with your active vault.",
+    ],
+    checklist: [
+      "I updated saved withdrawal whitelists and payment addresses so no recurring deposit points to the old wallet.",
+      "I checked that zero balance remains on the legacy wallet and defined a grace window before destroying old seed records.",
+      "I wiped the retired hardware device(s) after confirming migration and marked or removed obsolete seed plates.",
+      "I updated my Recovery Runbook so no heir tries to recover an emptied legacy device.",
+    ],
+    sources: [
+      {
+        label: "Hardware Wallets Are an Economic Security Failure",
+        url: "/bitcoin-core/hardware-wallets-are-an-economic-security-failure/",
+      },
+    ],
+    reviewNote: "Editorial and operational decommissioning review on 2026-12-07.",
+    origin: "Wave 2 curriculum migration track",
+    sourceReviewed: "2026-12-07",
+    takeaway:
+      "Rotate external deposit addresses, quarantine retired seeds briefly against stray sends, then wipe old hardware and clear them out of your inheritance path.",
   },
   {
     // Keep the internal ID for existing bookmarks and progress history.

@@ -10,6 +10,18 @@ export type SearchEntry = { lesson: PlayerLesson; phase: CurriculumPhase }
 const keywords: Record<string, string[]> = {
   "coin-control-fees": ["UTXO management", "coin control", "UTXO labeling"],
   "backup-redundancy-freshness": ["backup labels", "wallet backup", "metadata"],
+  "utxo-labels-and-tor-privacy": [
+    "export labels",
+    "import labels",
+    "backup labels",
+    "label backup",
+    "Tor privacy",
+  ],
+  "hw-migration-clean-break": [
+    "BIP39 migration",
+    "hardware wallet migration",
+    "retire Coldcard Trezor Ledger",
+  ],
 }
 
 export function normalizeSearch(text: string) {
@@ -58,6 +70,9 @@ function lessonPassages(lesson: PlayerLesson) {
     lesson.takeaway,
     lesson.counterargument?.objection,
     lesson.counterargument?.response,
+    lesson.scenarioDrill?.prompt,
+    lesson.scenarioDrill?.question,
+    ...(lesson.scenarioDrill?.options.map((o) => o.explanation) ?? []),
     ...(lesson.commonMistakes ?? []),
     ...(lesson.communityQuestions ?? []),
     lesson.walkthrough?.title,
