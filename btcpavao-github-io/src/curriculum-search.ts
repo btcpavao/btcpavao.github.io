@@ -22,6 +22,21 @@ const keywords: Record<string, string[]> = {
     "hardware wallet migration",
     "retire Coldcard Trezor Ledger",
   ],
+  "signet-install-verify": [
+    "tamper lab",
+    "sha256sums verification",
+    "pgp builder signature",
+  ],
+  "signet-encrypt-new-backup": [
+    "wallet timeline simulator",
+    "keypool rotation",
+    "pre-encryption backup trap",
+  ],
+  "offline-psbt": ["psbt simulator", "hijacked change attack"],
+  "lab-descriptors": ["descriptor xray", "miniscript explorer"],
+  "lab-psbt": ["artifact inspector", "psbt decoder", "decodepsbt"],
+  "1.2": ["valid checksum entropy playground"],
+  "1.1": ["targetedness calculator", "dependency footprint"],
 }
 
 export function normalizeSearch(text: string) {

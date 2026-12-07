@@ -10,7 +10,7 @@ import { part1Lessons } from "@/curriculum/part-1"
 import { part2Lessons } from "@/curriculum/part-2"
 import { part3Lessons } from "@/curriculum/part-3"
 
-export const CURRICULUM_VERSION = "4.4"
+export const CURRICULUM_VERSION = "4.5"
 export const CORE_REFERENCE_VERSION = "Bitcoin Core 31.1"
 export const SPARROW_REFERENCE_VERSION = "Sparrow 2.5.4"
 export const ELECTRUM_REFERENCE_VERSION =
@@ -144,6 +144,28 @@ export type ScenarioDrill = {
   options: ScenarioOption[]
 }
 
+export type LessonWidgetId =
+  | "entropy-table"
+  | "brute-force"
+  | "backup-media"
+  | "gpg-layers"
+  | "runbook"
+  | "wallet-timeline"
+  | "psbt-simulator"
+  | "tamper-lab"
+  | "checksum-entropy"
+  | "descriptor-xray"
+  | "dependency-footprint"
+  | "artifact-inspector"
+
+export type LessonDiagramId =
+  | "system-xray"
+  | "spv-vs-own-node"
+  | "supply-chain-targeting"
+  | "one-node-many-signers"
+  | "two-tier-spending-vault"
+  | "taproot-timelock-tree"
+
 export type PlayerLesson = Omit<CurriculumLesson, "status"> &
   LearningRequirements & {
     status: CurriculumStatus
@@ -157,7 +179,8 @@ export type PlayerLesson = Omit<CurriculumLesson, "status"> &
     optional?: boolean
     chapter?: string
     takeaway?: string
-    widget?: "entropy-table" | "brute-force" | "backup-media" | "gpg-layers" | "runbook"
+    widget?: LessonWidgetId
+    diagram?: LessonDiagramId
     sourceReviewed?: string
     practicalReview?: { date: string; scope: string }
     reviewNote?: string

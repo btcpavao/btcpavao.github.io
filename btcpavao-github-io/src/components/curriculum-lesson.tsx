@@ -9,6 +9,19 @@ import { PassphraseExplorer } from "@/components/passphrase-explorer"
 import { CustodyArchitecture } from "@/components/custody-architecture"
 import { CurriculumRunbookBuilder } from "@/components/curriculum-runbook"
 import { CurriculumScenarioDrill } from "@/components/curriculum-scenario-drill"
+import {
+  CurriculumArchitectureDiagram,
+  CurriculumSystemXray,
+} from "@/components/curriculum-diagrams"
+import {
+  ChecksumEntropyPlayground,
+  DependencyFootprintCalculator,
+  DescriptorXrayExplorer,
+  PsbtSplitScreenSimulator,
+  ReleaseTamperLab,
+  WalletTimelineSimulator,
+} from "@/components/curriculum-simulators"
+import { PracticeArtifactInspector } from "@/components/curriculum-artifact-inspector"
 import { BOOKING_URL } from "@/site-config"
 import {
   useEffect,
@@ -601,6 +614,17 @@ export function CurriculumLesson({
           ))}
         </section>
       )}
+      {lesson.diagram === "system-xray" && (
+        <CurriculumSystemXray
+          onOpenSlug={(slug) => {
+            const target = lessons.find((l) => l.slug === slug)
+            if (target) onSelectLesson(target)
+          }}
+        />
+      )}
+      {lesson.diagram && lesson.diagram !== "system-xray" && (
+        <CurriculumArchitectureDiagram key={lesson.id} kind={lesson.diagram} />
+      )}
       {(lesson.widget === "entropy-table" || lesson.widget === "brute-force") && (
         <PassphraseExplorer />
       )}
@@ -610,6 +634,25 @@ export function CurriculumLesson({
         <CurriculumRunbookBuilder
           defaultSetup={imagesSelected ? "vault-node" : "debian"}
         />
+      )}
+      {lesson.widget === "wallet-timeline" && (
+        <WalletTimelineSimulator key={lesson.id} />
+      )}
+      {lesson.widget === "psbt-simulator" && (
+        <PsbtSplitScreenSimulator key={lesson.id} />
+      )}
+      {lesson.widget === "tamper-lab" && <ReleaseTamperLab key={lesson.id} />}
+      {lesson.widget === "checksum-entropy" && (
+        <ChecksumEntropyPlayground key={lesson.id} />
+      )}
+      {lesson.widget === "descriptor-xray" && (
+        <DescriptorXrayExplorer key={lesson.id} lessonId={lesson.id} />
+      )}
+      {lesson.widget === "dependency-footprint" && (
+        <DependencyFootprintCalculator key={lesson.id} />
+      )}
+      {lesson.widget === "artifact-inspector" && (
+        <PracticeArtifactInspector key={lesson.id} />
       )}
       {lesson.counterargument && (
         <aside

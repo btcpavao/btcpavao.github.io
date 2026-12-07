@@ -15,6 +15,7 @@ import type {
 } from "@/curriculum-progress-sync"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import { CurriculumRunbookBuilder } from "@/components/curriculum-runbook"
+import { CurriculumSystemXray } from "@/components/curriculum-diagrams"
 import {
   curriculumMilestones,
   milestoneProgress,
@@ -273,6 +274,19 @@ export function CurriculumOverview({
               </article>
             </div>
           </section>
+          <details className="course-overview-xray">
+            <summary>
+              10-minute System X-Ray: see how the finished Node &amp; Vault
+              architecture fits together
+            </summary>
+            <CurriculumSystemXray
+              compact
+              onOpenSlug={(slug) => {
+                const target = entries.find((e) => e.lesson.slug === slug)?.lesson
+                if (target) onSelectLesson(target)
+              }}
+            />
+          </details>
           <DebianImagesNotice compact />
           <CurriculumGateway />
           <section

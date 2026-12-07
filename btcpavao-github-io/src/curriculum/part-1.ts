@@ -5,6 +5,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "0.1",
     slug: "what-self-custody-really-means",
+    diagram: "system-xray",
     title: "Self-custody means control and understanding",
     summary: "Understand the decisions this course will teach you to make.",
     objective: "Understand the decisions this course will teach you to make.",
@@ -158,6 +159,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "custody-economics",
     slug: "custody-economics",
+    diagram: "supply-chain-targeting",
     title: "Bitcoin custody does not scale like a gold vault",
     summary: "Separate the value at risk from the price of the equipment.",
     objective: "Separate the value at risk from the price of the equipment.",
@@ -269,6 +271,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "own-node",
     slug: "your-node-matters-first-to-you",
+    diagram: "spv-vs-own-node",
     title: "Verification belongs inside the custody model",
     summary: "Explain what your own node adds to control of a private key.",
     objective: "Explain what your own node adds to control of a private key.",
@@ -309,6 +312,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "1.3",
     slug: "electrum-workflow-and-security-assumptions",
+    diagram: "spv-vs-own-node",
     title: "Electrum: the trade for an instant start",
     summary:
       "Understand the convenience and dependencies of a server-assisted wallet.",
@@ -437,6 +441,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "2.5",
     slug: "why-the-signer-does-not-need-the-blockchain",
+    diagram: "one-node-many-signers",
     title: "One chain, several offline signers",
     summary: "Explain why a signer needs no synchronized blockchain.",
     objective: "Explain why a signer needs no synchronized blockchain.",
@@ -500,6 +505,8 @@ export const part1Lessons: PlayerLesson[] = [
   },
   {
     id: "1.1",
+    diagram: "supply-chain-targeting",
+    widget: "dependency-footprint",
     title: "Why this course starts with general-purpose hardware",
     summary:
       "Follow the category-level argument from the malware problem to the recommended alternative.",
@@ -699,6 +706,7 @@ export const part1Lessons: PlayerLesson[] = [
   },
   {
     id: "1.4",
+    widget: "checksum-entropy",
     title: "BIP39: a readable root secret and its backup consequences",
     summary: "Separate a root recovery secret from an encrypted wallet backup.",
     status: "published",
@@ -856,6 +864,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "1.2",
     slug: "sparrow-workflow-and-security-assumptions",
+    widget: "checksum-entropy",
     title: "Sparrow case study: a valid checksum is not good randomness",
     summary:
       "Distinguish an import screen accepting words from a secure secret-generation process.",
@@ -908,6 +917,7 @@ export const part1Lessons: PlayerLesson[] = [
   {
     id: "software-continuity",
     slug: "software-continuity",
+    widget: "dependency-footprint",
     title: "Choose recovery dependencies for 20, 40 or 80 years",
     summary:
       "Treat future software availability as part of today’s custody decision.",

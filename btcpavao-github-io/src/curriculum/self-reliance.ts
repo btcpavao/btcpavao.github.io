@@ -360,6 +360,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
   }),
   lesson({
     id: "what-verification-proves",
+    widget: "tamper-lab",
     title: "What exactly am I verifying?",
     summary: "Connect each check to the question it can actually answer.",
     why: "Verification becomes useful when you can interpret the result.",

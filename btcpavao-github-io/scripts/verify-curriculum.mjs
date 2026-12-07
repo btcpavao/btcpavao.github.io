@@ -81,7 +81,7 @@ try {
   check(
     "102 unique lessons in three parts; 67 lessons on the foundation and single-sig path",
     () => {
-      assert.equal(en.CURRICULUM_VERSION, "4.4")
+      assert.equal(en.CURRICULUM_VERSION, "4.5")
       assert.deepEqual(
         en.curriculumPhases.map((p) => p.lessons.length),
         [27, 55, 20]
@@ -1194,6 +1194,7 @@ try {
   const syncMod = await bundle("src/curriculum-progress-sync.ts", "sync")
   const qrMod = await bundle("src/qr-svg.ts", "qr")
   const runbookMod = await bundle("src/curriculum-runbook.ts", "runbook")
+  const simMod = await bundle("src/curriculum-simulators.ts", "simulators")
 
   check(
     "Zero lessons have duplicate objective/why boilerplate or generic failure-mode text",
@@ -1335,6 +1336,85 @@ try {
           `Scenario drill not indexed for ${l.id} (${token})`
         )
       }
+    }
+  )
+
+  check(
+    "Wave 3 interactive simulators and zero-server PSBT/descriptor checker pass cryptographic and protocol invariants",
+    () => {
+      // 1. BIP-380 checksum test vector & descriptor presets
+      assert.equal(simMod.computeDescriptorChecksum("raw(deadbeef)"), "89f8spxm")
+      for (const preset of simMod.DESCRIPTOR_XRAY_PRESETS) {
+        const full = preset.tokens.map((t) => t.text).join("")
+        const verified = simMod.verifyDescriptorString(full)
+        assert.equal(verified.checksumValid, true, preset.id)
+        assert.ok(verified.expectedChecksum && verified.expectedChecksum.length === 8, preset.id)
+      }
+
+      // 2. wallet.dat lifecycle timeline
+      const preEnc = simMod.simulateWalletTimeline(simMod.TIMELINE_PRESETS[0].actions)
+      assert.equal(preEnc.liveBtc, 1.5)
+      assert.equal(preEnc.usbA.recoveredBtc, 0)
+      assert.equal(preEnc.usbA.missingPostEncryptionKeys, true)
+
+      const stalePwd = simMod.simulateWalletTimeline(simMod.TIMELINE_PRESETS[1].actions)
+      assert.equal(stalePwd.usbA.requiredPassphrase, "P2")
+      assert.equal(stalePwd.usbB.requiredPassphrase, "P1")
+      assert.equal(stalePwd.usbB.stalePassphraseWarning, true)
+
+      const cleanSeq = simMod.simulateWalletTimeline(simMod.TIMELINE_PRESETS[2].actions)
+      assert.equal(cleanSeq.usbA.recoveredBtc, 1.5)
+      assert.equal(cleanSeq.usbB.recoveredBtc, 1.5)
+      assert.equal(cleanSeq.usbA.stalePassphraseWarning, false)
+
+      // 3. Split-screen PSBT lab & SHA-256 vs PGP tamper lab
+      assert.equal(simMod.evaluatePsbtDecision("honest", "sign").correct, true)
+      for (const attack of ["hijacked-change", "swapped-recipient", "fee-drain"]) {
+        assert.equal(simMod.evaluatePsbtDecision(attack, "reject").correct, true, attack)
+        assert.equal(simMod.evaluatePsbtDecision(attack, "sign").correct, false, attack)
+      }
+      assert.equal(simMod.evaluateTamperVerdict("authentic", "trust").correct, true)
+      for (const bad of ["corrupted", "phishing-both-replaced", "untrusted-signer"]) {
+        assert.equal(simMod.evaluateTamperVerdict(bad, "stop").correct, true, bad)
+      }
+
+      // 4. Live BIP-39 11x 'abandon' + checksum calculation === 'about'
+      const abandonVec = simMod.computePatternChecksumWord(0, 0)
+      assert.equal(abandonVec.checksumWord, "about")
+      assert.equal(abandonVec.twelfthWordIndex, 3)
+
+      // 5. Dependency footprint calculator
+      const cleanFootprint = simMod.evaluateDependencyFootprint(simMod.FOOTPRINT_PRESETS[0].input)
+      assert.equal(cleanFootprint.physicalTargetScore, "Low")
+      const multiHwFootprint = simMod.evaluateDependencyFootprint(simMod.FOOTPRINT_PRESETS[2].input)
+      assert.equal(multiHwFootprint.physicalTargetScore, "High")
+
+      // 6. Zero-server PSBTv2 & descriptor checker
+      assert.equal(simMod.PRACTICE_REGTEST_PSBT_BASE64, textExample.trim())
+      for (const dangerous of [
+        "xprv9s21ZrQH143K24Mfq5zL53WK9nexamplekey",
+        "tprv8ZgxMBicQKsPd7Uf69XL1XwhotKeyTest",
+        "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqseD265",
+        "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+      ]) {
+        assert.equal(simMod.inspectPracticeArtifact(dangerous).kind, "rejected", dangerous)
+      }
+
+      const parsedPsbt = simMod.inspectPracticeArtifact(textExample)
+      assert.equal(parsedPsbt.kind, "psbt")
+      assert.equal(parsedPsbt.psbtVersion, 2)
+      assert.equal(parsedPsbt.inputs.length, 1)
+      assert.equal(parsedPsbt.totalInputSats, 100000000n)
+      assert.equal(parsedPsbt.outputs.length, 2)
+      assert.equal(parsedPsbt.feeSats, 282n)
+      assert.equal(parsedPsbt.outputs[0].isOwnAddress, true)
+      assert.equal(parsedPsbt.outputs[1].isOwnAddress, false)
+
+      const sampleDesc = simMod.DESCRIPTOR_XRAY_PRESETS[2].tokens.map((t) => t.text).join("")
+      const parsedDesc = simMod.inspectPracticeArtifact(sampleDesc)
+      assert.equal(parsedDesc.kind, "descriptor")
+      assert.equal(parsedDesc.checksumValid, true)
+      assert.deepEqual(parsedDesc.timelocks, ["older(6)"])
     }
   )
 

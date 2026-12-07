@@ -200,6 +200,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "signet-install-verify",
     slug: "install-and-verify-bitcoin-core",
+    widget: "tamper-lab",
     title: "Download Core and check that it is the intended release",
     summary:
       "Verify the download and identify the people whose release signatures you trust.",
@@ -944,6 +945,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "signet-encrypt-new-backup",
     slug: "encrypt-signet-wallet-and-create-new-backup",
+    widget: "wallet-timeline",
     title: "Protect the test wallet with a password and back it up",
     summary:
       "Save a new backup after encryption and record its password separately.",
@@ -1402,6 +1404,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "wallet-lock-change",
     slug: "wallet-lock-change",
+    widget: "wallet-timeline",
     title: "Lock, unlock and change the wallet passphrase",
     summary: "Operate encryption without confusing it with the Bitcoin keys.",
     objective: "Operate encryption without confusing it with the Bitcoin keys.",
@@ -1707,6 +1710,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "backup-redundancy-freshness",
     slug: "more-copies-do-not-mean-a-current-backup",
+    widget: "wallet-timeline",
     title: "Keep backups separate and up to date",
     summary:
       "Check both how many usable copies you have and whether they cover your current wallet.",
@@ -2129,6 +2133,7 @@ export const part2Lessons: PlayerLesson[] = [
   },
   {
     id: "2.4",
+    widget: "psbt-simulator",
     title: "How the online computer and offline signer work together",
     summary:
       "Follow a proposed payment from preparation through approval to broadcast.",
@@ -2549,6 +2554,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "watch-only-setup",
     slug: "watch-only-setup",
+    widget: "descriptor-xray",
     title: "Connect the wallets using public descriptors",
     summary:
       "Give the online coordinator your addresses without giving it private keys.",
@@ -2642,6 +2648,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "offline-psbt",
     slug: "first-offline-signed-transaction",
+    widget: "psbt-simulator",
     title: "Build online, sign offline, return and broadcast",
     summary: "Complete the file-based payment cycle using the GUI.",
     objective: "Complete the file-based payment cycle using the GUI.",
@@ -4123,6 +4130,7 @@ export const part2Lessons: PlayerLesson[] = [
   {
     id: "architecture-path-a",
     slug: "path-a-online-encrypted-core-wallet",
+    diagram: "two-tier-spending-vault",
     title: "Optional: keep a small spending wallet online",
     summary:
       "Understand the simpler hot-wallet approach and its exposure to online attacks.",

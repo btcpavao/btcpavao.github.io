@@ -54,6 +54,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "multi-vendor-cost",
     slug: "multi-vendor-cost",
+    widget: "dependency-footprint",
     title: "Count the cost of three vendor ecosystems",
     summary:
       "Evaluate a multi-vendor 2-of-3 setup as a complete operating system.",
@@ -450,6 +451,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "lab-descriptors",
     slug: "descriptor-experiments",
+    widget: "descriptor-xray",
     title: "Read and verify a descriptor",
     summary: "Turn a policy description into reproducible addresses.",
     objective: "Turn a policy description into reproducible addresses.",
@@ -520,6 +522,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "lab-psbt",
     slug: "psbt-debugging",
+    widget: "artifact-inspector",
     title: "Inspect the PSBT before adding signatures",
     summary: "Identify the proposed spend and the next required role.",
     objective: "Identify the proposed spend and the next required role.",
@@ -575,6 +578,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "multisig-signet",
     slug: "2-of-3-on-regtest",
+    widget: "artifact-inspector",
     title: "Build and spend a 2-of-3 policy",
     summary:
       "Demonstrate that one signer is insufficient and each valid pair can authorize.",
@@ -788,6 +792,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "taproot-model",
     slug: "taproot-mental-model",
+    diagram: "taproot-timelock-tree",
     title: "Taproot is an output format, not an automatic quorum",
     summary: "Understand key paths and script paths before writing a policy.",
     objective: "Understand key paths and script paths before writing a policy.",
@@ -828,6 +833,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "taproot-descriptors",
     slug: "taproot-descriptors-and-recovery-artifacts",
+    diagram: "taproot-timelock-tree",
     title: "Inspect a Taproot descriptor and its actual spending authority",
     summary: "Connect the notation to a tested key-path payment.",
     objective: "Connect the notation to a tested key-path payment.",
@@ -887,6 +893,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "timelocked-recovery",
     slug: "timelocked-recovery",
+    widget: "descriptor-xray",
     title: "Add a delayed recovery path only when you mean it",
     summary: "Test a real Miniscript policy before and after its delay.",
     objective: "Test a real Miniscript policy before and after its delay.",
