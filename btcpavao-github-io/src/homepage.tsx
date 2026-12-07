@@ -778,7 +778,7 @@ export function Homepage() {
           className="scroll-mt-24 border-y border-border/60 bg-card/48"
         >
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16 lg:px-8">
-            <figure className="mx-auto w-full max-w-[240px] rounded-full bg-background p-2 shadow-[var(--shadow-border)] lg:mx-0">
+            <figure className="mx-auto aspect-square w-full max-w-[240px] self-start rounded-full bg-background p-2 shadow-[var(--shadow-border)] lg:mx-0">
               <img
                 src="/pavao-profile.webp"
                 alt="Pavao"
@@ -792,28 +792,55 @@ export function Homepage() {
             <div className="max-w-4xl">
               <Eyebrow>About Pavao</Eyebrow>
               <h2 className="mt-4 max-w-[20ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] sm:text-5xl">
-                Independent research, operations, and plain-English custody teaching.
+                10,000+ hours turning Bitcoin theory into daily practice.
               </h2>
-              <div className="mt-7 grid gap-5 text-base leading-8 text-muted-foreground lg:grid-cols-2 lg:gap-10">
-                <div className="space-y-5">
+              <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+                <div className="space-y-5 text-base leading-8 text-muted-foreground">
                   <p>
-                    I am not a Bitcoin Core C++ developer. I read the codebase,
-                    build Debian live systems around it, stress-test every restore
-                    path, and explain the mechanics in plain language for people
-                    without a cryptography background.
+                    I’m Pavao—an independent Bitcoin educator, operator, and
+                    advisor. I help individuals, families, and small companies
+                    turn Bitcoin conviction into systems they actually
+                    understand, from household cash flow and debt discipline to
+                    verifiable Bitcoin Core self-custody.
                   </p>
                   <p>
-                    Everything here is learned and tested in the open: threat
-                    modeling first, disposable recovery drills second, offline
-                    signing and complex policies only when justified.
+                    Every workflow here is built from the operator’s chair:
+                    study Bitcoin Core directly, build minimal Debian Vault and
+                    Node images around it, break setups on purpose, restore from
+                    scratch, and teach what survives in plain language.
                   </p>
                 </div>
-                <p>
-                  With more than 10,000 hours spent studying, teaching, and
-                  operating Bitcoin projects, my work spans Saifedean.com,
-                  TheSaifHouse.com, TwentyOne.World, and the Practical Bitcoin
-                  Standard handbook.
-                </p>
+                <ul className="space-y-3" aria-label="Operating principles">
+                  <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
+                    <h3 className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
+                      Zero conflicts of interest
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      Free of hardware-wallet affiliates, paid sponsorships, and
+                      fear-based upsells—so every recommendation stays
+                      independent.
+                    </p>
+                  </li>
+                  <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
+                    <h3 className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
+                      Tested before taught
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      Every guide, Debian image, and recovery drill is verified
+                      end to end on ordinary hardware before it goes live.
+                    </p>
+                  </li>
+                  <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
+                    <h3 className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
+                      Value for Value
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      Use all courses, tools, and essays openly. Book a free
+                      15-minute intro call whenever you want a second pair of
+                      eyes on your setup.
+                    </p>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
