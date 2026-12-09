@@ -651,41 +651,62 @@ function BitcoinCoreSeriesPage() {
       sectionHref={EN_BITCOIN_CORE_SERIES_PATH}
       sectionLabel={BITCOIN_CORE_SERIES_TITLE}
     >
+      <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
+        <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+          <source
+            srcSet="/bitcoin-core-hub-hero-840.webp 840w, /bitcoin-core-hub-hero.webp 1600w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/bitcoin-core-hub-hero.webp"
+            alt="A transparent glass-and-brass architectural node cube beside study notebooks and an olive branch on a sunlit Adriatic terrace."
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="home-hero-copy relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <section className="bitcoin-core-series-intro">
+            <div>
+              <a
+                href="/"
+                className={`glimmer-button inline-flex min-h-10 items-center rounded-full border border-border/70 bg-background/82 px-4 text-sm font-medium text-muted-foreground backdrop-blur hover:bg-card hover:text-foreground ${liftHover}`}
+              >
+                Home
+              </a>
+              <div className="mt-10 flex items-center gap-3">
+                <div className="bitcoin-core-series-logo !w-10">
+                  <img
+                    src="/bitcoin-logo.svg"
+                    alt="Bitcoin"
+                    width={40}
+                    height={40}
+                    decoding="async"
+                  />
+                </div>
+                <p className="text-[11px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">
+                  Bitcoin
+                </p>
+              </div>
+              <h1 className="mt-4 max-w-[12ch] font-display text-5xl leading-[0.94] font-bold tracking-[-0.06em] text-balance text-foreground sm:text-6xl">
+                {BITCOIN_CORE_SERIES_TITLE}
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-pretty text-muted-foreground">
+                {EN_BITCOIN_CORE_SERIES_DESCRIPTION}
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
       <main
         id="main-content"
-        className="bitcoin-core-series-page relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+        className="bitcoin-core-series-page relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
       >
-        <section className="bitcoin-core-series-intro">
-          <div>
-            <a
-              href="/"
-              className={`glimmer-button inline-flex min-h-10 items-center rounded-full border border-border/70 bg-background/82 px-4 text-sm font-medium text-muted-foreground backdrop-blur hover:bg-card hover:text-foreground ${liftHover}`}
-            >
-              Home
-            </a>
-            <p className="mt-12 text-[11px] font-semibold tracking-[0.24em] text-muted-foreground uppercase">
-              Bitcoin
-            </p>
-            <h1 className="mt-4 max-w-[12ch] font-display text-5xl leading-[0.94] font-bold tracking-[-0.06em] text-balance text-foreground sm:text-6xl">
-              {BITCOIN_CORE_SERIES_TITLE}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-pretty text-muted-foreground">
-              {EN_BITCOIN_CORE_SERIES_DESCRIPTION}
-            </p>
-          </div>
-
-          <div className="bitcoin-core-series-logo">
-            <img
-              src="/bitcoin-logo.svg"
-              alt="Bitcoin"
-              width={160}
-              height={160}
-              decoding="async"
-            />
-          </div>
-        </section>
-
-        <section className="mt-16 border-t border-border/60 pt-16">
+        <section>
           <SectionHeader
             eyebrow="Practical path"
             title="Start with first principles"

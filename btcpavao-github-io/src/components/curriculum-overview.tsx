@@ -88,7 +88,24 @@ export function CurriculumOverview({
   return (
     <div className="course-overview--focused">
       <CurriculumSearch entries={entries} onSelectLesson={onSelectLesson}>
-        <section className="course-hero" aria-labelledby="course-title">
+        <div className="course-hero-banner relative isolate overflow-hidden">
+          <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+            <source
+              srcSet="/self-custody-curriculum-hero-840.webp 840w, /self-custody-curriculum-hero.webp 1600w"
+              sizes="100vw"
+              type="image/webp"
+            />
+            <img
+              src="/self-custody-curriculum-hero.webp"
+              alt="An ordinary laptop spaced apart from a glass-and-brass offline vault cube with a USB transfer key on a sunlit Adriatic terrace."
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+          <section className="course-hero" aria-labelledby="course-title">
           <div className="course-hero__copy">
             <div className="course-eyebrow">
               <img
@@ -128,6 +145,9 @@ export function CurriculumOverview({
               this browser.
             </p>
           </div>
+        </section>
+        </div>
+        <div className="course-progress-dock">
           <aside
             className={`course-progress-card ${done === milestones.length && milestones.length > 0 ? "is-foundation-complete" : ""}`.trim()}
             aria-label="Your learning progress"
@@ -210,7 +230,7 @@ export function CurriculumOverview({
               </button>
             )}
           </aside>
-        </section>
+        </div>
         <section className="course-overview-details">
           <section
             className="course-tracks"

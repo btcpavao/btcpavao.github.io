@@ -92,30 +92,50 @@ export function BitcoinCoreStartPage() {
       <SiteHeader />
 
       <main id="lesson">
-        <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="flex items-center gap-3">
-            <img
-              src="/software-stack/bitcoin-core.svg"
-              alt="Bitcoin Core"
-              width="190"
-              height="40"
-              className="h-8 w-auto shrink-0 outline-none"
-              draggable="false"
+        <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
+          <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+            <source
+              srcSet="/start-here-practice-hero-840.webp 840w, /start-here-practice-hero.webp 1600w"
+              sizes="100vw"
+              type="image/webp"
             />
-            <span className="h-5 w-px bg-border" aria-hidden="true" />
-            <p className="text-[11px] font-semibold text-primary uppercase">
-              Quick Core practice
+            <img
+              src="/start-here-practice-hero.webp"
+              alt="A laptop, open study notebook, brass-and-glass hourglass, cobalt glass disc, and USB key on a sunlit Adriatic terrace."
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+          <div className="home-hero-copy relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+            <div className="flex items-center gap-3">
+              <img
+                src="/software-stack/bitcoin-core.svg"
+                alt="Bitcoin Core"
+                width="190"
+                height="40"
+                className="h-8 w-auto shrink-0 outline-none"
+                draggable="false"
+              />
+              <span className="h-5 w-px bg-border" aria-hidden="true" />
+              <p className="text-[11px] font-semibold text-primary uppercase">
+                Quick Core practice
+              </p>
+            </div>
+            <h1 className="mt-5 max-w-[14ch] font-display text-5xl leading-[0.96] font-bold tracking-[-0.055em] sm:text-7xl">
+              Your first exercise uses no real bitcoin.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-9 text-muted-foreground sm:text-xl">
+              Verify the software, create an empty Bitcoin (BTC) wallet and save a backup you can
+              find again. You can generate a receiving address and practice recovery
+              offline, even on a computer without a copy of the blockchain.
             </p>
           </div>
-          <h1 className="mt-5 max-w-[14ch] font-display text-5xl leading-[0.96] font-bold tracking-[-0.055em] sm:text-7xl">
-            Your first exercise uses no real bitcoin.
-          </h1>
-          <p className="mt-7 max-w-3xl text-lg leading-9 text-muted-foreground sm:text-xl">
-            Verify the software, create an empty Bitcoin (BTC) wallet and save a backup you can
-            find again. You can generate a receiving address and practice recovery
-            offline, even on a computer without a copy of the blockchain.
-          </p>
+        </section>
 
+        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <GuidePracticeSetup vault={vault} selectVault={selectVault} />
           <TutorialMetadata
             language="en"

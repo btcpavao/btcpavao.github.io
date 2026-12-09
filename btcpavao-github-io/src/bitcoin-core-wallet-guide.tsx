@@ -1571,21 +1571,41 @@ export function BitcoinCoreWalletGuidePage() {
       </div>
 
       <main id="guide">
-        <section className="mx-auto max-w-5xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20 sm:pb-14">
-          <p className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
-            Bitcoin Core · Basic setup guide
-          </p>
-          <h1 className="mt-5 max-w-[15ch] font-display text-5xl leading-[0.96] font-bold tracking-[-0.058em] text-balance sm:text-7xl">
-            Bitcoin Core Wallet: Basic Setup, Encryption, Backup & Recovery
-          </h1>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">
-            Learn how to create a Bitcoin Core wallet, protect it with a
-            passphrase, save a backup and restore it. Try the steps on your
-            own computer with an empty practice wallet. Before using real funds,
-            work through the{" "}
-            <a className="font-semibold underline underline-offset-4" {...articleLinkProps(EN_BITCOIN_CORE_CURRICULUM_PATH)}>full self-custody curriculum</a>.
-          </p>
+        <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
+          <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+            <source
+              srcSet="/wallet-guide-hero-840.webp 840w, /wallet-guide-hero.webp 1600w"
+              sizes="100vw"
+              type="image/webp"
+            />
+            <img
+              src="/wallet-guide-hero.webp"
+              alt="A concentric glass-and-brass encryption cylinder beside two backup drives and a closed passphrase ledger on an Adriatic terrace."
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+          <div className="home-hero-copy relative mx-auto max-w-5xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
+              Bitcoin Core · Basic setup guide
+            </p>
+            <h1 className="mt-5 max-w-[15ch] font-display text-5xl leading-[0.96] font-bold tracking-[-0.058em] text-balance sm:text-7xl">
+              Bitcoin Core Wallet: Basic Setup, Encryption, Backup & Recovery
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">
+              Learn how to create a Bitcoin Core wallet, protect it with a
+              passphrase, save a backup and restore it. Try the steps on your
+              own computer with an empty practice wallet. Before using real funds,
+              work through the{" "}
+              <a className="font-semibold underline underline-offset-4" {...articleLinkProps(EN_BITCOIN_CORE_CURRICULUM_PATH)}>full self-custody curriculum</a>.
+            </p>
+          </div>
+        </section>
 
+        <section className="mx-auto max-w-5xl px-4 pt-10 pb-10 sm:px-6 sm:pt-12 sm:pb-14">
           <GuidePracticeSetup vault={vault} selectVault={selectVault} />
           <TutorialMetadata
             language="en"

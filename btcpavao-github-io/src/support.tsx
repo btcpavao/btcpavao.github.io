@@ -44,9 +44,24 @@ export function SupportPage() {
       </a>
       <SiteHeader />
       <main id="support-content">
-        <section className="relative overflow-hidden border-b border-border/60">
-          <div className="page-atmosphere pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <section className="home-hero page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
+          <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+            <source
+              srcSet="/support-v4v-hero-840.webp 840w, /support-v4v-hero.webp 1600w"
+              sizes="100vw"
+              type="image/webp"
+            />
+            <img
+              src="/support-v4v-hero.webp"
+              alt="Two terracotta espresso cups, an open book, an olive branch, and brass discs on a sunlit Mediterranean terrace."
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+          <div className="home-hero-copy relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
             <p className="text-xs font-bold tracking-[0.16em] text-primary uppercase">
               Value for Value
             </p>

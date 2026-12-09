@@ -55,6 +55,30 @@ const responsiveImages = [
     full: "public/value-for-value-visual.webp",
     small: "public/value-for-value-visual-840.webp",
   },
+  {
+    full: "public/bitcoin-core-hub-hero.webp",
+    small: "public/bitcoin-core-hub-hero-840.webp",
+  },
+  {
+    full: "public/self-custody-curriculum-hero.webp",
+    small: "public/self-custody-curriculum-hero-840.webp",
+  },
+  {
+    full: "public/start-here-practice-hero.webp",
+    small: "public/start-here-practice-hero-840.webp",
+  },
+  {
+    full: "public/wallet-guide-hero.webp",
+    small: "public/wallet-guide-hero-840.webp",
+  },
+  {
+    full: "public/debian-verification-hero.webp",
+    small: "public/debian-verification-hero-840.webp",
+  },
+  {
+    full: "public/support-v4v-hero.webp",
+    small: "public/support-v4v-hero-840.webp",
+  },
 ]
 
 const additionalPublicAssets = [
@@ -220,6 +244,18 @@ const bitcoinCoreWalletGuideSource = await readFile(
   new URL("../src/bitcoin-core-wallet-guide.tsx", import.meta.url),
   "utf8"
 )
+const curriculumOverviewSource = await readFile(
+  new URL("../src/components/curriculum-overview.tsx", import.meta.url),
+  "utf8"
+)
+const debianImageReviewSource = await readFile(
+  new URL("../src/debian-image-review.tsx", import.meta.url),
+  "utf8"
+)
+const supportPageSource = await readFile(
+  new URL("../src/support.tsx", import.meta.url),
+  "utf8"
+)
 const cssSource = await readFile(
   new URL("../src/index.css", import.meta.url),
   "utf8"
@@ -342,7 +378,7 @@ const distHtmlDocuments = await Promise.all(
     html: await readFile(new URL(relativePath, distDirectoryUrl), "utf8"),
   }))
 )
-const sourceText = `${appSource}\n${homepageSource}\n${bitcoinCoreStartSource}\n${bitcoinCoreWalletGuideSource}\n${bitcoinCoreEnglishArticleSource}\n${longRoadModuleSource}\n${bip39ArticleModuleSource}\n${valueForValueSource}\n${supportThankYouSource}`
+const sourceText = `${appSource}\n${homepageSource}\n${bitcoinCoreStartSource}\n${bitcoinCoreWalletGuideSource}\n${curriculumOverviewSource}\n${debianImageReviewSource}\n${supportPageSource}\n${bitcoinCoreEnglishArticleSource}\n${longRoadModuleSource}\n${bip39ArticleModuleSource}\n${valueForValueSource}\n${supportThankYouSource}`
 
 const bitcoinCoreEnglishArticleHash = createHash("sha256")
   .update(bitcoinCoreEnglishArticleSource)

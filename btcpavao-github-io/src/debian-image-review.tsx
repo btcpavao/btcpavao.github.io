@@ -50,19 +50,39 @@ export function DebianImageReviewPage() {
     <div className="min-h-screen bg-background text-foreground">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
+      <section className="iso-review-hero page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
+        <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+          <source
+            srcSet="/debian-verification-hero-840.webp 840w, /debian-verification-hero.webp 1600w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/debian-verification-hero.webp"
+            alt="A brass inspection loupe, calipers, geometric diagram, and glass cube of sapphire inspection plates on an Adriatic workbench."
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="home-hero-copy relative mx-auto max-w-[1120px] px-6 py-12 sm:py-16">
+          <header className="iso-intro max-w-2xl">
+            <a href={DEBIAN_IMAGES_PATH}>← Vault and Node downloads</a>
+            <h1>What can the ISO do with my wallet?</h1>
+            <p className="max-w-xl text-lg leading-relaxed">Start with the exact ISO, its published checksum and its signature status. The current releases include source and build evidence; earlier reproducibility results describe their original files. To find out what can read your wallet or write to USB, you or a reviewer you trust can follow the code below and test it with an empty wallet.</p>
+            <nav className="iso-guide-nav" aria-label="Choose a review task">
+              <a href="#what-pavao-added">See what I added</a>
+              <a href="#reviewer-brief">Give the brief to my reviewer</a>
+              <a href="#review-project-code">Read the code with AI</a>
+              <a href="#rebuild-tutorial">Rebuild and compare</a>
+            </nav>
+            <p className="mt-5 text-sm">Preparing a USB? <a href={DEBIAN_IMAGES_PATH + "#verify-vault-download"}>Check the Vault download</a> or <a href={DEBIAN_IMAGES_PATH + "#verify-node-download"}>check the Node download</a>.</p>
+          </header>
+        </div>
+      </section>
       <main id="main-content" className="debian-images-page">
-        <header className="iso-intro max-w-3xl">
-          <a href={DEBIAN_IMAGES_PATH}>← Vault and Node downloads</a>
-          <h1>What can the ISO do with my wallet?</h1>
-           <p className="max-w-prose text-lg leading-relaxed">Start with the exact ISO, its published checksum and its signature status. The current releases include source and build evidence; earlier reproducibility results describe their original files. To find out what can read your wallet or write to USB, you or a reviewer you trust can follow the code below and test it with an empty wallet.</p>
-          <nav className="iso-guide-nav" aria-label="Choose a review task">
-            <a href="#what-pavao-added">See what I added</a>
-            <a href="#reviewer-brief">Give the brief to my reviewer</a>
-            <a href="#review-project-code">Read the code with AI</a>
-            <a href="#rebuild-tutorial">Rebuild and compare</a>
-          </nav>
-          <p className="mt-5 text-sm">Preparing a USB? <a href={DEBIAN_IMAGES_PATH + "#verify-vault-download"}>Check the Vault download</a> or <a href={DEBIAN_IMAGES_PATH + "#verify-node-download"}>check the Node download</a>.</p>
-        </header>
         <ProjectChanges />
         <IsoReviewerBrief />
         <DebianImageVerification />

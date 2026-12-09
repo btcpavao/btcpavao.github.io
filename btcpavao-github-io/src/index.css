@@ -5125,6 +5125,117 @@
   }
 }
 
+/* Unified Mediterranean editorial hero banners for subpages */
+.page-hero-bleed {
+  background: var(--background);
+}
+
+.page-hero-bleed .home-hero-fade {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 34%, transparent) 0%,
+      transparent 22%,
+      transparent 76%,
+      color-mix(in oklab, var(--background) 44%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--background) 0%,
+      var(--background) 34%,
+      color-mix(in oklab, var(--background) 96%, transparent) 52%,
+      color-mix(in oklab, var(--background) 62%, transparent) 69%,
+      transparent 88%
+    );
+}
+
+.page-hero-bleed .home-hero-background img,
+.course-hero-banner .home-hero-background img {
+  outline: 0;
+  border: 0;
+}
+
+.course-hero-banner {
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  background: var(--background);
+}
+
+.course-hero-banner .course-hero {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 42rem);
+}
+
+.course-progress-dock {
+  max-width: 84rem;
+  margin: 1.5rem auto 0;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+.course-progress-dock .course-progress-card {
+  max-width: 100%;
+}
+
+.course-hero-banner .home-hero-background img {
+  object-position: 64% center;
+}
+
+.course-hero-banner .home-hero-fade {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 34%, transparent) 0%,
+      transparent 22%,
+      transparent 74%,
+      color-mix(in oklab, var(--background) 48%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--background) 0%,
+      var(--background) 32%,
+      color-mix(in oklab, var(--background) 93%, transparent) 48%,
+      color-mix(in oklab, var(--background) 36%, transparent) 66%,
+      transparent 84%
+    );
+}
+
+.iso-review-hero .iso-intro {
+  margin-bottom: 0;
+}
+
+.iso-review-hero h1 {
+  max-width: 17ch;
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(2.35rem, 5.2vw, 4.3rem);
+  line-height: 1.04;
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.iso-review-hero .iso-guide-nav {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 63.9375rem) {
+  .course-hero-banner .home-hero-fade {
+    background:
+      linear-gradient(
+        180deg,
+        var(--background) 0%,
+        color-mix(in oklab, var(--background) 94%, transparent) 48%,
+        color-mix(in oklab, var(--background) 74%, transparent) 78%,
+        color-mix(in oklab, var(--background) 36%, transparent) 100%
+      ),
+      linear-gradient(
+        90deg,
+        var(--background) 0%,
+        color-mix(in oklab, var(--background) 90%, transparent) 58%,
+        color-mix(in oklab, var(--background) 42%, transparent) 100%
+      );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-nav-link,
   .home-project,
