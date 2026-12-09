@@ -17,6 +17,7 @@ import type {
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import { CurriculumRunbookBuilder } from "@/components/curriculum-runbook"
 import { CurriculumSystemXray } from "@/components/curriculum-diagrams"
+import { TuxPeek } from "@/components/bitcoin-tux"
 import {
   curriculumMilestones,
   milestoneProgress,
@@ -363,11 +364,21 @@ export function CurriculumOverview({
                     >
                       {milestones
                         .filter((milestone) => milestone.phaseId === phase.id)
-                        .map((milestone) => (
+                        .map((milestone) => {
+                          const isLinuxMilestone =
+                            milestone.title === "Learn to control your computer"
+                          return (
                           <li key={milestone.id}>
-                            <details className="course-milestone">
+                            <details
+                              className={`course-milestone ${
+                                isLinuxMilestone ? "course-milestone--linux" : ""
+                              }`.trim()}
+                            >
                               <summary>
                                 <span>{milestone.title}</span>
+                                {isLinuxMilestone && (
+                                  <TuxPeek className="course-milestone__tux-peek" />
+                                )}
                                 <small>
                                   {milestone.done} of {milestone.total} steps
                                   complete
@@ -418,7 +429,8 @@ export function CurriculumOverview({
                               </ol>
                             </details>
                           </li>
-                        ))}
+                          )
+                        })}
                       {[
                         ...new Set(
                           phase.lessons

@@ -157,6 +157,12 @@ export type LessonWidgetId =
   | "descriptor-xray"
   | "dependency-footprint"
   | "artifact-inspector"
+  | "tux-terminal"
+  | "tux-debian-stable"
+  | "tux-ai-check"
+  | "tux-config-mirror"
+  | "tux-trust-gate"
+  | "tux-clean-break"
 
 export type LessonDiagramId =
   | "system-xray"

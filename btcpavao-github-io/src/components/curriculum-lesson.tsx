@@ -23,6 +23,15 @@ import {
   WalletTimelineSimulator,
 } from "@/components/curriculum-simulators"
 import { PracticeArtifactInspector } from "@/components/curriculum-artifact-inspector"
+import {
+  TuxAiTutorCheck,
+  TuxCleanBreakLab,
+  TuxConfigMirrorLab,
+  TuxDebianStabilityLab,
+  TuxPlaygroundCoach,
+  TuxTerminalSandbox,
+  TuxTrustGateLab,
+} from "@/components/tux-linux-labs"
 import { BOOKING_URL } from "@/site-config"
 import {
   useEffect,
@@ -261,6 +270,9 @@ function GuidedExercise({
         key={`${step.id}-${imageMode ? "img" : "deb"}`}
         className="course-guided__stage"
       >
+        {lesson.id === "linux-playground" && (
+          <TuxPlaygroundCoach stepIndex={index} allDone={firstMissing < 0} />
+        )}
         <h2
           ref={heading}
           tabIndex={-1}
@@ -649,6 +661,24 @@ export function CurriculumLesson({
       )}
       {lesson.widget === "artifact-inspector" && (
         <PracticeArtifactInspector key={`inspector-${lesson.id}`} />
+      )}
+      {lesson.widget === "tux-terminal" && (
+        <TuxTerminalSandbox key={`tux-terminal-${lesson.id}`} />
+      )}
+      {lesson.widget === "tux-debian-stable" && (
+        <TuxDebianStabilityLab key={`tux-debian-${lesson.id}`} />
+      )}
+      {lesson.widget === "tux-ai-check" && (
+        <TuxAiTutorCheck key={`tux-ai-${lesson.id}`} />
+      )}
+      {lesson.widget === "tux-config-mirror" && (
+        <TuxConfigMirrorLab key={`tux-config-${lesson.id}`} />
+      )}
+      {lesson.widget === "tux-trust-gate" && (
+        <TuxTrustGateLab key={`tux-trust-${lesson.id}`} />
+      )}
+      {lesson.widget === "tux-clean-break" && (
+        <TuxCleanBreakLab key={`tux-clean-${lesson.id}`} />
       )}
       {lesson.counterargument && (
         <aside

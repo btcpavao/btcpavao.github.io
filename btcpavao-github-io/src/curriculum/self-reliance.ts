@@ -80,6 +80,7 @@ export const trustLesson = lesson({
 export const selfRelianceLessons: PlayerLesson[] = [
   lesson({
     id: "why-linux",
+    widget: "tux-terminal",
     title: "Linux is something you can learn",
     summary: "Learn enough to operate your own computer deliberately.",
     why: "Understanding the environment makes an unfamiliar wallet problem easier to investigate.",
@@ -95,6 +96,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
   }),
   lesson({
     id: "why-debian-stable",
+    widget: "tux-debian-stable",
     title: "Why Debian Stable",
     summary: "Choose a predictable foundation you can maintain.",
     why: "A dedicated Bitcoin computer benefits from continuity more than frequent novelty.",
@@ -193,6 +195,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
   }),
   lesson({
     id: "ai-as-a-tutor",
+    widget: "tux-ai-check",
     title: "AI is a tutor, not a root of trust",
     summary: "Use explanations to improve your judgment, not replace it.",
     why: "Immediate explanations can shorten the path from confusion to a testable next step.",
@@ -218,6 +221,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
   }),
   lesson({
     id: "linux-make-it-yours",
+    widget: "tux-config-mirror",
     title: "Make one change you understand",
     summary: "Describe a result, inspect a proposed change and test it.",
     why: "An explicit terminal action is transferable to Core RPC, logs and system configuration.",
@@ -287,6 +291,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
   }),
   lesson({
     id: "software-responsibility",
+    widget: "tux-trust-gate",
     title: "Freedom creates responsibility",
     summary: "Every installation creates another trust relationship.",
     why: "The freedom to install almost anything makes selection part of security.",
@@ -339,6 +344,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
   }),
   lesson({
     id: "start-clean",
+    widget: "tux-clean-break",
     title: "Start clean",
     summary: "The playground is not the vault.",
     why: "A deliberate installation gives you a setup you can account for.",
