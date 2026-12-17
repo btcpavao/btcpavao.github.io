@@ -174,7 +174,7 @@ function formatRegistryDate(entry: ContentRegistryEntry) {
 }
 
 const practicalRoleLabels: Record<string, string> = {
-  "en-core-curriculum": "Main course · 18 lessons",
+  "en-core-curriculum": "Main course · 12 milestones",
   "en-core-start": "15-min practice",
   "en-core-wallet-guide": "Desktop reference",
   "en-core-debian-images": "Verified OS images",
@@ -1882,7 +1882,7 @@ function LongRoadArticlePage({
               variant="bitcoin-standard"
               className="article-shell mt-14"
               selfGuidedPrimary={{
-                label: "Open the 18-lesson Bitcoin Core course →",
+                label: "Open the free 12-milestone Bitcoin Core curriculum →",
                 href: EN_BITCOIN_CORE_CURRICULUM_PATH,
               }}
               selfGuidedSecondary={{

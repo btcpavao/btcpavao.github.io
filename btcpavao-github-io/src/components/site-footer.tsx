@@ -21,7 +21,7 @@ const footerGroups = [
   {
     label: "Course & Manuals",
     links: [
-      { label: "18-lesson curriculum", href: EN_BITCOIN_CORE_CURRICULUM_PATH },
+      { label: "Self-custody curriculum", href: EN_BITCOIN_CORE_CURRICULUM_PATH },
       { label: "Quick Core practice", href: START_HERE_PATH },
       { label: "Core 32.1 wallet manual", href: BITCOIN_CORE_WALLET_GUIDE_PATH },
       { label: "Red-Team blueprint", href: RED_TEAM_PATH },

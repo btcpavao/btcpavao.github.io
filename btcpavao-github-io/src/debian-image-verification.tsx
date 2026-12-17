@@ -215,8 +215,8 @@ export function DebianImageVerification() {
           in an About window.{" "}
           <a href="https://bitcoincore.org/bin/bitcoin-core-32.1/">Official 32.1 files</a>{" · "}
           <a href={vaultRepo + "/blob/" + vaultBuild.revision + "/provenance/32.1/verification.json"}>Recorded archive and executable hashes</a></dd></div>
-        <div><dt>KeePassXC 2.8.0</dt><dd>This password and passphrase tool comes in an <strong>AppImage</strong>,
-          a single downloadable bundle. KeePassXC signs that bundle with its own release key. The images install
+        <div><dt>KeePassXC 2.8.0 (upstream AppImage in Vault v0.9.0)</dt><dd>Vault v0.9.0 bundles the upstream-signed <strong>KeePassXC 2.8.0 AppImage</strong>
+          (whereas stock Debian 13 <code>trixie</code> APT ships <code>keepassxc-minimal 2.7.10+dfsg1-1</code>; both use the identical 7,772-word <code>eff_large.wordlist</code>). KeePassXC signs that AppImage with its own release key. The images install
           the extracted application and give it project-specific launchers or settings. Compare the executable
           inside the authenticated bundle with the executable inside the ISO.{" "}
           <a href="https://keepassxc.org/verifying-signatures/">KeePassXC’s signature instructions</a>{" · "}

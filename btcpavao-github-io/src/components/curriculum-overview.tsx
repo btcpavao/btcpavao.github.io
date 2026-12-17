@@ -116,7 +116,7 @@ export function CurriculumOverview({
                 height="1920"
                 aria-hidden="true"
               />
-              <span>Bitcoin Core · v{version}</span>
+              <span>Bitcoin Core 31.1 &amp; 32.1 · v{version}</span>
             </div>
             <h1 id="course-title">
               Understand the system. Own your bitcoin.
@@ -284,15 +284,21 @@ export function CurriculumOverview({
                 className={`course-track-card ${imagesSelected ? "is-selected" : ""}`}
               >
                 <span className="course-track-card__kicker">
-                  Recommended clean path
+                  Track A · Fastest path (macOS / Windows holders)
                 </span>
                 <h3 className="course-track-card__title">
-                  Vault &amp; Node dedicated images
+                  Pre-Configured Vault &amp; Node ISOs
                 </h3>
                 <p className="course-track-card__body">
-                  Pre-pinned Debian appliances with reproducible build scripts
-                  and isolated roles—minimal manual setup before first signet
-                  practice.
+                  Read threat-model fundamentals, try 15-min{" "}
+                  <a href="/bitcoin-core/start-here/" className="underline underline-offset-4">
+                    Quick Practice
+                  </a>
+                  , then verify &amp; boot pre-built Debian{" "}
+                  <code>Vault v0.9.0</code> &amp; <code>Node v0.1.0-rc.5</code>{" "}
+                  ISOs with Core 32.1 built in—skipping manual playground Linux
+                  installs (1.21–1.23) and manual <code>guix.sigs</code>{" "}
+                  unpacking (2.3).
                 </p>
                 <button
                   type="button"
@@ -304,8 +310,8 @@ export function CurriculumOverview({
                   }}
                 >
                   {returning && continueEntry
-                    ? `Continue with Vault & Node (${continueEntry.lessonNumber})`
-                    : "Start with Vault & Node"}
+                    ? `Continue Track A (${continueEntry.lessonNumber})`
+                    : "Start Track A · Vault & Node ISOs"}
                   <ArrowRight aria-hidden="true" />
                 </button>
               </article>
@@ -313,14 +319,17 @@ export function CurriculumOverview({
               <article
                 className={`course-track-card ${!imagesSelected ? "is-selected" : ""}`}
               >
-                <span className="course-track-card__kicker">Full DIY build</span>
+                <span className="course-track-card__kicker">
+                  Track B · Full Stock Debian DIY Path
+                </span>
                 <h3 className="course-track-card__title">
                   Stock Debian Stable + Bitcoin Core
                 </h3>
                 <p className="course-track-card__body">
-                  Verify Debian ISO signatures, partition the system yourself,
-                  install upstream Bitcoin Core from PGP-signed releases, and
-                  configure every boundary by hand.
+                  Install clean Debian Stable from scratch, partition disks and
+                  build a Linux playground yourself, verify upstream Core
+                  tarballs via GPG <code>guix.sigs</code>, and configure every OS
+                  and Core boundary by hand.
                 </p>
                 <button
                   type="button"
@@ -332,8 +341,8 @@ export function CurriculumOverview({
                   }}
                 >
                   {returning && continueEntry
-                    ? `Continue DIY build (${continueEntry.lessonNumber})`
-                    : "Start Stock Debian DIY"}
+                    ? `Continue Track B (${continueEntry.lessonNumber})`
+                    : "Start Track B · Stock Debian DIY"}
                   <ArrowRight aria-hidden="true" />
                 </button>
               </article>
@@ -504,14 +513,30 @@ export function CurriculumOverview({
                             )
                             .map((lesson) => lesson.chapter)
                         ),
-                      ].map((chapter) => (
+                      ].map((chapter) => {
+                        const isProductionMigration =
+                          chapter === "Move to real Bitcoin" ||
+                          chapter === "Migrate from a hardware wallet and BIP39"
+                        return (
                         <li key={chapter}>
-                          <details className="course-milestone course-milestone--optional">
+                          <details
+                            className={`course-milestone ${
+                              isProductionMigration
+                                ? "course-milestone--production"
+                                : "course-milestone--optional"
+                            }`}
+                          >
                             <summary>
                               <span>{chapter}</span>
-                              <small>
-                                Optional · outside the required path
-                              </small>
+                              {isProductionMigration ? (
+                                <small className="course-badge--production">
+                                  Production &amp; Migration
+                                </small>
+                              ) : (
+                                <small>
+                                  Optional · outside the required path
+                                </small>
+                              )}
                             </summary>
                             <ol>
                               {phase.lessons
@@ -547,7 +572,14 @@ export function CurriculumOverview({
                                         </span>
                                         <small>
                                           {`${kindLabel}${lesson.estimatedTime ? ` · ${lesson.estimatedTime}` : ""}`}{" "}
-                                          · {isDone ? "Completed · optional" : "Open optional step"}
+                                          ·{" "}
+                                          {isDone
+                                            ? isProductionMigration
+                                              ? "Completed · production"
+                                              : "Completed · optional"
+                                            : isProductionMigration
+                                              ? "Production & Migration"
+                                              : "Open optional step"}
                                         </small>
                                       </button>
                                     </li>
@@ -556,7 +588,8 @@ export function CurriculumOverview({
                             </ol>
                           </details>
                         </li>
-                      ))}
+                        )
+                      })}
                     </ol>
                   </li>
                 )

@@ -19,7 +19,7 @@ const paths = [
     icon: Zap,
     eyebrow: "Return value in sats",
     title: "Support the open-source core directly",
-    copy: "Fund free public access to the 18-lesson Bitcoin Core course, the Core 32.1 wallet manual, technical essays, Core Explorer research, and open-source Debian Vault & Node builds.",
+    copy: "Fund free public access to the free 12-milestone Bitcoin Core curriculum, the Core 32.1 wallet manual, technical essays, Core Explorer research, and open-source Debian Vault & Node builds.",
     action: "Contribute through OpenNode",
     href: OPENNODE_CHECKOUT_URL,
     external: true,
@@ -174,7 +174,7 @@ export function SupportPage() {
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
                   Open-source patronage supports public education. If you want
                   direct 1-on-1 implementation, a clean-hardware recovery drill,
-                  a 60–75 min Custody &amp; Bitcoin Standard Diagnostic, or a
+                  a 75-min Custody &amp; Bitcoin Standard Diagnostic, or a
                   seat in the 12-person cohort, visit{" "}
                   <strong className="text-foreground">Work With Me</strong>.
                 </p>

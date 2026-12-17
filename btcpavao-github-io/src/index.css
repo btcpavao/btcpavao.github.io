@@ -350,6 +350,9 @@
     opacity: 0;
     height: 0;
     width: 0;
+    overflow: hidden;
+    visibility: hidden;
+    clip-path: inset(50%);
     pointer-events: none;
   }
 
@@ -10303,7 +10306,13 @@ input:focus-visible + .curriculum-checkbox {
   opacity: 1;
 }
 
-/* Below-the-fold scroll choreography (elements initially in view stay visible) */
+/* Below-the-fold scroll choreography (elements initially in view and all homepage sections stay visible) */
+.home-page [data-delight-reveal="pending"],
+.home-page .custody-progression[data-delight-reveal="pending"] li {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 [data-delight-reveal="pending"] {
   opacity: 0;
   transform: translateY(16px) scale(0.988);
@@ -11322,6 +11331,139 @@ button:hover svg.lucide-arrow-up {
 
 .course-earned-v4v {
   margin-top: 1.75rem;
+}
+
+/* Single semantic responsive comparison table on /work-with-me/ (cards on < 768px) */
+@media (max-width: 767.98px) {
+  .wwm-comparison-wrapper {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .wwm-comparison-table,
+  .wwm-comparison-table tbody,
+  .wwm-comparison-table tr,
+  .wwm-comparison-table th,
+  .wwm-comparison-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wwm-comparison-table {
+    min-width: 0 !important;
+  }
+
+  .wwm-comparison-table thead {
+    display: none;
+  }
+
+  .wwm-comparison-table tbody tr {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .wwm-comparison-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .wwm-comparison-table tbody th[scope="row"] {
+    position: static;
+    border: 0;
+    background: transparent;
+    padding: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .wwm-comparison-table tbody td {
+    margin-top: 0.625rem;
+    padding: 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--background) 96%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .wwm-comparison-table tbody td::before {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(1) {
+    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(1)::before {
+    content: "Sovereign Core (Vault + Node)";
+    color: var(--primary);
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(2)::before {
+    content: "Retail Hardware Wallets";
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(3)::before {
+    content: "KYC Collaborative Multisig";
+  }
+}
+
+/* Curriculum v4.6: Production & Migration prominence + Callout CTA buttons */
+.course-milestone--production {
+  border-top-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+  background: color-mix(in oklab, var(--primary) 3.5%, transparent);
+}
+
+.course-badge--production {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 42%, transparent);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--primary) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.course-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin-top: 0.7rem;
+}
+
+.course-callout__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.course-callout__actions a:hover {
+  color: var(--foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {

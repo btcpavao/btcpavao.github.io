@@ -66,7 +66,7 @@ export const articleEnrichment: Record<string, Addition> = {
   },
   "1.5": {
     image:
-      "Bitcoin Core Vault v0.9.0 handles offline wallet work and GPG backups. Node v0.1.0-rc.4 runs the online node. Each release publishes its build records and the scope of its verification. The downloads guide shows each current release’s signature status and the available checks for its ISO and checksum list.",
+      "Bitcoin Core Vault v0.9.0 handles offline wallet work and GPG backups. Node v0.1.0-rc.5 runs the online node (reference screenshots were captured on RC4). Each release publishes its build records and the scope of its verification. The downloads guide shows each current release’s signature status and the available checks for its ISO and checksum list.",
     reading: ["simpler"],
   },
   "software-continuity": {
@@ -87,7 +87,7 @@ export const articleEnrichment: Record<string, Addition> = {
   },
   "generate-passphrase": {
     image:
-      "Bitcoin Core Vault v0.9.0 includes KeePassXC for this task. Select the intended word count and list, generate locally in the offline environment, protect the exact result separately and prove recovery. Download the published ISO and signed checksum manifest from the Debian images page.",
+      "Bitcoin Core Vault v0.9.0 bundles the upstream-signed KeePassXC 2.8.0 AppImage (while stock Debian 13 Stable provides keepassxc-minimal 2.7.10+dfsg1-1; both share the identical 7,772-word eff_large.wordlist). Select the intended word count and list, generate locally in the offline environment, protect the exact result separately and prove recovery. Download the published ISO and signed checksum manifest from the Debian images page.",
     reading: ["detour"],
   },
   "backup-redundancy-freshness": {

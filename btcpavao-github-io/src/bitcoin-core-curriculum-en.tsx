@@ -251,11 +251,15 @@ function PhaseNavigator({
               {Array.from(
                 new Set(part.lessons.map((l) => l.chapter ?? "Lessons"))
               ).map((chapter) => {
+                const isProductionMigration =
+                  chapter === "Move to real Bitcoin" ||
+                  chapter === "Migrate from a hardware wallet and BIP39"
                 const chapterLessons = part.lessons.filter(
                   (l) =>
                     (l.chapter ?? "Lessons") === chapter &&
                     (part.id === "2" ||
                       !l.optional ||
+                      isProductionMigration ||
                       showOptional ||
                       l.id === activeLesson.id)
                 )
@@ -271,7 +275,9 @@ function PhaseNavigator({
                 return (
                   <details
                     key={`${mobile ? "mobile" : "desktop"}-${activeLesson.id}-${part.id}-${chapter}`}
-                    className="course-outline__chapter"
+                    className={`course-outline__chapter ${
+                      isProductionMigration ? "course-milestone--production" : ""
+                    }`.trim()}
                     open={active}
                   >
                     <summary>
@@ -283,7 +289,11 @@ function PhaseNavigator({
                           ).length
                         }{" "}
                         of {progressLessons.length}{" "}
-                        {required.length ? "steps" : "optional steps"}
+                        {required.length
+                          ? "steps"
+                          : isProductionMigration
+                            ? "production steps"
+                            : "optional steps"}
                       </span>
                     </summary>
                     <ol className="course-outline__lessons">
@@ -308,7 +318,11 @@ function PhaseNavigator({
                             <span className="course-outline__lesson-title">
                               <span>{lesson.title}</span>
                               {lesson.optional && part.id !== "2" && (
-                                <small>Optional</small>
+                                <small>
+                                  {isProductionMigration
+                                    ? "Production & Migration"
+                                    : "Optional"}
+                                </small>
                               )}
                               {!isAvailableLesson(lesson) && (
                                 <small>In review</small>
@@ -1105,10 +1119,16 @@ export function BitcoinCoreCurriculumEnPage() {
                 isAvailableLesson(curriculumLessons[activeIndex + 1].lesson) && (
                   <aside className="course-detour-notice">
                     <p>
-                      Optional detour before{" "}
-                      {nextEntry
-                        ? `${nextEntry.lessonNumber} (${nextEntry.lesson.title})`
-                        : "the next step"}
+                      {curriculumLessons[activeIndex + 1].lesson.chapter ===
+                        "Move to real Bitcoin" ||
+                      curriculumLessons[activeIndex + 1].lesson.chapter ===
+                        "Migrate from a hardware wallet and BIP39"
+                        ? "Production & migration module"
+                        : `Optional detour before ${
+                            nextEntry
+                              ? `${nextEntry.lessonNumber} (${nextEntry.lesson.title})`
+                              : "the next step"
+                          }`}
                       :
                     </p>
                     <button

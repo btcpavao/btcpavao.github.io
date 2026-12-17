@@ -149,6 +149,17 @@ export const selfRelianceLessons: PlayerLesson[] = [
     explanation: [
       "The goal is agency over your computer. A spare supported PC or older ThinkPad is enough to begin; check its actual hardware support. XFCE is a lightweight desktop option, especially useful on older equipment. A beautiful desktop is optional. Understanding a change is the exercise.",
     ],
+    callouts: [
+      {
+        kind: "mental-model",
+        title: "Using Track A (Pre-Configured Vault & Node ISOs)?",
+        body: "If you are a macOS or Windows holder choosing Track A, you can skip installing a separate Linux 'playground' computer (Lessons 1.21–1.23) and move straight from threat modeling and 15-minute Quick Practice to verifying and booting the pre-built Debian Vault & Node ISOs.",
+        url: "/bitcoin-core/debian-images/",
+        ctaLabel: "Go to Vault & Node ISOs",
+        secondaryUrl: "/bitcoin-core/start-here/",
+        secondaryLabel: "Try Quick Core Practice",
+      },
+    ],
     guidedSteps: [
       {
         id: "install",

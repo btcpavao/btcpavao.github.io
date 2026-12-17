@@ -38,7 +38,7 @@ const TECHNICAL_DEMOS: TechnicalDemo[] = [
     category: "Provenance & Build Audit",
     title: "PGP & SHA-256 Verification for Debian Vault & Node ISOs",
     description:
-      "Confirm the 40-character signing key fingerprint, verify SHA256SUMS.asc, and inspect upstream Debian 13, Bitcoin Core 32.1, and KeePassXC 2.8.0 artifacts before flashing a USB drive.",
+      "Confirm the 40-character signing key fingerprint, verify SHA256SUMS.asc, and inspect upstream Debian 13, Bitcoin Core 32.1, and KeePassXC 2.8.0 (upstream AppImage in Vault v0.9.0) artifacts before flashing a USB drive.",
     interactiveHref: DEBIAN_IMAGE_VERIFICATION_PATH,
     interactiveLabel: "Open verification guide",
     watchUrl: null,

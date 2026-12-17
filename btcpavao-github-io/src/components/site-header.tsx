@@ -28,7 +28,7 @@ const navigationGroups = [
     label: "Course & Manuals",
     links: [
       {
-        label: "18-lesson Bitcoin Core course",
+        label: "Core self-custody course",
         href: EN_BITCOIN_CORE_CURRICULUM_PATH,
       },
       { label: "Quick Bitcoin Core practice", href: START_HERE_PATH },

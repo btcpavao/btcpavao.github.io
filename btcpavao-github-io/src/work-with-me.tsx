@@ -364,8 +364,8 @@ export function WorkWithMePage() {
               The Red Hat Model for Sovereign Bitcoin Self-Custody.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
-              Every guide, 18-lesson Bitcoin Core course, Core 32.1 manual, and
-              auditable Debian{" "}
+              Every guide, the free 12-milestone Bitcoin Core curriculum, Core
+              32.1 manual, and auditable Debian{" "}
               <code className="font-mono text-[0.9em] text-foreground">
                 Vault
               </code>{" "}
@@ -402,7 +402,7 @@ export function WorkWithMePage() {
                 size="lg"
                 className="h-auto min-h-12 max-w-full whitespace-normal rounded-full bg-background/85 px-6 py-3 text-center backdrop-blur-sm"
               >
-                <a href="#diagnostic">Book 60–75 Min Diagnostic</a>
+                <a href="#diagnostic">Book 75-Min Diagnostic</a>
               </Button>
               <Button
                 asChild
@@ -516,56 +516,16 @@ export function WorkWithMePage() {
               </p>
             </div>
 
-            {/* Mobile stacked comparison cards (< 768px) */}
-            <div className="mt-10 grid gap-4 md:hidden">
-              {COMPARISON_ROWS.map((row) => (
-                <article
-                  key={row.dimension}
-                  className="rounded-[24px] border border-border/80 bg-card p-5 shadow-soft"
-                >
-                  <h3 className="font-display text-base font-bold text-foreground">
-                    {row.dimension}
-                  </h3>
-                  <div className="mt-3 space-y-2.5 text-sm leading-6">
-                    <div className="rounded-xl border border-primary/35 bg-primary/10 p-3">
-                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-primary uppercase">
-                        Sovereign Core (Vault + Node)
-                      </p>
-                      <p className="mt-1 font-medium text-foreground">
-                        {row.sovereign}
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-border/70 bg-background/95 p-3">
-                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
-                        Retail Hardware Wallets
-                      </p>
-                      <p className="mt-1 text-muted-foreground">
-                        {row.hardwareWallets}
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-border/70 bg-background/95 p-3">
-                      <p className="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
-                        KYC Collaborative Multisig
-                      </p>
-                      <p className="mt-1 text-muted-foreground">
-                        {row.kycMultisig}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
             <div
               tabIndex={0}
               role="region"
               aria-labelledby="comparison-table-heading"
-              className="mt-10 hidden overflow-x-auto rounded-[28px] border border-border/80 bg-card shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:block"
+              className="wwm-comparison-wrapper mt-10 overflow-x-auto rounded-[28px] border border-border/80 bg-card shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              <table className="w-full min-w-[740px] border-separate border-spacing-0 text-left text-sm">
+              <table className="wwm-comparison-table w-full min-w-[740px] border-separate border-spacing-0 text-left text-sm">
                 <caption className="sr-only">
-                  Comparison between Sovereign Core Architecture (Vault + Node),
-                  Retail Hardware Wallets, and KYC Collaborative Multisig Vendors
+                  Comparison between Sovereign Core Architecture, Retail Hardware
+                  Wallets, and KYC Collaborative Multisig Vendors
                 </caption>
                 <thead>
                   <tr className="border-b border-border/80 bg-muted/75">
@@ -848,7 +808,7 @@ export function WorkWithMePage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 rounded-full bg-primary/12 px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-primary uppercase">
                       <CalendarDays className="size-3.5" aria-hidden="true" />
-                      60–75 Min Session
+                      75-Min Session
                     </span>
                     <span className="font-mono text-xs font-semibold text-muted-foreground">
                       Benchmark: $250 – $400 (in BTC/sats)
@@ -872,7 +832,7 @@ export function WorkWithMePage() {
                     <strong className="font-semibold text-foreground">
                       Deliverable:
                     </strong>{" "}
-                    60–75 minute private 1-on-1 session + concise written action
+                    75-minute private 1-on-1 session + concise written action
                     roadmap within 24 hours.
                   </p>
 
@@ -1161,8 +1121,9 @@ export function WorkWithMePage() {
                 Open-Source Patronage vs. Client Advisory
               </p>
               <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                Building independently with the free 18-lesson course and Debian
-                ISOs and simply want to support open-source work with sats?
+                Building independently with the free 12-milestone Bitcoin Core
+                curriculum and Debian ISOs and simply want to support open-source
+                work with sats?
               </p>
             </div>
             <a
@@ -1350,7 +1311,6 @@ export function WorkWithMePage() {
               alt="Pavao (btcpavao), Bitcoin Standard Advisor and Sovereign Bitcoin Core Educator"
               width={96}
               height={96}
-              loading="lazy"
               decoding="async"
               className="size-20 rounded-2xl border border-border/80 object-cover sm:size-24"
             />

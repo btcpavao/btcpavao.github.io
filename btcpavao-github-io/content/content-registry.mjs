@@ -200,7 +200,7 @@ export const contentRegistry = [
     locale: "en",
     title: "BTC Pavao — Sovereign Bitcoin Core Self-Custody & Private Advisory",
     description:
-      "Sovereign Bitcoin self-custody without hardware wallets, proprietary firmware, or third-party custodians. Free 18-lesson Bitcoin Core course, auditable Debian Vault & Node ISOs, and private 1-on-1 implementation.",
+      "Sovereign Bitcoin self-custody without hardware wallets, proprietary firmware, or third-party custodians. Free 12-milestone Bitcoin Core curriculum, auditable Debian Vault & Node ISOs, and private 1-on-1 implementation.",
     contentType: "page",
     section: "home",
     publishedAt: null,
@@ -224,7 +224,7 @@ export const contentRegistry = [
     locale: "en",
     title: "Work With Me — Private Bitcoin Core Vault Setup & Advisory | BTC Pavao",
     description:
-      "Private 1-on-1 Sovereign Bitcoin Core Vault, Node & Heir Recovery implementation, 60–75 min Custody & Bitcoin Standard Diagnostics, and the 12-seat Live Cohort Bootcamp. USD benchmarks, settled in BTC.",
+      "Private 1-on-1 Sovereign Bitcoin Core Vault, Node & Heir Recovery implementation, 75-min Custody & Bitcoin Standard Diagnostics, and the 12-seat Live Cohort Bootcamp. USD benchmarks, settled in BTC.",
     contentType: "page",
     section: "advisory",
     publishedAt: null,
@@ -486,7 +486,7 @@ export const contentRegistry = [
     locale: "en",
     title: "Support Open Bitcoin Education | BTC Pavao",
     description:
-      "Open-source Value-for-Value patronage: support free access to the 18-lesson Bitcoin Core course, Core 32.1 wallet manual, technical essays, and open-source Debian Vault & Node builds.",
+      "Open-source Value-for-Value patronage: support free access to the 12-milestone Bitcoin Core curriculum, Core 32.1 wallet manual, technical essays, and open-source Debian Vault & Node builds.",
     contentType: "page",
     section: "support",
     publishedAt: null,

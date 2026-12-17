@@ -64,6 +64,18 @@ import {
 } from "@/curriculum-learning"
 
 type Language = "en"
+
+function normalizeLessonCopy(value?: string) {
+  return (value ?? "").trim().replace(/\s+/g, " ").toLowerCase()
+}
+
+function isProductionMigrationChapter(chapter?: string) {
+  return (
+    chapter === "Move to real Bitcoin" ||
+    chapter === "Migrate from a hardware wallet and BIP39"
+  )
+}
+
 const copy = {
   en: {
     phase: "Part",
@@ -411,9 +423,14 @@ function ReadingSection({
 }: {
   lesson: PlayerLesson
 }) {
+  const headlineText = normalizeLessonCopy(lesson.objective || lesson.summary)
+  const fallbackSummary =
+    lesson.summary && normalizeLessonCopy(lesson.summary) !== headlineText
+      ? [lesson.summary]
+      : []
   const paragraphs = lesson.explanation?.length
     ? lesson.explanation
-    : [lesson.summary]
+    : fallbackSummary
   return (
     <section
       className="course-reading course-reading--full"
@@ -508,9 +525,24 @@ export function CurriculumLesson({
   const canComplete = isFullReading
     ? available && missing.length === 0 && readingChecklistComplete && scenarioSolved
     : canCompleteLesson(lesson, checklistItems, completedLessons) && scenarioSolved
+  const headlineObjective = lesson.objective || lesson.summary
+  const normalizedObjective = normalizeLessonCopy(headlineObjective)
+  const normalizedSummary = normalizeLessonCopy(lesson.summary)
+  const normalizedWhat = normalizeLessonCopy(lesson.what)
+  const distinctWhat =
+    lesson.what &&
+    normalizedWhat !== normalizedObjective &&
+    normalizedWhat !== normalizedSummary
+      ? lesson.what
+      : null
+  const fallbackSummary =
+    lesson.summary && normalizedSummary !== normalizedObjective
+      ? [lesson.summary]
+      : []
   const paragraphs = lesson.explanation?.length
     ? lesson.explanation
-    : [lesson.summary]
+    : fallbackSummary
+  const isProdMigration = isProductionMigrationChapter(lesson.chapter)
   return (
     <article
       data-reading-content
@@ -531,14 +563,20 @@ export function CurriculumLesson({
           <SectionIcon topic={lesson.title} />
           <span>{lesson.title}</span>
         </h1>
-        <p className="course-lesson__objective">{lesson.objective}</p>
+        <p className="course-lesson__objective">{headlineObjective}</p>
         <div className="course-lesson__meta">
           <span>{t[kind]}</span>
           <span>
             <Clock3 aria-hidden="true" />
             {lesson.estimatedTime}
           </span>
-          {lesson.optional && <span>{t.optional}</span>}
+          {isProdMigration ? (
+            <span className="course-badge--production">
+              Production &amp; Migration
+            </span>
+          ) : (
+            lesson.optional && <span>{t.optional}</span>
+          )}
           <span>
             {available
               ? lesson.verification === "source-reviewed"
@@ -583,6 +621,15 @@ export function CurriculumLesson({
         </aside>
       )}
       <dl className="course-purpose">
+        {distinctWhat && (
+          <div>
+            <dt className="learning-heading">
+              <SectionIcon topic="core" />
+              <span>What you do</span>
+            </dt>
+            <dd>{distinctWhat}</dd>
+          </div>
+        )}
         <div>
           <dt className="learning-heading">
             <SectionIcon topic="reasoning" />
@@ -709,6 +756,40 @@ export function CurriculumLesson({
           <p>{p}</p>
         </aside>
       ))}
+      {lesson.callouts?.map((callout) => (
+        <aside
+          className={`course-callout course-callout--${callout.kind}`}
+          key={callout.title}
+        >
+          <SectionIcon topic={callout.kind === "warning" ? "threat" : callout.title} />
+          <div>
+            <strong>
+              {callout.url && !callout.ctaLabel ? (
+                <a {...articleLinkProps(callout.url)}>{callout.title}</a>
+              ) : (
+                callout.title
+              )}
+            </strong>
+            <p>{callout.body}</p>
+            {(callout.url && callout.ctaLabel) || callout.secondaryUrl ? (
+              <div className="course-callout__actions">
+                {callout.url && callout.ctaLabel ? (
+                  <a {...articleLinkProps(callout.url)}>
+                    {callout.ctaLabel}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                ) : null}
+                {callout.secondaryUrl && callout.secondaryLabel ? (
+                  <a {...articleLinkProps(callout.secondaryUrl)}>
+                    {callout.secondaryLabel}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </aside>
+      ))}
       {lesson.checklist?.length ? (
         <section className="course-checklist">
           <h2 className="learning-heading">
@@ -747,7 +828,6 @@ export function CurriculumLesson({
       {lesson.id === "2.4" && <CustodyArchitecture />}
       {Boolean(
         (lesson.guidedSteps?.length && paragraphs.length) ||
-        lesson.callouts?.length ||
         lesson.concepts?.length ||
         lesson.notes?.length ||
         lesson.walkthrough ||
@@ -762,23 +842,6 @@ export function CurriculumLesson({
           </summary>
           {(lesson.guidedSteps?.length ? paragraphs : []).map((p) => (
             <p key={p}>{p}</p>
-          ))}
-          {lesson.callouts?.map((callout) => (
-            <aside
-              className={`course-callout course-callout--${callout.kind}`}
-              key={callout.title}
-            >
-              <div>
-                <strong>
-                  {callout.url ? (
-                    <a {...articleLinkProps(callout.url)}>{callout.title}</a>
-                  ) : (
-                    callout.title
-                  )}
-                </strong>
-                <p>{callout.body}</p>
-              </div>
-            </aside>
           ))}
           {lesson.concepts?.length ? (
             <ul>
@@ -844,10 +907,8 @@ export function CurriculumLesson({
         </div>
       )}
       {[
-        "0.2",
         "single-sig-mastery",
         "move-to-real-bitcoin",
-        "advanced-mastery",
       ].includes(lesson.id) && (
         <aside
           className="course-advisory-bridge"
@@ -860,7 +921,7 @@ export function CurriculumLesson({
             </strong>
             <p>
               Join the small-group Live Cohort Bootcamp waitlist—or book a
-              60–75 min 1-on-1 Custody Diagnostic for your architecture and
+              75-min 1-on-1 Custody Diagnostic for your architecture and
               recovery map without ever sharing keys, passphrases, or balances.
             </p>
           </div>
@@ -912,7 +973,7 @@ export function CurriculumLesson({
           {imageLesson && (
             <div>
               <dt>Illustrated practice</dt>
-              <dd>Current interface captures show Vault v0.9.0 and Node v0.1.0-rc.4 in disposable test VMs. Each caption identifies its version and observed state. The earlier Bitcoin Core 32.1 signing and payment examples use separate Regtest wallets.</dd>
+              <dd>Current interface captures show Vault v0.9.0 and Node v0.1.0-rc.5 (pictured on RC4; current download is v0.1.0-rc.5) in disposable test VMs. Each caption identifies its version and observed state. The earlier Bitcoin Core 32.1 signing and payment examples use separate Regtest wallets.</dd>
             </div>
           )}
           <div>

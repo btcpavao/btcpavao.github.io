@@ -40,6 +40,17 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Begin with the threat",
     optional: false,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "verify",
+        title: "Two ways through this curriculum: Fast-Track ISOs (Track A) vs. Stock Debian DIY (Track B)",
+        body: "Track A (recommended for macOS / Windows holders): read the Part I threat-model lessons, try the 15-minute Quick Bitcoin Core Practice, then use pre-configured Debian Vault v0.9.0 & Node v0.1.0-rc.5 ISOs—skipping manual playground Linux installs (1.21–1.23) and manual guix.sigs tarball unpacking (2.3). Track B (full DIY): install stock Debian Stable and upstream Bitcoin Core from scratch.",
+        url: "/bitcoin-core/start-here/",
+        ctaLabel: "Try 15-min Quick Practice",
+        secondaryUrl: "/bitcoin-core/debian-images/",
+        secondaryLabel: "View Vault & Node ISOs (Track A)",
+      },
+    ],
     takeaway:
       "Self-custody protects your ability to authorize payments and recover after failure. Choosing equipment comes after identifying the threats.",
   },
@@ -113,6 +124,15 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Begin with the threat",
     optional: false,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "important",
+        title: "Stress-test your written threat model without entering secrets",
+        body: "Put your draft threat model through six real-world failure scenarios—device theft, spouse recovery, house fire, corrupted backups, and coercion—inside our zero-server Custody Red-Team Audit.",
+        url: "/bitcoin-core/red-team/",
+        ctaLabel: "Open Custody Red-Team Audit",
+      },
+    ],
     takeaway:
       "Your threat model names the failures you need to survive, the people who might attack you and the people who must be able to recover.",
   },
@@ -1096,6 +1116,15 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Start clean and verify",
     optional: false,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "mental-model",
+        title: "Part II stays 100% free — or build live alongside a 12-person cohort",
+        body: "Self-directed builders can continue directly to Part II (Master the Simple System) free forever. If you want structured accountability deploying and recovery-testing two ThinkPads live with feedback, join the 12-seat Live Cohort Bootcamp waitlist.",
+        url: "/work-with-me/#cohort",
+        ctaLabel: "Join 12-Seat Cohort Waitlist",
+      },
+    ],
     scenarioDrill: {
       id: "drill-sha256-without-pgp",
       prompt:

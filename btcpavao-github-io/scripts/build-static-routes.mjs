@@ -374,7 +374,7 @@ const croatianBridges = [
     canonicalHref: "https://bitcoin-savjetovanje.com/razgovor/",
     title: "Bitcoin Core vodiči na hrvatskom i 1-na-1 savjetovanje",
     intro:
-      "Hrvatski Bitcoin Core tekstovi i 1-na-1 savjetovanje za samostalno skrbništvo preseljeni su na bitcoin-savjetovanje.com, dok su cjeloviti otvoreni tečaj od 18 cjelina i reproducibilne Debian Vault & Node slike trajno dostupni besplatno na engleskom jeziku ovdje na btcpavao.com.",
+      "Hrvatski Bitcoin Core tekstovi i 1-na-1 savjetovanje za samostalno skrbništvo preseljeni su na bitcoin-savjetovanje.com, dok su cjeloviti otvoreni tečaj od 12 prekretnica i otvorene Debian Vault & Node slike trajno dostupni besplatno na engleskom jeziku ovdje na btcpavao.com.",
   },
 ]
 

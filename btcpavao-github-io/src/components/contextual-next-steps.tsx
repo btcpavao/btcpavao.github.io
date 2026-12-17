@@ -93,9 +93,9 @@ export function ContextualNextSteps({
       selfEyebrow: "Practice & Verify · Open Source",
       selfHeading: "Keep practicing—or back the open work.",
       selfCopy:
-        "Complete the full 18-lesson curriculum on disposable Signet coins first, or support free public access to these manuals through Value for Value.",
+        "Complete the free 12-milestone Bitcoin Core curriculum on disposable Signet coins first, or support free public access to these manuals through Value for Value.",
       selfPrimary: {
-        label: "Continue the 18-lesson Bitcoin Core course →",
+        label: "Continue the self-custody curriculum →",
         href: EN_BITCOIN_CORE_CURRICULUM_PATH,
       },
       selfSecondary: {
@@ -106,13 +106,13 @@ export function ContextualNextSteps({
       guidedHeading:
         "Want to deploy and recovery-test this live on two ThinkPads in a 12-person cohort?",
       guidedCopy:
-        "Join the small-group Live Cohort Bootcamp (strictly capped at 12 participants) or book a 60–75 minute 1-on-1 Custody Diagnostic for your specific setup.",
+        "Join the small-group Live Cohort Bootcamp (strictly capped at 12 participants) or book a 75-minute 1-on-1 Custody Diagnostic for your specific setup.",
       guidedPrimary: {
         label: "Join Live Cohort Bootcamp Waitlist",
         href: `${WORK_WITH_ME_PATH}#cohort`,
       },
       guidedSecondary: {
-        label: "Book a 1-on-1 Custody Diagnostic (60–75 min) →",
+        label: "Book a 1-on-1 Custody Diagnostic (75-min) →",
         href: `${WORK_WITH_ME_PATH}#diagnostic`,
       },
     },
@@ -132,7 +132,7 @@ export function ContextualNextSteps({
       guidedEyebrow: "Personal Strategy · Value for Value",
       guidedHeading: "1-on-1 Custody & Bitcoin Standard Diagnostic.",
       guidedCopy:
-        "Spend 60–75 minutes auditing your custody architecture, hardware-wallet exit plan, or transition to 100% debt-free Bitcoin Standard cash-flow rules—plus a concise written action roadmap within 24 hours.",
+        "Spend 75 minutes auditing your custody architecture, hardware-wallet exit plan, or transition to 100% debt-free Bitcoin Standard cash-flow rules—plus a concise written action roadmap within 24 hours.",
       guidedPrimary: {
         label: "Book 1-on-1 Diagnostic Session",
         href: `${WORK_WITH_ME_PATH}#diagnostic`,

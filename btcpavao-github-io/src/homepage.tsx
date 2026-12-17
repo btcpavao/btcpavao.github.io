@@ -44,7 +44,7 @@ const pathTopics = [
       "Debt elimination—Bitcoin and leverage do not mix",
       "Block-normalized power-law conviction across market cycles",
       "Household financial rules couples actually follow",
-      "60–75 min private Diagnostic + 24-hour written roadmap",
+      "75-min private Diagnostic + 24-hour written roadmap",
     ],
     cta: "Book 1-on-1 Diagnostic Session",
     href: `${WORK_WITH_ME_PATH}#diagnostic`,
@@ -321,10 +321,11 @@ export function Homepage() {
                 </Button>
               </div>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-                The Red Hat model for sovereign Bitcoin: every essay,
-                18-lesson course, Core 32.1 manual, and Debian ISO is 100% free
-                and open forever. Private 1-on-1 advisory &amp; implementation
-                are denominated in USD and settled in BTC.
+                The Red Hat model for sovereign Bitcoin: every essay, free
+                12-milestone Bitcoin Core curriculum, Core 32.1 manual, and
+                Debian ISO is 100% free and open forever. Private 1-on-1
+                advisory &amp; implementation are denominated in USD and settled
+                in BTC.
               </p>
             </div>
           </div>
@@ -511,7 +512,7 @@ export function Homepage() {
               <SectionIntro
                 eyebrow="The 6-stage curriculum"
                 title="One path from threat model to offline signing."
-                copy="Eighteen structured lessons move in strict sequence: understand threats first, verify your OS second, prove single-wallet recovery repeatedly, and only then separate online coordination from offline signing."
+                copy="Twelve core milestones across nineteen structured chapters move in strict sequence: understand threats first, verify your OS second, prove single-wallet recovery repeatedly, and only then separate online coordination from offline signing."
               />
               <figure className="mt-10 rounded-[32px] bg-card p-2 shadow-[var(--shadow-border)]">
                 <picture>
@@ -525,7 +526,6 @@ export function Homepage() {
                     alt="A blue-and-gold branching key structure grows from one glowing root in Adriatic limestone."
                     width="1672"
                     height="2090"
-                    loading="lazy"
                     decoding="async"
                     className="aspect-[4/5] w-full rounded-[24px] object-cover"
                   />
@@ -558,7 +558,7 @@ export function Homepage() {
           <div className="mt-10 flex flex-wrap gap-3 lg:pl-[calc(41%+5rem)]">
             <Button asChild className="min-h-11 rounded-full px-5">
               <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
-                Open the 18-lesson course
+                Open the self-custody curriculum
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </Button>
@@ -655,7 +655,6 @@ export function Homepage() {
                 alt="A transparent blue-and-gold entropy machine mixes several streams in a sunlit Mediterranean hall."
                 width="1774"
                 height="997"
-                loading="lazy"
                 decoding="async"
                 className="h-full min-h-[340px] w-full object-cover"
               />
@@ -811,7 +810,6 @@ export function Homepage() {
                 alt="Pavao"
                 width="400"
                 height="400"
-                loading="lazy"
                 decoding="async"
                 className="aspect-square w-full rounded-full object-cover"
               />
@@ -906,7 +904,6 @@ export function Homepage() {
                     alt=""
                     width="48"
                     height="48"
-                    loading="lazy"
                     decoding="async"
                     className="project-logo-image size-12 object-contain"
                   />
@@ -948,8 +945,8 @@ export function Homepage() {
                 drills, and a plain-English heir runbook, work with me directly.
               </p>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/72">
-                Choose private 1-on-1 Sovereign Vault implementation, a 60–75
-                minute Custody &amp; Bitcoin Standard Diagnostic, or the
+                Choose private 1-on-1 Sovereign Vault implementation, a
+                75-minute Custody &amp; Bitcoin Standard Diagnostic, or the
                 12-seat Live Cohort Bootcamp. All engagements benchmarked in USD
                 and settled in Bitcoin.
               </p>
