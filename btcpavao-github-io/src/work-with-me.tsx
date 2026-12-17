@@ -600,7 +600,7 @@ export function WorkWithMePage() {
                 href={RED_TEAM_PATH}
                 className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-foreground"
               >
-                Read the Red-Team Security Analysis
+                Inspect the 6-Scenario Red-Team Blueprint
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>

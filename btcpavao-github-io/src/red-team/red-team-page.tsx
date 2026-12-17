@@ -15,7 +15,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
 import { OPENNODE_CHECKOUT_URL } from "@/components/value-for-value"
-import { BOOKING_URL } from "@/site-config"
+import { WORK_WITH_ME_PATH } from "@/routes"
 import { evaluateCustodyArchitecture } from "./failure-engine"
 import { PrintDocuments } from "./print-documents"
 import { scanForSensitiveData } from "./privacy-guard"
@@ -270,8 +270,8 @@ export function RedTeamPage() {
                 3 Printable Artifacts
               </div>
               <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                Hostile Audit, Practice &amp; Migration Runbook with video QR
-                codes, and a pen-completed Family Continuity Manual.
+                Hostile Audit, Practice &amp; Migration Runbook with canonical
+                guide QR codes, and a pen-completed Family Continuity Manual.
               </p>
             </div>
           </div>
@@ -291,6 +291,15 @@ export function RedTeamPage() {
                 ? "Exit Sample Preview"
                 : "Preview Sample Blueprint (All 3 PDFs)"}
             </Button>
+            {stage !== "sample" ? (
+              <p className="text-xs leading-5 text-muted-foreground">
+                <strong className="font-semibold text-foreground">
+                  Free to inspect (no token or payment):
+                </strong>{" "}
+                open a complete 6-scenario hostile audit, migration runbook, and
+                printable family manual.
+              </p>
+            ) : null}
             {stage !== "gate" && stage !== "sample" ? (
               <Button
                 type="button"
@@ -356,15 +365,16 @@ export function RedTeamPage() {
             >
               <div className="flex items-center gap-2.5 text-xs font-bold tracking-[0.14em] text-primary uppercase">
                 <KeyRound className="size-4" aria-hidden="true" />
-                Unlock With Capability Token
+                Optional Automated Workspace · Capability Token
               </div>
               <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.03em]">
                 Enter your anonymous RT1 access token
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                No email or account is created. Paste your signed capability
-                token to run the full Gemini-assisted red-team audit and export
-                your 3 printable documents.
+                The full 3-PDF sample blueprint above is free to inspect. If you
+                purchased an optional self-service capability token, paste it
+                here—no email or account is created—to generate a custom red-team
+                audit and printable runbook.
               </p>
 
               <label
@@ -396,16 +406,20 @@ export function RedTeamPage() {
 
             <div className="rounded-[2rem] border border-border/75 bg-card/85 p-6 shadow-soft sm:p-8">
               <p className="text-xs font-bold tracking-[0.14em] text-primary uppercase">
-                Early Access · $129 One-Time (Lightning or Card)
+                Optional Self-Service Automated Workspace · $129 in BTC /
+                Lightning
               </p>
               <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.03em]">
-                Need a capability token?
+                Optional self-service workspace token
               </h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                Every blueprint includes deterministic 6-scenario failure
-                scoring, surgical follow-up interrogation, a Bitcoin Core
-                Vault/Node transition runbook linked to guides and videos, and a
-                pen-ready Family Continuity Manual.
+                Inspecting the sample blueprint above and following the
+                12-milestone curriculum is 100% free. This optional self-service
+                automated workspace ($129 one-time, settled strictly in Bitcoin
+                or Lightning—zero fiat card rails, zero accounts) generates
+                custom 6-scenario failure scoring, surgical follow-up
+                interrogation, a Vault/Node transition runbook linked to
+                canonical Core guides, and a pen-ready Family Continuity Manual.
               </p>
               <ul className="mt-4 space-y-2 text-sm leading-6 text-foreground">
                 <li className="flex items-start gap-2.5">
@@ -430,13 +444,11 @@ export function RedTeamPage() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  Request Early Access ($129)
+                  Get Optional Workspace Token ($129 in BTC)
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
                 <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={WORK_WITH_ME_PATH}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border/80 bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-card"
                 >
                   Book 1-on-1 Advisory

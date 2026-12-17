@@ -19,7 +19,7 @@ const paths = [
     icon: Zap,
     eyebrow: "Return value in sats",
     title: "Support the open-source core directly",
-    copy: "Fund free public access to the free 12-milestone Bitcoin Core curriculum, the Core 32.1 wallet manual, technical essays, Core Explorer research, and open-source Debian Vault & Node builds.",
+    copy: "Fund free public access to the 12-milestone Bitcoin Core curriculum, the Core 32.1 wallet manual, technical essays, Core Explorer research, and open-source Debian Vault & Node builds.",
     action: "Contribute through OpenNode",
     href: OPENNODE_CHECKOUT_URL,
     external: true,

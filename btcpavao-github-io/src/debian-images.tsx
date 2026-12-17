@@ -485,7 +485,7 @@ export function DebianImagesPage() {
             href={RED_TEAM_PATH}
             className="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary underline underline-offset-4"
           >
-            Examine threat assumptions → Open Red-Team Security Analysis
+            Inspect the 6-Scenario Red-Team Blueprint
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
         </aside>

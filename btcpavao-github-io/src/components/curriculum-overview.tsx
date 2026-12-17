@@ -9,7 +9,6 @@ import {
 import { CustodyArchitecture } from "@/components/custody-architecture"
 import { CUSTODY_CONTENT_UPDATED } from "@/bitcoin-core-curriculum-player-en-data"
 import { ArrowRight, CheckCircle2, RefreshCcw, ShieldCheck } from "lucide-react"
-import { ValueForValueCard } from "@/components/value-for-value"
 import { CurriculumProgressSync } from "@/components/curriculum-progress-sync"
 import type {
   CurriculumSyncState,
@@ -668,7 +667,6 @@ export function CurriculumOverview({
               href: "/bitcoin-core/wallet-setup-backup-recovery/",
             }}
           />
-          <ValueForValueCard className="course-overview-v4v" />
           <p className="course-local-note">
             Never enter a password, recovery words, private key or wallet file on
             this website.

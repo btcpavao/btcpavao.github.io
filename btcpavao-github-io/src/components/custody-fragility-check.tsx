@@ -263,7 +263,8 @@ export function CustodyFragilityCheck({
             <p className="text-xs leading-5 text-muted-foreground">
               Run the full 6-scenario Hostile Red-Team Audit, get a staged
               Vault/Node Migration Runbook, and print your Zero-Secret Family
-              Continuity Manual ($129 one-time · no account · zero secrets).
+              Continuity Manual (free 3-PDF sample blueprint · optional $129
+              BTC/Lightning workspace · zero secrets).
             </p>
             <a
               href={RED_TEAM_PATH}

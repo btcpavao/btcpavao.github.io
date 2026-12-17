@@ -321,9 +321,9 @@ export function Homepage() {
                 </Button>
               </div>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-                The Red Hat model for sovereign Bitcoin: every essay, free
-                12-milestone Bitcoin Core curriculum, Core 32.1 manual, and
-                Debian ISO is 100% free and open forever. Private 1-on-1
+                The Red Hat model for sovereign Bitcoin: every essay, the
+                12-milestone Bitcoin Core curriculum, the Core 32.1 manual, and
+                every Debian ISO is 100% free and open forever. Private 1-on-1
                 advisory &amp; implementation are denominated in USD and settled
                 in BTC.
               </p>
