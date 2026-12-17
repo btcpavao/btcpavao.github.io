@@ -17,7 +17,7 @@ export function NativeIsoVerification({ product, isoUrl, filename }: {
         <a href={new URL("SHA256SUMS", isoUrl).href}>SHA256SUMS</a>,{" "}
         <a href={new URL("SHA256SUMS.asc", isoUrl).href}>SHA256SUMS.asc</a> and{" "}
         <a href={new URL("btcpavao-pgp.asc", isoUrl).href}>btcpavao-pgp.asc</a>.</p>
-      <p>Confirm all 40 characters of Pavao’s signing-key fingerprint through a separate
+      <p>Confirm all 40 characters of my signing-key fingerprint through a separate
         channel you already trust.</p>
       <code className="debian-signing-fingerprint">{fingerprint}</code>
       <p>The commands keep the release key in this folder, verify the signature, then check your ISO against

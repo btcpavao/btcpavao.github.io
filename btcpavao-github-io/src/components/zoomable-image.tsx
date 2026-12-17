@@ -34,11 +34,21 @@ export function ImageViewer({ images, startIndex, opener, onClose }: Gallery & {
   return createPortal(
     <dialog
       ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
       className="article-image-viewer"
       aria-label={alt || "Enlarged article image"}
       onCancel={(event) => { event.preventDefault(); onClose() }}
       onClose={onClose}
-      onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return
+        const rect = event.currentTarget.getBoundingClientRect()
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        if (!inside || event.target === event.currentTarget) onClose()
+      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault()

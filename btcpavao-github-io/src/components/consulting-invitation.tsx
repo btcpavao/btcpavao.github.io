@@ -1,6 +1,6 @@
-import { ArrowUpRight, CalendarDays } from "lucide-react"
+import { ArrowRight, CalendarDays } from "lucide-react"
 
-import { BOOKING_URL } from "@/site-config"
+import { WORK_WITH_ME_PATH } from "@/routes"
 
 type ConsultingInvitationProps = {
   question: string
@@ -12,13 +12,13 @@ type ConsultingInvitationProps = {
 export function ConsultingInvitation({
   question,
   detail,
-  ctaLabel = "Book a free 15-min intro call",
+  ctaLabel = "Explore Work With Me",
   className = "",
 }: ConsultingInvitationProps) {
   return (
     <section
       className={`rounded-[28px] border border-border/70 bg-card/82 p-6 shadow-soft sm:p-8 ${className}`.trim()}
-      aria-label="Discuss your Bitcoin question with Pavao"
+      aria-label="Discuss your Bitcoin question with me"
     >
       <div className="flex items-start gap-4">
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">
@@ -40,13 +40,11 @@ export function ConsultingInvitation({
             you decide what it was worth.
           </p>
           <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-[background-color,transform] duration-200 hover:bg-primary/90 active:scale-[0.98]"
+            href={WORK_WITH_ME_PATH}
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--primary-button)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-button-foreground)] transition-[background-color,transform] duration-200 hover:bg-[var(--primary-button-hover)] active:scale-[0.98]"
           >
             {ctaLabel}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </a>
           <p className="mt-4 text-xs leading-5 text-muted-foreground">
             Please keep private keys, passphrases, and wallet files out of the

@@ -906,7 +906,7 @@ const TRUST_SOURCES: ReadonlyArray<{
       "Open source means you or others can inspect the code. A hosting platform, star count, or clean README does not verify what a release binary actually does.",
     checks: [
       "Can the build be reproduced or compared against signed releases?",
-      "Am I verifying the author's independent PGP fingerprint?",
+      "Am I verifying the maintainer's independent PGP fingerprint?",
       "Could a smaller built-in Debian tool already cover the task?",
     ],
   },

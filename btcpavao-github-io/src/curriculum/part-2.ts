@@ -1,6 +1,11 @@
 import { basicRpcLesson, productionLesson } from "./self-reliance"
 import type { PlayerLesson } from "../bitcoin-core-curriculum-player-en-data"
 
+const BINARY_SIGNATURE_WARNING =
+  "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass."
+const SIGNET_PRACTICE_WARNING =
+  "Use Signet test coins only. Never reuse these practice keys or passphrases for mainnet savings."
+
 export const part2Lessons: PlayerLesson[] = [
   {
     id: "real-device",
@@ -50,7 +55,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "One dedicated practice computer has a clear purpose and installation plan.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Confirm which specific laptop or desktop is wiped cleanly for this course and verify all personal files have already been copied off its internal disk.",
       },
       {
         id: "media-v4",
@@ -60,7 +65,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "The working disk will not hold the only recovery copy.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Prepare two independent external storage locations (such as two physically separate USB flash drives) and keep your everyday files off them.",
       },
       {
         id: "prepare-v4",
@@ -70,7 +75,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "You are ready to install a minimal operating system on the intended computer.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Record your target disk's exact capacity and hardware model name now so the Debian installer cannot accidentally target an attached external drive.",
       },
     ],
     chapter: "Prepare Debian and Core",
@@ -172,7 +177,7 @@ export const part2Lessons: PlayerLesson[] = [
         title: "Install only the tools the next task needs",
         instructions: [
           "Install GnuPG, curl, Git and certificate support for release verification. Install KeePassXC from Debian’s authenticated repositories too: it is the default passphrase generator in this course.",
-          "On Debian 13 Stable (trixie), use keepassxc-minimal, reviewed here at 2.7.10+dfsg1-1. It includes the generator without browser-integration and other optional plugins. Use maintained Debian updates; if the version changes, compare the generator settings with the versioned lesson before relying on its exact word-count calculation.",
+          "On Debian 13 Stable (trixie), use keepassxc-minimal, reviewed here at 2.7.10+dfsg1-1. (Track A users on Vault v0.9.0 get the upstream-signed KeePassXC 2.8.0 AppImage pre-installed with the identical 7,772-word eff_large.wordlist.) Use maintained Debian updates; if the version changes, compare the generator settings with the versioned lesson before relying on its exact word-count calculation.",
         ],
         expectedResult: "You can explain why each added package is installed.",
         command:
@@ -194,6 +199,15 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Prepare Debian and Core",
     optional: false,
     sourceReviewed: "2026-09-14",
+    callouts: [
+      {
+        kind: "verify",
+        title: "Track A (Pre-Built Vault & Node ISOs) vs. Track B (Stock Debian DIY)",
+        body: "Track A lets you download and PGP-verify the ready-to-boot Debian Vault & Node images instead of partitioning and configuring stock Debian packages by hand. Toggle the setup mode above (or visit Debian Images) if you want the pre-built path.",
+        url: "/bitcoin-core/debian-images/",
+        ctaLabel: "Download Vault & Node ISOs (Track A)",
+      },
+    ],
     takeaway:
       "The Debian installer, operating system and installed tools are part of the trust boundary. Prepare and verify them before creating secrets.",
   },
@@ -209,12 +223,12 @@ export const part2Lessons: PlayerLesson[] = [
     estimatedTime: "20–40 min active + downloads",
     status: "published",
     verification: "source-reviewed",
-    referenceVersion: "Bitcoin Core 31.1 · Debian Stable",
+    referenceVersion: "Bitcoin Core 31.1 & 32.1 · Debian Stable",
     reviewNote:
-      "v4.1 wording, sequence and source review on 2026-09-14. Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
+      "v4.6 wording, sequence and source review (verified against Core 31.1 and 32.1 release verification steps). Earlier hands-on evidence is listed separately. This review does not certify a physical Debian installation or funded Signet exercise.",
     explanation: [
       "A download check has two parts. A checksum is a short fingerprint calculated from a file's contents; it helps detect whether the file changed. A digital signature connects the published checksum list to a signing key. You must also establish whose key it is, otherwise an attacker could supply their own file, checksum and signature.",
-      "Before you run Core, the steps in this lesson walk you through preparing the tools, checking the file and identifying several release signers. They explain the messages you should expect. These checks do not prove that the program has no bugs or that your computer is free of malicious software.",
+      "This procedure applies identically to both Bitcoin Core 31.1 and Core 32.1 (matching filenames and versions). Before you run Core, the steps in this lesson walk you through preparing the tools, checking the file and identifying several release signers. They explain the messages you should expect. These checks do not prove that the program has no bugs or that your computer is free of malicious software.",
     ],
     concepts: [
       "SHA256 is a hash function. Its checksum is a compact digest of a file's bytes. Matching the archive to SHA256SUMS detects changed bytes, but an attacker could replace both unless you authenticate the list.",
@@ -268,7 +282,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "command -v curl git gpg sha256sum tar",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "tools-install",
@@ -284,7 +298,7 @@ export const part2Lessons: PlayerLesson[] = [
           "sudo apt update\nsudo apt install ca-certificates curl git gnupg coreutils tar",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "platform",
@@ -297,7 +311,7 @@ export const part2Lessons: PlayerLesson[] = [
           "All three files belong to release 31.1 and the archive matches your operating system and processor.",
         help: "Debian calls this processor architecture amd64; the Core archive calls it x86_64. For Windows, macOS or another processor, use the matching official verification instructions. The Linux commands here do not apply unchanged.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "folder",
@@ -312,7 +326,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "pwd\nls",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "hash",
@@ -326,7 +340,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "sha256sum --ignore-missing --check SHA256SUMS",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "builder-repo",
@@ -341,7 +355,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "git clone https://github.com/bitcoin-core/guix.sigs",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "builder-import",
@@ -356,7 +370,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "gpg --import guix.sigs/builder-keys/*",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "fingerprints",
@@ -371,7 +385,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "gpg --fingerprint",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "signature",
@@ -386,7 +400,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "gpg --verify SHA256SUMS.asc SHA256SUMS",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "extract",
@@ -400,7 +414,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "./bitcoin-qt -version",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          BINARY_SIGNATURE_WARNING,
       },
     ],
     prerequisites: ["debian-setup"],
@@ -427,7 +441,7 @@ export const part2Lessons: PlayerLesson[] = [
     verification: "source-reviewed",
     referenceVersion: "BIP 325 / Bitcoin Core 31.1",
     explanation: [
-      "Linux customization was our computer sandbox. Signet/Regtest is our Bitcoin sandbox. Signet is a separate network for practicing with Bitcoin software. Its test coins are not intended to have monetary value. You can receive them, send them, make mistakes and repeat the exercise without putting your savings at risk. Mainnet is the real Bitcoin network, where payments transfer bitcoin that has monetary value.",
+      "Linux customization was the computer sandbox. Signet/Regtest is the Bitcoin sandbox. Signet is a separate network for practicing with Bitcoin software. Its test coins are not intended to have monetary value. You can receive them, send them, make mistakes and repeat the exercise without putting your savings at risk. Mainnet is the real Bitcoin network, where payments transfer bitcoin that has monetary value.",
       "You will receive test coins, send a small amount, save a wallet backup and restore the wallet from that file. Then you will send again using the restored wallet. That final payment checks whether the backup restores your ability to spend. Simply copying the file does not establish that.",
     ],
     checklist: [
@@ -482,7 +496,7 @@ export const part2Lessons: PlayerLesson[] = [
     referenceVersion: "BIP 325 / Bitcoin Core 31.1",
     explanation: [
       "Mainnet and Signet keep separate transaction histories. A Signet payment does not move real mainnet bitcoin. Core chooses which network to use when it starts. In this course, adding -signet to the launch command selects the practice network.",
-      "Core's console is a panel inside the application where you can enter text commands. The command getblockchaininfo reports the selected network in a field named chain. The value signet means our practice network; main means real Bitcoin. Check that value instead of guessing from a wallet name or an address. Addresses on some other test networks look like Signet addresses.",
+      "Core's console is a panel inside the application where you can enter text commands. The command getblockchaininfo reports the selected network in a field named chain. The value signet means the practice network; main means real Bitcoin. Check that value instead of guessing from a wallet name or an address. Addresses on some other test networks look like Signet addresses.",
     ],
     concepts: [
       "Signet and mainnet have separate transaction histories and data folders.",
@@ -547,7 +561,7 @@ export const part2Lessons: PlayerLesson[] = [
       },
     ],
     reviewNote:
-      "The standard Core 31.1 instructions were source-reviewed on 2026-09-14. On the prepared-image path, Vault v0.9.0 ran on public Signet with networking disabled. Node v0.1.0-rc.4 reported Signet, seven outbound peers, and a current chain tip.",
+      "The standard Core 31.1 & 32.1 instructions were source-reviewed. On the prepared-image path, Vault v0.9.0 ran on public Signet with networking disabled. Node (pictured on RC4; current download is v0.1.0-rc.5) reported Signet, seven outbound peers, and a current chain tip.",
     origin: "First-principles curriculum v4",
     guidedSteps: [
       {
@@ -663,7 +677,7 @@ export const part2Lessons: PlayerLesson[] = [
     verification: "source-reviewed",
     referenceVersion: "Bitcoin Core 31.1",
     explanation: [
-      "A wallet name is a local label, not a Bitcoin address. We use signet-training-wallet so you can recognize this practice wallet in Core's wallet selector. Never reuse its keys or password for real savings.",
+      "A wallet name is a local label, not a Bitcoin address. You use signet-training-wallet so you can recognize this practice wallet in Core's wallet selector. Never reuse its keys or password for real savings.",
       "Core can create different kinds of wallet. For this exercise, it must contain private keys so that it can sign a test payment. After the passphrase lessons, you will encrypt those keys and make a fresh backup before receiving test coins.",
     ],
     sources: [
@@ -699,7 +713,7 @@ export const part2Lessons: PlayerLesson[] = [
         expectedResult: "The selected wallet is signet-training-wallet.",
         help: "If the name already exists, return to that training wallet or use a fresh test data directory; never overwrite another wallet.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "receive-gui-v4",
@@ -746,11 +760,11 @@ export const part2Lessons: PlayerLesson[] = [
     explanation: [
       "If a list contains N different words, one equally likely selection has N possibilities. Choosing another word independently multiplies that count by N again. Word order matters, and a repeated word is a valid random result.",
       "A bit represents a doubling of the possibilities. The expression log2(N) counts how many doublings produce N. For n independent, equally likely choices, entropy is n × log2(N) bits. This describes the selection process; a sentence you invent does not become random because it contains the same number of words.",
-      "The bundled large list in the reviewed Debian KeePassXC package contains 7,772 distinct lowercase words. The calculator defaults to that actual count: one word gives about 12.92 bits, five 64.62, six 77.54 and eight 103.39. A fixed space between words adds no extra entropy.",
+      "The bundled large list in the reviewed Debian KeePassXC package (keepassxc-minimal 2.7.10+dfsg1-1 on stock Debian 13, and identical in KeePassXC 2.8.0 AppImage bundled inside Vault v0.9.0) contains 7,772 distinct lowercase words. The calculator defaults to that actual count: one word gives about 12.92 bits, five 64.62, six 77.54 and eight 103.39. A fixed space between words adds no extra entropy.",
       "Six independently generated KeePassXC words are the course recommendation: about 77.54 bits of selection entropy, with fewer words to memorize, type and recover. Choose eight if you are comfortable memorizing two more words: about 103.39 bits and a larger margin against offline guessing. This is a practical recommendation, not a cryptographic minimum or a guarantee for every future attacker.",
       "Going from six to eight independent words adds about 25.85 bits and multiplies the search space by 7,772² = 60,403,984, about 60.4 million. At the same guess rate, an exhaustive search and its average cost grow by that factor. The advantage of six is the shorter phrase; the advantage of eight is extra guessing resistance for two more words. Neither protects against malware, disclosure or a lost recovery record. Keep a separately protected backup even if you memorize the phrase.",
       "A Core passphrase protects private key material in an encrypted file. BIP39 words encode a root recovery secret. Their roles differ; neither a word count nor a readable format tells you whether the generating process was sound.",
-      "Our default generator is KeePassXC on the clean dedicated Debian computer. It requests secure random bytes from Linux and uses them to select words. Linux gathers unpredictable input from device activity and other sources, mixes it into protected internal state and uses cryptography to produce bytes. A CSPRNG is a cryptographically secure pseudorandom number generator: its calculations are deterministic, but an attacker without its secret internal state should not be able to predict the output when it is properly initialized.",
+      "The default generator here is KeePassXC on the clean dedicated Debian computer. It requests secure random bytes from Linux and uses them to select words. Linux gathers unpredictable input from device activity and other sources, mixes it into protected internal state and uses cryptography to produce bytes. A CSPRNG is a cryptographically secure pseudorandom number generator: its calculations are deterministic, but an attacker without its secret internal state should not be able to predict the output when it is properly initialized.",
       "Core itself depends on secure computer-generated randomness to create wallet keys. Using KeePassXC on this same prepared foundation is consistent with that trust. Use its verified bundled list and keep every generated word in order, including repetitions. The slider below translates word count into entropy, estimated guessing time and cost. Open its settings to change the GPU count or see the calculation before generating a phrase.",
     ],
     prerequisites: ["signet-first-wallet"],
@@ -850,15 +864,15 @@ export const part2Lessons: PlayerLesson[] = [
     status: "published",
     verification: "source-reviewed",
     referenceVersion:
-      "KeePassXC 2.7.10+dfsg1-1 · Debian 13 Stable amd64 · Botan 2.19.5+dfsg-4",
+      "KeePassXC 2.7.10+dfsg1-1 (Debian 13) / KeePassXC 2.8.0 AppImage (Vault v0.9.0) · Botan 2.19.5+dfsg-4",
     contentUpdated: "2026-10-14",
     estimatedTime: "20–40 min active",
     kind: "practice",
     explanation: [
       "Use KeePassXC on the clean dedicated Debian environment. The computer is not inventing a clever password: the application requests secure random bytes from the operating system and uses them to select words. For this stage, generate a disposable Signet passphrase. The same method will later run on the prepared offline signer before any real wallet is created.",
       "Linux gathers unpredictable input from device activity and other sources, mixes it into protected internal state and uses cryptography to produce random bytes. A CSPRNG is a cryptographically secure pseudorandom number generator. Its calculations are deterministic, but an attacker without its secret internal state should not be able to predict the output. The relevant question is whether the source is properly initialized and the implementation is sound, not whether a human or a machine performed the procedure.",
-      "Bitcoin Core already relies on secure computer-generated randomness to create wallet keys. Our clean Linux and generic-hardware foundation therefore needs a trustworthy random source in either case. Use KeePassXC to turn that source into independent random word selections.",
-      "The reviewed Debian package includes eff_large.wordlist with 7,772 distinct words. Use it directly; no custom wordlist import is needed. Six independent choices give about 77.54 bits, and eight give about 103.39 bits.",
+      "Bitcoin Core already relies on secure computer-generated randomness to create wallet keys. This clean Linux and generic-hardware foundation therefore needs a trustworthy random source in either case. Use KeePassXC to turn that source into independent random word selections.",
+      "The reviewed Debian package (keepassxc-minimal 2.7.10+dfsg1-1) includes eff_large.wordlist with 7,772 distinct words—and Vault v0.9.0 bundles the upstream-signed KeePassXC 2.8.0 AppImage with the exact same 7,772-word list. Use it directly; no custom wordlist import is needed. Six independent choices give about 77.54 bits, and eight give about 103.39 bits.",
       "Start with six words. If memorizing two additional words is comfortable for you, choose eight for a larger guessing margin. Keep a separate recovery record in either case; memorization is an additional way to access the credential, not the only backup.",
     ],
     prerequisites: ["brute-force-economics"],
@@ -1016,7 +1030,7 @@ export const part2Lessons: PlayerLesson[] = [
           "Core confirms encryption and the wallet displays its encrypted state.",
         help: "A forgotten password cannot be reset. If already encrypted, use the known test password; do not guess or change another wallet.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "backup",
@@ -1029,7 +1043,7 @@ export const part2Lessons: PlayerLesson[] = [
           "Core reports no backup error and the new file exists at the recorded location.",
         help: "Create the destination folder and check write access if saving fails. Copying the live wallet.dat by hand is not the backup procedure.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "record",
@@ -1042,7 +1056,7 @@ export const part2Lessons: PlayerLesson[] = [
           "You can locate the new backup and its password independently.",
         help: "A copy made before encryption does not cover the new keys. A copy on the same USB is not protection against losing that USB.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["generate-passphrase"],
@@ -1111,7 +1125,7 @@ export const part2Lessons: PlayerLesson[] = [
           "A faucet transaction appears in Core for your recorded address.",
         help: "Faucets may be unavailable or rate-limited. Wait or use another faucet for the same default Signet; do not switch networks to make an address work.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "confirmed",
@@ -1124,7 +1138,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The received amount has at least one confirmation and Core reports that this wallet can spend it.",
         help: "An unconfirmed receipt is different from a missing receipt. Check chain, synchronization and the exact address before requesting again.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "send",
@@ -1137,7 +1151,7 @@ export const part2Lessons: PlayerLesson[] = [
           "Core reports a transaction ID; the transaction pays the second address you recorded.",
         help: "If fee estimation is unavailable, wait for more network data or use a deliberately chosen Signet-only custom fee. Do not press Send without understanding the displayed total.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "change",
@@ -1150,7 +1164,7 @@ export const part2Lessons: PlayerLesson[] = [
           "You can identify the recipient, any change, the fee and a confirmation.",
         help: "Change is not another payment to a stranger. Use the wallet's ownership information rather than recognizing an address by sight.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["signet-encrypt-new-backup"],
@@ -1252,7 +1266,7 @@ export const part2Lessons: PlayerLesson[] = [
     verification: "source-reviewed",
     referenceVersion: "Bitcoin Core 31.1",
     explanation: [
-      "Restoring means asking Core to create a usable wallet from your saved backup file. We give the restored copy a different name and keep the original closed. Nothing needs to be deleted for this exercise.",
+      "Restoring means asking Core to create a usable wallet from your saved backup file. Give the restored copy a different name and keep the original closed. Nothing needs to be deleted for this exercise.",
       "Core may scan stored blocks to find payments belonging to the restored wallet. This is a rescan. Compare the address and transaction you recorded in the receive/send exercise. The following send-again lesson will prove that the restored keys and recorded passphrase can authorize a new payment.",
     ],
     sources: [
@@ -1283,7 +1297,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The original test wallet is closed and you can locate the post-encryption backup independently.",
         help: "Do not move a directory whose identity you cannot prove. Never touch another wallet or the blockchain folders.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "restore",
@@ -1297,7 +1311,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The intended restored wallet recognizes the recorded address and displays its encryption state.",
         help: "If the name exists, use a fresh test data directory rather than overwrite it. If pruned blocks are missing, recover against a node with the required history or download and validate that history again.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "compare",
@@ -1310,7 +1324,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The restored wallet recognizes the recorded transaction and the amounts that should still be available to spend.",
         help: "Compare an address you recorded earlier, not just the next address each wallet generates. The wallets may be at different positions in their address sequences. A visible balance alone does not prove that you can sign.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["coin-control-fees"],
@@ -1375,7 +1389,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The sending wallet is the restored wallet and you have a fresh destination you own.",
         help: "If the original wallet is selected, stop; a signature from it would not demonstrate recovery.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "spend",
@@ -1388,7 +1402,7 @@ export const part2Lessons: PlayerLesson[] = [
           "A transaction signed by the restored wallet is confirmed. The original wallet was not needed.",
         help: "A wrong password, missing key or failed transaction means the recovery exercise is unfinished. Return to the backup and selected wallet before trying again.",
         warning:
-          "Use Signet test coins only. Never reuse these keys or passwords for mainnet.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["signet-restore"],
@@ -1538,9 +1552,9 @@ export const part2Lessons: PlayerLesson[] = [
     guidedSteps: [
       {
         id: "ten-v4",
-        title: "Create ten named test wallets",
+        title: "Create 3 to 5 named test wallets",
         instructions: [
-          "Create PRACTICE-01 through PRACTICE-10 using File → Create Wallet. Open each, produce one receiving address and record the mapping from name to address. Close and reopen several in a different order.",
+          "Create 3 to 5 named test wallets (PRACTICE-01 through PRACTICE-05) using File → Create Wallet. Open each, produce one receiving address and record the mapping from name to address. Close and reopen several in a different order.",
         ],
         expectedResult:
           "You can select the intended wallet and identify its recorded address without guessing.",
@@ -1600,7 +1614,7 @@ export const part2Lessons: PlayerLesson[] = [
     referenceVersion: "Bitcoin Core 31.1",
     explanation: [
       "You should now have created a test wallet, encrypted it, saved a backup, received and sent test coins, restored the backup and sent again from the restored wallet. If a step did not work, return to it before continuing.",
-      "The checkboxes on this website record what you say you completed. They cannot inspect Core, your wallet or your transactions. Completion requires published, source-reviewed content and your own recorded results. Practical testing by the author is listed separately in each lesson’s review details.",
+      "The checkboxes on this website record what you say you completed. They cannot inspect Core, your wallet or your transactions. Completion requires published, source-reviewed content and your own recorded results. My own practical testing is listed separately in each lesson’s review details.",
     ],
     checklist: [
       "I restored the post-encryption backup while the original wallet stayed closed.",
@@ -1670,7 +1684,7 @@ export const part2Lessons: PlayerLesson[] = [
     summary:
       "Distinguish the wallet file from the much larger public blockchain data.",
     status: "published",
-    what: "We learn how to locate the wallet directory and document what the built-in backup includes in the Bitcoin Core version we use.",
+    what: "Learn how to locate the wallet directory and document what the built-in backup includes in this Bitcoin Core version.",
     why: "Base recovery on a backup procedure you have tested, rather than assuming a familiar filename is all you need.",
     risk: "Manually copying an active database or moving files at random can produce an unusable copy. Use the built-in backup process and test the restore.",
     sources: [
@@ -2039,6 +2053,17 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Prove backup and recovery",
     optional: false,
     sourceReviewed: "2026-09-14",
+    callouts: [
+      {
+        kind: "verify",
+        title: "Before scaling up: stress-test your setup or review it 1-on-1",
+        body: "Test your single-wallet assumptions inside the zero-server Custody Red-Team Audit. Before provisioning your second machine and moving serious funds, you can also book a 75-Min Custody Diagnostic (settled in BTC Value-for-Value) to review UTXO layout and backup strategy privately.",
+        url: "/bitcoin-core/red-team/",
+        ctaLabel: "Run Custody Red-Team Audit",
+        secondaryUrl: "/work-with-me/#diagnostic",
+        secondaryLabel: "Book 75-Min Custody Diagnostic",
+      },
+    ],
     scenarioDrill: {
       id: "drill-unwrapped-cloud-backup",
       prompt:
@@ -2078,7 +2103,7 @@ export const part2Lessons: PlayerLesson[] = [
     verification: "source-reviewed",
     referenceVersion: "Bitcoin Core 31.1",
     explanation: [
-      "You already know how a Core wallet receives, signs, encrypts and recovers. We are now separating two jobs, using the same Debian and Bitcoin Core foundation. Complete the one-wallet mastery checkpoint before building this stage.",
+      "You already know how a Core wallet receives, signs, encrypts and recovers. Here you separate those two jobs, using the same Debian and Bitcoin Core foundation. Complete the one-wallet mastery checkpoint before building this stage.",
       "The online computer verifies blockchain history, keeps the current wallet view, constructs transactions and broadcasts completed payments. The offline computer holds the private signing keys and approves the proposed transactions. A private key is the secret that authorizes spending; it does not need to be online to do that job.",
       "Prepare a second dedicated generic Debian computer as the signer. Its wallet uses the same creation, encryption and backup operations you practiced. The online wallet will be watch-only: it has the public information needed to recognize payments, but cannot sign them. Later lessons introduce public descriptors and PSBT files one at a time.",
       "Create fresh practice keys after disconnecting the signer. Do not turn the previous online practice wallet into a savings wallet by moving its file offline: that cannot undo earlier exposure. Signet material stays disposable throughout.",
@@ -2199,7 +2224,7 @@ export const part2Lessons: PlayerLesson[] = [
     summary:
       "Recognize which wallets can observe payments and which can approve spending.",
     status: "published",
-    what: "We only give each component the information and powers it needs.",
+    what: "Give each component only the information and powers it needs.",
     why: "This separation limits the consequences of compromising a single device and makes the procedure easier to audit.",
     risk: "A watch-only wallet cannot sign, but its extended public keys and address descriptions can reveal wallet history and future addresses. Treat these as private financial information.",
     checklist: [
@@ -2230,7 +2255,7 @@ export const part2Lessons: PlayerLesson[] = [
     referenceVersion: "Bitcoin Core 31.1",
     explanation: [
       "A hot wallet holds signing keys on a network-connected computer. A watch-only wallet has public information for recognizing addresses and transactions but no private keys to sign a spend. An offline signing wallet holds the private keys on a disconnected computer and approves a payment prepared elsewhere.",
-      "In our two-computer setup, the online wallet is watch-only and the offline wallet signs. Public descriptors let both wallets recognize the same addresses; PSBT files carry proposed and signed payments. Watch-only does not mean public: its addresses and history can reveal financial information even though it cannot spend.",
+      "In this two-computer setup, the online wallet is watch-only and the offline wallet signs. Public descriptors let both wallets recognize the same addresses; PSBT files carry proposed and signed payments. Watch-only does not mean public: its addresses and history can reveal financial information even though it cannot spend.",
     ],
     origin: "Moved from legacy module 2",
     optional: false,
@@ -2565,13 +2590,13 @@ export const part2Lessons: PlayerLesson[] = [
     risk: "Exporting private descriptors would cross the very boundary this setup is meant to create.",
     status: "published",
     verification: "source-reviewed",
-    referenceVersion: "Bitcoin Core 31.1",
-    contentUpdated: "2026-09-14",
+    referenceVersion: "Bitcoin Core 31.1 & 32.1",
+    contentUpdated: "2026-12-17",
     estimatedTime: "20–40 min active",
     kind: "practice",
     explanation: [
       "A descriptor is a precise description of how wallet addresses and spending conditions are constructed. A public descriptor can contain extended public keys that describe many addresses. It reveals wallet activity but does not itself give spending authority.",
-      "The standard Core 31.1 path transfers public descriptors through the selected wallet’s console. On the prepared images with Core 32.1, File → Export watch-only wallet packages the public wallet for File → Restore Wallet on Node. Both routes finish by checking the online wallet’s capabilities and verifying a receiving address on the signer.",
+      "Compatible with both Bitcoin Core 31.1 and 32.1. The console workflow transfers public descriptors via listdescriptors and importdescriptors. On Bitcoin Core 32.1 (including the prepared Vault & Node images), Core also provides direct GUI pairing via File → Export watch-only wallet and File → Restore Wallet on Node. Both routes finish by checking the online wallet’s capabilities and verifying a receiving address on the signer.",
     ],
     prerequisites: ["offline-device"],
     sources: [
@@ -2916,6 +2941,15 @@ export const part2Lessons: PlayerLesson[] = [
     why: "A written recovery map lets a calmer future version of you—or your family—rebuild the exact setup without guessing software versions or artifact locations.",
     risk: "Mixing passphrases or decrypted backups into your written guide turns an inheritance map into a single point of theft.",
     widget: "runbook",
+    callouts: [
+      {
+        kind: "important",
+        title: "Need hands-on certainty for spouse or heir recovery?",
+        body: "Private 1-on-1 Sovereign Vault Implementation walks through Session 3 together: a live clean-hardware disaster recovery drill and a clear, plain-English Spouse / Heir Recovery Runbook tailored to your family—with zero keys shared.",
+        url: "/work-with-me/#private-vault",
+        ctaLabel: "Explore 1-on-1 Vault & Heir Implementation",
+      },
+    ],
     takeaway:
       "Recovery instructions explain which artifacts, software and people are needed without collecting the spending secrets in one document.",
     sources: [
@@ -2964,6 +2998,15 @@ export const part2Lessons: PlayerLesson[] = [
     chapter: "Recover without the originals",
     optional: false,
     sourceReviewed: "2026-09-14",
+    callouts: [
+      {
+        kind: "verify",
+        title: "Practice clean-hardware recovery 1-on-1 before moving savings",
+        body: "Most self-custody failures happen at recovery time—not wallet creation. If you want an operator beside you to verify your clean-hardware replacement restore, air-gapped spend, and Spouse / Heir Runbook live, explore Private 1-on-1 Implementation.",
+        url: "/work-with-me/#private-vault",
+        ctaLabel: "Book Private Implementation Fit Call",
+      },
+    ],
     scenarioDrill: {
       id: "drill-same-machine-recovery",
       prompt:
@@ -3037,7 +3080,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "You can explain whether the current architecture still fits.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Write down concrete changes since your last review—new custody participants, relocation, lost device, or balance change—before deciding whether the current single-sig plan needs adjustment.",
       },
       {
         id: "strength-review-v4",
@@ -3049,7 +3092,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "The phrase retains a generous margin without relying on a precise attack-price estimate.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Verify which passphrase opens the outermost GPG layer versus Core's wallet unlock prompt, and confirm both match your independent offline records.",
       },
       {
         id: "media-review-v4",
@@ -3060,7 +3103,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "A current encrypted copy restores through every layer, and all separately recovered passphrase records work.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "If a USB drive fails to mount or GPG returns decryption/MDC integrity errors, stop relying on that copy immediately and replace it from your healthy secondary medium.",
       },
       {
         id: "software-review-v4",
@@ -3070,7 +3113,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "You know which software versions recovery requires and have tested the update path before relying on it.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Keep previous verified release archives or ISOs documented cleanly so an unexpected upgrade regression never leaves you unable to restore existing backups.",
       },
       {
         id: "write-review-v4",
@@ -3080,7 +3123,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "Your recovery instructions reflect demonstrated current practice.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Note the exact ISO or Core versions, date, and which physical medium passed the restore test without adding any passphrase or key material to the log.",
       },
     ],
     chapter: "Maintain the setup",
@@ -3128,7 +3171,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "Another person can locate the necessary materials, distinguish public information from secrets and demonstrate a test recovery.",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Watch silently where the test person pauses or asks you a verbal question—every unspoken assumption you answer aloud belongs written directly inside the Recovery Runbook before the drill ends.",
       },
     ],
     chapter: "Maintain the setup",
@@ -3463,7 +3506,7 @@ export const part2Lessons: PlayerLesson[] = [
     callouts: [
       {
         kind: "verify",
-        title: "The result we're looking for",
+        title: "What you are verifying",
         body: "I can repeat the same process and I know why every step exists.",
       },
     ],
@@ -3771,9 +3814,20 @@ export const part2Lessons: PlayerLesson[] = [
         url: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/managing-wallets.md",
       },
     ],
-    reviewNote: "Reviewed against Core 31.1 PSBT and coin-control principles on 2026-12-07.",
+    reviewNote: "Reviewed against Core 31.1 & 32.1 PSBT and coin-control principles.",
     origin: "Wave 2 curriculum migration track",
     sourceReviewed: "2026-12-07",
+    callouts: [
+      {
+        kind: "verify",
+        title: "Migrating complex UTXO clusters off Coldcard, Ledger, Trezor, or multisig?",
+        body: "Avoid accidental coin merges, fee miscalculations, or fragile seed migrations. Review your migration plan in a 75-Min Custody Diagnostic, or execute your clean-hardware Sovereign Vault transition together with me 1-on-1.",
+        url: "/work-with-me/#private-vault",
+        ctaLabel: "Private 1-on-1 Vault Implementation",
+        secondaryUrl: "/work-with-me/#diagnostic",
+        secondaryLabel: "Book 75-Min Custody Diagnostic",
+      },
+    ],
     takeaway:
       "Prove recovery with a canary round-trip first, then sweep legacy UTXOs in separated, labeled waves so migration preserves both security and privacy.",
   },
@@ -3816,6 +3870,17 @@ export const part2Lessons: PlayerLesson[] = [
     reviewNote: "Editorial and operational decommissioning review on 2026-12-07.",
     origin: "Wave 2 curriculum migration track",
     sourceReviewed: "2026-12-07",
+    callouts: [
+      {
+        kind: "important",
+        title: "Want guided UTXO consolidation & hardware-wallet exit sign-off?",
+        body: "If you are retiring legacy hardware wallets or third-party multisig coordinators and want a second pair of engineering eyes on your migration and heir runbook, start with a 75-Min Custody Diagnostic or Private Vault Implementation.",
+        url: "/work-with-me/#diagnostic",
+        ctaLabel: "Book 75-Min Custody Diagnostic",
+        secondaryUrl: "/work-with-me/#private-vault",
+        secondaryLabel: "Explore 1-on-1 Implementation",
+      },
+    ],
     takeaway:
       "Rotate external deposit addresses, quarantine retired seeds briefly against stray sends, then wipe old hardware and clear them out of your inheritance path.",
   },
@@ -3938,7 +4003,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "The source is stopped, the network is known and the destination directory is empty.",
-        help: "Confirm the network-specific directory and that the source was shut down. Keep xor.dat with the copied blocks. A partial or damaged archive may require downloading missing data; it is not fixed by copying chainstate.",
+        help: "Make sure Core has completely exited (`ps aux | grep bitcoin` shows nothing) before copying any files—and verify the source node was not pruned if you plan to rebuild full validation state.",
       },
       {
         id: "copy-blocks-v4",
@@ -3949,7 +4014,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "The destination contains the original block bytes and required xor.dat, while configuration and wallet state are deliberately separate.",
-        help: "Confirm the network-specific directory and that the source was shut down. Keep xor.dat with the copied blocks. A partial or damaged archive may require downloading missing data; it is not fixed by copying chainstate.",
+        help: "If the new node refuses to read copied blk*.dat files, confirm xor.dat was copied inside the blocks directory from the exact same source directory.",
       },
       {
         id: "rebuild-v4",
@@ -3963,7 +4028,7 @@ export const part2Lessons: PlayerLesson[] = [
         command:
           "./bitcoin-qt -signet -datadir=/absolute/path/to/fresh-practice-node -reindex -assumevalid=0",
         commandContext: "Debian terminal · verified Core bin directory",
-        help: "Confirm the network-specific directory and that the source was shut down. Keep xor.dat with the copied blocks. A partial or damaged archive may require downloading missing data; it is not fixed by copying chainstate.",
+        help: "Reindexing an unpruned archive writes a fresh chainstate index from disk—check free SSD space and inspect debug.log in the target datadir if progress stalls.",
       },
       {
         id: "check-migration-v4",
@@ -3974,7 +4039,7 @@ export const part2Lessons: PlayerLesson[] = [
         ],
         expectedResult:
           "The replacement node is synchronized and its separately recovered wallet, if needed, is handled through the wallet-recovery procedure.",
-        help: "Confirm the network-specific directory and that the source was shut down. Keep xor.dat with the copied blocks. A partial or damaged archive may require downloading missing data; it is not fixed by copying chainstate.",
+        help: "Verify the restored node matches the chain tip via `getblockchaininfo` before closing out, and remember to launch normally without `-reindex` on future boots.",
       },
     ],
     optional: true,

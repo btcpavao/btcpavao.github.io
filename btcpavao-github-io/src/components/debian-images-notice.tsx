@@ -11,7 +11,7 @@ export function DebianImagesNotice({ compact = false }: { compact?: boolean }) {
         <p className="debian-images-eyebrow">Available now · Vault and Node</p>
         <h2>Dedicated Debian GNU/Linux images for Bitcoin Core.</h2>
         <p>
-          Both images are optimised for Bitcoin Core. Each gives a dedicated computer a
+          Both images are optimized for Bitcoin Core. Each gives a dedicated computer a
           minimal environment with just the tools it needs. The Vault and Node tools
           and build recipes are fully open source.
         </p>
@@ -29,10 +29,10 @@ export function DebianImagesNotice({ compact = false }: { compact?: boolean }) {
           Vault {vaultBuild.tag} publishes source archives, SHA-256 checksums, and a signed
           OpenPGP manifest.{" "}
           {nodeBuild.signatureStatus === "pending"
-            ? `Node ${nodeBuild.tag} currently publishes its source archive and SHA-256 checksum list, with the OpenPGP .asc signature pending.`
+            ? `Node ${nodeBuild.tag} (Release Candidate) currently publishes its source archive, provenance records, and SHA-256 checksum manifest, with the detached OpenPGP .asc signature issued upon final v0.1.0 promotion.`
             : `Node ${nodeBuild.tag} publishes source archives and signed checksums.`}{" "}
-          Before writing your USB, verify every signed checksum manifest with Pavao’s confirmed
-          key, compare your ISO with its SHA-256 entry, and read the full verification status.
+          Before writing your USB, verify every signed checksum manifest with my confirmed
+          signing key, compare your ISO with its SHA-256 entry, and read the full verification status.
           Installing the online Node erases the selected disk. Start with a
           disposable wallet and prove a backup and restore before relying on it.
         </p>

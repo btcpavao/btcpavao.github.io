@@ -67,7 +67,7 @@ export function VaultFirstRun({ vaultIso }: { vaultIso: string }) {
       <ol className="first-run-steps" role="list">
         <li>
           <h3><span aria-hidden="true">1</span> Verify your copy of Vault</h3>
-          <p><a href={vaultIso}>Download the Vault ISO</a> and check it against Pavao’s signed list before writing it to USB.</p>
+          <p><a href={vaultIso}>Download the Vault ISO</a> and check it against my signed list before writing it to USB.</p>
           <SignedDownloadCheck product="Vault" />
         </li>
         <li id="prepare-usb">
@@ -77,7 +77,7 @@ export function VaultFirstRun({ vaultIso }: { vaultIso: string }) {
               <EtcherUsbSteps />
               <p><strong>On Debian 13,</strong> right-click the verified ISO and choose <strong>Open With → Disk Image Writer</strong> in <a href="https://apps.gnome.org/DiskUtility/">GNOME Disks</a>. Under <strong>Destination</strong>, match the USB stick by model and capacity. Choose <strong>Start Restoring…</strong> and confirm with <strong>Restore</strong>. Safely eject the stick when writing finishes.</p>
               <p>If you verified in a virtual machine, write the same verified file from a system with access to your USB stick.</p>
-              <AskAboutStep href="#ask-usb" label="Ask Pavao about the USB" />
+              <AskAboutStep href="#ask-usb" label="Ask me about the USB" />
           </div>
           <PhoneGuide />
         </li>
@@ -88,7 +88,7 @@ export function VaultFirstRun({ vaultIso }: { vaultIso: string }) {
               <p>Shut down the spare computer, unplug its network cable and leave Wi-Fi off. Insert the prepared USB. Power on, open the computer’s one-time boot menu and select the USB stick. The key for that menu depends on the computer.</p>
               <p>In the Vault menu choose <strong>Start Bitcoin Core Vault (Live RAM)</strong>. This runs the system from the USB without installing it on the internal drive.</p>
               <p>When the desktop appears, look for <strong>Bitcoin Core</strong>. If you see your usual desktop instead, restart and select the USB from the boot menu again.</p>
-              <AskAboutStep href="#ask-boot" label="Ask Pavao about starting Vault" />
+              <AskAboutStep href="#ask-boot" label="Ask me about starting Vault" />
             </div>
             <StepImage shot={captures["vault-boot"]} caption={captures["vault-boot"].caption} />
           </div>
@@ -100,7 +100,7 @@ export function VaultFirstRun({ vaultIso }: { vaultIso: string }) {
               <p>Open <strong>Bitcoin Core</strong> from the Vault desktop and choose <strong>File → Create Wallet…</strong>. Name it <strong>Practice Wallet</strong>. For this disposable exercise, select <strong>Encrypt Wallet</strong> before clicking <strong>Create</strong> and set a fresh practice passphrase.</p>
               <p>Open <strong>Receive</strong>, enter <strong>Practice only - do not fund</strong> in the Label field and click <strong>Create new receiving address</strong>.</p>
               <p>Leave this address unfunded. Record the address and label if you want to test your backup in the next step.</p>
-              <AskAboutStep href="#ask-wallet" label="Ask Pavao about the practice wallet" />
+              <AskAboutStep href="#ask-wallet" label="Ask me about the practice wallet" />
             </div>
             <StepImage shot={captures["vault-address-before"]} caption={captures["vault-address-before"].caption} />
           </div>
@@ -127,7 +127,7 @@ export function VaultFirstRun({ vaultIso }: { vaultIso: string }) {
         <nav className="first-run-links" aria-label="More practice">
           <a href="#node-setup">Set up the online Node</a>
           <a href="#practice-without-funds">See how offline signing works</a>
-          <AskAboutStep href="#ask-feedback" label="Tell Pavao how the Vault trial went" />
+          <AskAboutStep href="#ask-feedback" label="Tell me how the Vault trial went" />
         </nav>
       </div>
     </section>

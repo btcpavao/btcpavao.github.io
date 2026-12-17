@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, ChevronRight, LockKeyhole, Network } from "lucide-react"
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, LockKeyhole, Network } from "lucide-react"
 import { nodeBuild, vaultBuild } from "../iso-releases"
 import { captures } from "../curriculum/practice-captures"
 import "./iso-landing-hero.css"
@@ -10,11 +10,6 @@ const nodeDesktop = captures["node-home"]
 export function IsoLandingHero() {
   return (
     <header className="iso-landing-hero">
-      <nav className="iso-breadcrumb" aria-label="Breadcrumb">
-        <a href="/bitcoin-core/">Bitcoin Core</a>
-        <ChevronRight size={13} aria-hidden="true" />
-        <span aria-current="page">Debian images</span>
-      </nav>
       <div className="iso-landing-hero__grid">
         <div className="iso-landing-hero__copy">
           <h1>Run Bitcoin Core on two ordinary computers.</h1>

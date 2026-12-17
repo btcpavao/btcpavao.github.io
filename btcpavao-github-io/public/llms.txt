@@ -1,14 +1,17 @@
 # BTC Pavao
 
-First-principles Bitcoin Core and Bitcoin Standard education: define the threat model, understand the system, master one wallet and prove recovery. Add complexity only for a named threat.
+Bitcoin Standard Advisor & Sovereign Bitcoin Core Educator. First-principles Bitcoin Core and Bitcoin Standard education: define the threat model, understand the system, master one wallet and prove recovery. Add complexity only for a named threat.
 
 - [Homepage](https://btcpavao.com/)
+- [Work With Me — Private 1-on-1 Sovereign Vault Setup, Diagnostics & Cohort](https://btcpavao.com/work-with-me/)
+- [Media & Technical Demos — The Bitcoin Standard Podcast Episode 341](https://btcpavao.com/media/)
 - [Bitcoin self-custody curriculum — first-principles learning path](https://btcpavao.com/bitcoin-core/self-custody/)
 - [Quick Bitcoin Core practice — disposable hands-on exercise](https://btcpavao.com/bitcoin-core/start-here/)
 - [Wallet setup, backup and recovery guide — focused mechanical reference](https://btcpavao.com/bitcoin-core/wallet-setup-backup-recovery/)
 - [Bitcoin Core research and essays](https://btcpavao.com/bitcoin-core/#essays)
 - [Bitcoin Core Vault and Node downloads and first-time setup](https://btcpavao.com/bitcoin-core/debian-images/)
 - [Review the Vault and Node images, inspect the source and compare rebuilds](https://btcpavao.com/bitcoin-core/debian-images/verification/)
+- [Custody Red-Team & Continuity Blueprint](https://btcpavao.com/bitcoin-core/red-team/)
 - [Three Hardware Wallets That Scream Bitcoin. Twenty Backups That Don't.](https://btcpavao.com/bitcoin-core/three-hardware-wallets-twenty-backups/)
 - [Hardware Wallets Are an Economic Security Failure](https://btcpavao.com/bitcoin-core/hardware-wallets-are-an-economic-security-failure/)
 - [Bitcoin Self-Custody Got Weird. It’s Time to Simplify It.](https://btcpavao.com/bitcoin-core/bitcoin-self-custody-got-weird/)

@@ -206,7 +206,7 @@ export const part3Lessons: PlayerLesson[] = [
   {
     id: "lab-regtest",
     slug: "regtest-and-failure-scenarios",
-    title: "Run the Core 31.1 laboratory",
+    title: "Run the Core 31.1 / 32.1 Regtest laboratory",
     summary: "Start a repeatable chain and inspect the assertions it checks.",
     objective: "Start a repeatable chain and inspect the assertions it checks.",
     what: "Start a repeatable chain and inspect the assertions it checks.",
@@ -214,12 +214,12 @@ export const part3Lessons: PlayerLesson[] = [
     risk: "A passing software test is not evidence that a physical signer is offline.",
     status: "published",
     verification: "source-reviewed",
-    referenceVersion: "Bitcoin Core 31.1",
-    contentUpdated: "2026-09-13",
+    referenceVersion: "Bitcoin Core 31.1 & 32.1",
+    contentUpdated: "2026-12-17",
     estimatedTime: "20–40 min active",
     kind: "practice",
     explanation: [
-      "Download the linked Python script and inspect it locally. Pass the absolute path to the bin directory of your verified Core 31.1 release. The script makes its own temporary folders and selects unused localhost RPC ports.",
+      "Download the linked Python script and inspect it locally. Pass the absolute path to the bin directory of your verified Core 31.1 or Core 32.1 release (tested cleanly against both). The script makes its own temporary folders and selects unused localhost RPC ports.",
       "The script first runs the assertions. With --keep-running it then creates fresh practice PSBTs and leaves the two isolated processes available for the following lessons. It prints the location of session.sh, a small shell helper file containing only these explicit test commands and public test values.",
     ],
     prerequisites: ["single-sig-mastery", "lab-method"],
@@ -946,7 +946,7 @@ export const part3Lessons: PlayerLesson[] = [
         command:
           'online getdescriptorinfo "wsh(or_d(multi(2,$PUB_A,$PUB_B,$PUB_C),and_v(v:pk($RECOVERY_C),older(6))))"\nonline -rpcwallet=recovery-watch listdescriptors',
         commandContext: "System terminal · generated public recovery keys",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "Make sure you loaded `$RECOVERY_C` as a distinct child key from `$PUB_C`; Bitcoin Core rejects descriptors that reuse the same public key in both branches.",
       },
       {
         id: "sign-delayed-v4",
@@ -959,7 +959,7 @@ export const part3Lessons: PlayerLesson[] = [
         command:
           'offline -rpcwallet=restored-policy-signer walletpassphrase PUBLIC-REGTEST-OLD-DO-NOT-USE 60\nRECOVERY_SIGNED=$(offline -rpcwallet=restored-policy-signer walletprocesspsbt "$RECOVERY_PSBT" true ALL true false)\noffline -rpcwallet=restored-policy-signer walletlock\nRECOVERY_PART=$(printf \'%s\' "$RECOVERY_SIGNED" | python3 -c \'import json,sys; print(json.load(sys.stdin)["psbt"])\')\nRECOVERY_FINAL=$(online finalizepsbt "$RECOVERY_PART")\nRECOVERY_HEX=$(printf \'%s\' "$RECOVERY_FINAL" | python3 -c \'import json,sys; d=json.load(sys.stdin); assert d["complete"]; print(d["hex"])\')\nonline testmempoolaccept "[\\"$RECOVERY_HEX\\"]"',
         commandContext: "System terminal · disposable recovery transaction",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "If `finalizepsbt` reports `complete: false`, confirm that `RECOVERY_PSBT` sets the BIP 68 sequence (`0x00000006` / 6) and was signed by `restored-policy-signer` owning the `RECOVERY_C` branch.",
       },
       {
         id: "mature-v4",
@@ -973,7 +973,7 @@ export const part3Lessons: PlayerLesson[] = [
         command:
           'online generatetoaddress 6 "$MINE_ADDRESS"\nonline testmempoolaccept "[\\"$RECOVERY_HEX\\"]"\n# Continue only after allowed is true:\nonline sendrawtransaction "$RECOVERY_HEX"\nonline generatetoaddress 1 "$MINE_ADDRESS"',
         commandContext: "System terminal · local Regtest timing exercise",
-        help: "Stop at this step if the result differs. Recheck the selected network, wallet and files, then review the linked official documentation. Do not mark the result as confirmed until you can explain the difference.",
+        help: "If `testmempoolaccept` already returns `allowed: true` before mining 6 blocks, prior steps mined 6+ blocks after creating the lab output—restart the lab script for a fresh un-aged output to see `non-BIP68-final`.",
       },
     ],
     chapter: "Build and recover policies",
@@ -1092,6 +1092,17 @@ export const part3Lessons: PlayerLesson[] = [
     chapter: "Build and recover policies",
     optional: true,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "verify",
+        title: "The Red Hat Model: Open Knowledge or 1-on-1 Family & Treasury Implementation",
+        body: "All curriculum, Debian images, and Regtest labs remain 100% free forever. Support open education via Value for Value, or book a Private 1-on-1 Implementation or 75-Min Diagnostic for family and business treasuries.",
+        url: "/work-with-me/",
+        ctaLabel: "Explore Private Implementation & Advisory",
+        secondaryUrl: "/support/",
+        secondaryLabel: "Support Open-Source Work (V4V)",
+      },
+    ],
     scenarioDrill: {
       id: "drill-multisig-descriptor-loss",
       prompt:
@@ -1140,7 +1151,7 @@ export const part3Lessons: PlayerLesson[] = [
     explanation: [
       "Core Explorer aims to be a user-friendly interface for advanced Bitcoin Core capabilities through its JSON-RPC. Its stated scope includes descriptor inspection, coin selection, PSBT review, multisig policy construction and offline signing. Bitcoin Core remains the backend for keys, signing and validation.",
       "The interface is optional. The base course and the advanced laboratory work without it. Learn the underlying Core primitives first. The GUI can then reduce operational work: abstraction after understanding, not abstraction instead of understanding.",
-      "Core Explorer is the author’s experimental, unaudited interface. Its repository is currently private, and this course provides no public installation path. Its documented testing is mainly macOS and Regtest; it is not a recommendation for meaningful mainnet funds. An additional interface is still additional software to verify and maintain: using Core for cryptography does not make every request from that interface harmless.",
+      "Core Explorer is my experimental, unaudited interface. Its repository is currently private, and this course provides no public installation path. Its documented testing is mainly macOS and Regtest; it is not a recommendation for serious mainnet funds. An additional interface is still additional software to verify and maintain: using Core for cryptography does not make every request from that interface harmless.",
     ],
     prerequisites: ["single-sig-mastery", "advanced-mastery"],
     sources: [
@@ -1199,6 +1210,17 @@ export const part3Lessons: PlayerLesson[] = [
     chapter: "Optional interfaces and further work",
     optional: true,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "verify",
+        title: "End of curriculum: Back open-source Bitcoin Core education or work together 1-on-1",
+        body: "Every lesson, Core 32.1 manual, and Debian image on btcpavao.com stays open without paywalls or hardware affiliate links. Support public access through Value for Value patronage, or work with me privately on family custody, operating treasury architecture, or live cohort deployment.",
+        url: "/support/",
+        ctaLabel: "Support Open Education (V4V)",
+        secondaryUrl: "/work-with-me/",
+        secondaryLabel: "Work With Me (1-on-1 & Cohort)",
+      },
+    ],
     takeaway:
       "A useful technical question includes public test conditions and observed results while keeping private wallet material out of the conversation.",
   },

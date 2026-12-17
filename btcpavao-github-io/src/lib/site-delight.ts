@@ -3,9 +3,6 @@ import { useEffect } from "react"
 const SURFACE_SELECTOR =
   ".principles-panel, .final-cta, .home-path-card, .home-project, .value-for-value-card, .essay-card, .essay-takeaways, .essay-visual-card, .v4v-inline-note, .debian-images-notice, .article-contents, .course-progress-card, .course-track-card, .course-roadmap__grid > li, .course-guided, .course-takeaway, .course-counterargument, .course-advisory-bridge, .course-human-help, .course-sim, .course-xray, .course-scenario-drill"
 
-const REVEAL_SELECTOR =
-  ".principles-panel, .final-cta, .home-path-card, .custody-progression, .value-for-value-card, .essay-takeaways, .essay-visual-card, .v4v-inline-note, .essay-card, .debian-images-notice, .published-article-body figure, .bitcoin-core-article-body figure, .course-track-card, .course-roadmap__grid > li, .course-takeaway, .course-counterargument, .course-advisory-bridge, .course-human-help, .course-sim, .course-xray, .course-scenario-drill"
-
 const HEADING_SELECTOR = ".essay-section-heading"
 
 export function useSiteDelight() {
@@ -74,57 +71,6 @@ export function useSiteDelight() {
       window.addEventListener("blur", clearLitSurface)
     }
 
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-            const target = entry.target as HTMLElement
-            target.dataset.delightReveal = "visible"
-            revealObserver.unobserve(target)
-          }
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
-    )
-
-    const scanRevealTargets = () => {
-      const elements = document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)
-      const cutoff = window.innerHeight * 0.94
-      for (const el of elements) {
-        const state = el.dataset.delightReveal
-        if (state === "visible" || state === "pending") continue
-        const rect = el.getBoundingClientRect()
-        if (rect.top < cutoff || rect.bottom < 0) {
-          el.dataset.delightReveal = "visible"
-        } else {
-          el.dataset.delightReveal = "pending"
-          revealObserver.observe(el)
-        }
-      }
-    }
-
-    let scrollRaf = 0
-    const promoteVisiblePending = () => {
-      scrollRaf = 0
-      const pending = document.querySelectorAll<HTMLElement>(
-        '[data-delight-reveal="pending"]'
-      )
-      const cutoff = window.innerHeight * 0.96
-      for (const el of pending) {
-        const rect = el.getBoundingClientRect()
-        if (rect.top < cutoff || rect.bottom < 0) {
-          el.dataset.delightReveal = "visible"
-          revealObserver.unobserve(el)
-        }
-      }
-    }
-
-    const handleScrollCheck = () => {
-      if (!scrollRaf) {
-        scrollRaf = window.requestAnimationFrame(promoteVisiblePending)
-      }
-    }
-
     let activeHeading: HTMLElement | null = null
     const observedHeadings = new WeakSet<Element>()
 
@@ -164,8 +110,6 @@ export function useSiteDelight() {
     let mutationRaf = 0
     const rescanAll = () => {
       mutationRaf = 0
-      scanRevealTargets()
-      promoteVisiblePending()
       scanHeadings()
     }
 
@@ -183,12 +127,9 @@ export function useSiteDelight() {
       subtree: true,
     })
 
-    window.addEventListener("scroll", handleScrollCheck, { passive: true })
-
     return () => {
       window.cancelAnimationFrame(initialRaf)
       window.cancelAnimationFrame(moveRaf)
-      window.cancelAnimationFrame(scrollRaf)
       window.cancelAnimationFrame(mutationRaf)
       if (canHover) {
         document.removeEventListener("pointermove", handlePointerMove)
@@ -200,8 +141,6 @@ export function useSiteDelight() {
         delete activeHeading.dataset.sectionActive
         activeHeading = null
       }
-      window.removeEventListener("scroll", handleScrollCheck)
-      revealObserver.disconnect()
       headingObserver.disconnect()
       mutationObserver.disconnect()
     }

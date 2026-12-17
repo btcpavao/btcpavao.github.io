@@ -1,5 +1,6 @@
 import { SectionIcon } from "@/components/section-icon"
-import { DebianImagesNotice } from "@/components/debian-images-notice"
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { DEBIAN_IMAGES_PATH } from "@/components/debian-images-notice"
 import { CurriculumSearch } from "@/components/curriculum-search"
 import {
   CurriculumGateway,
@@ -8,7 +9,6 @@ import {
 import { CustodyArchitecture } from "@/components/custody-architecture"
 import { CUSTODY_CONTENT_UPDATED } from "@/bitcoin-core-curriculum-player-en-data"
 import { ArrowRight, CheckCircle2, RefreshCcw, ShieldCheck } from "lucide-react"
-import { ValueForValueCard } from "@/components/value-for-value"
 import { CurriculumProgressSync } from "@/components/curriculum-progress-sync"
 import type {
   CurriculumSyncState,
@@ -87,25 +87,27 @@ export function CurriculumOverview({
   ).length
   return (
     <div className="course-overview--focused">
-      <CurriculumSearch entries={entries} onSelectLesson={onSelectLesson}>
-        <div className="course-hero-banner relative isolate overflow-hidden">
-          <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
-            <source
-              srcSet="/self-custody-curriculum-hero-840.webp 840w, /self-custody-curriculum-hero.webp 1600w"
-              sizes="100vw"
-              type="image/webp"
-            />
-            <img
-              src="/self-custody-curriculum-hero.webp"
-              alt="An ordinary laptop spaced apart from a glass-and-brass offline vault cube with a USB transfer key on a sunlit Adriatic terrace."
-              width={1600}
-              height={900}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div className="home-hero-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-          <section className="course-hero" aria-labelledby="course-title">
+      <div className="course-hero-banner relative isolate overflow-hidden">
+        <picture className="home-hero-background pointer-events-none absolute inset-0 -z-20">
+          <source
+            srcSet="/self-custody-curriculum-hero-840.webp 840w, /self-custody-curriculum-hero.webp 1600w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/self-custody-curriculum-hero.webp"
+            alt="An ordinary laptop spaced apart from a glass-and-brass offline vault cube with a USB transfer key on a sunlit Adriatic terrace."
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div
+          className="home-hero-fade pointer-events-none absolute inset-0 -z-10"
+          aria-hidden="true"
+        />
+        <section className="course-hero" aria-labelledby="course-title">
           <div className="course-hero__copy">
             <div className="course-eyebrow">
               <img
@@ -115,7 +117,7 @@ export function CurriculumOverview({
                 height="1920"
                 aria-hidden="true"
               />
-              <span>Bitcoin Core · v{version}</span>
+              <span>Bitcoin Core 31.1 &amp; 32.1 · v{version}</span>
             </div>
             <h1 id="course-title">
               Understand the system. Own your bitcoin.
@@ -146,7 +148,46 @@ export function CurriculumOverview({
             </p>
           </div>
         </section>
-        </div>
+      </div>
+      <div className="mx-auto mt-5 max-w-[1120px] px-4 sm:px-6">
+        <aside
+          aria-label="Course orientation"
+          className="grid gap-3 rounded-2xl border border-border/75 bg-card/85 px-4 py-3.5 text-sm shadow-[var(--shadow-border)] md:grid-cols-2 md:items-center md:gap-6"
+        >
+          <p className="leading-6 text-muted-foreground">
+            <strong className="font-semibold text-foreground">
+              Hands-on beginner?
+            </strong>{" "}
+            Want a 15-minute guided warm-up first? →{" "}
+            <a
+              href="/bitcoin-core/start-here/"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+            >
+              Start with Quick Bitcoin Core Practice
+            </a>
+          </p>
+          <p className="leading-6 text-muted-foreground md:border-l md:border-border/60 md:pl-6">
+            <strong className="font-semibold text-foreground">
+              Securing long-term BTC?
+            </strong>{" "}
+            Deploy &amp; recovery-test the two-laptop Vault &amp; Node live →{" "}
+            <a
+              href="/work-with-me/#private-vault"
+              className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              Private 1-on-1 Implementation
+            </a>{" "}
+            ·{" "}
+            <a
+              href="/work-with-me/#cohort"
+              className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              12-Seat Cohort
+            </a>
+          </p>
+        </aside>
+      </div>
+      <CurriculumSearch entries={entries} onSelectLesson={onSelectLesson}>
         <div className="course-progress-dock">
           <aside
             className={`course-progress-card ${done === milestones.length && milestones.length > 0 ? "is-foundation-complete" : ""}`.trim()}
@@ -245,15 +286,23 @@ export function CurriculumOverview({
                 className={`course-track-card ${imagesSelected ? "is-selected" : ""}`}
               >
                 <span className="course-track-card__kicker">
-                  Recommended clean path
+                  Track A · Fastest path (macOS / Windows holders)
                 </span>
                 <h3 className="course-track-card__title">
-                  Vault &amp; Node dedicated images
+                  Pre-Configured Vault &amp; Node ISOs
                 </h3>
                 <p className="course-track-card__body">
-                  Pre-pinned Debian appliances with reproducible build scripts
-                  and isolated roles—minimal manual setup before first signet
-                  practice.
+                  Read threat-model fundamentals, try 15-min{" "}
+                  <a href="/bitcoin-core/start-here/" className="underline underline-offset-4">
+                    Quick Practice
+                  </a>
+                  , then verify &amp; boot pre-built Debian{" "}
+                  <a href={DEBIAN_IMAGES_PATH} className="underline underline-offset-4">
+                    <code>Vault v0.9.0</code> &amp; <code>Node v0.1.0-rc.5</code> ISOs
+                  </a>{" "}
+                  with Core 32.1 built in. This skips manual playground Linux
+                  installs (1.21–1.23) and manual <code>guix.sigs</code>{" "}
+                  unpacking (2.3).
                 </p>
                 <button
                   type="button"
@@ -265,8 +314,8 @@ export function CurriculumOverview({
                   }}
                 >
                   {returning && continueEntry
-                    ? `Continue with Vault & Node (${continueEntry.lessonNumber})`
-                    : "Start with Vault & Node"}
+                    ? `Continue Track A (${continueEntry.lessonNumber})`
+                    : "Start Track A · Vault & Node ISOs"}
                   <ArrowRight aria-hidden="true" />
                 </button>
               </article>
@@ -274,14 +323,17 @@ export function CurriculumOverview({
               <article
                 className={`course-track-card ${!imagesSelected ? "is-selected" : ""}`}
               >
-                <span className="course-track-card__kicker">Full DIY build</span>
+                <span className="course-track-card__kicker">
+                  Track B · Full Stock Debian DIY Path
+                </span>
                 <h3 className="course-track-card__title">
                   Stock Debian Stable + Bitcoin Core
                 </h3>
                 <p className="course-track-card__body">
-                  Verify Debian ISO signatures, partition the system yourself,
-                  install upstream Bitcoin Core from PGP-signed releases, and
-                  configure every boundary by hand.
+                  Install clean Debian Stable from scratch, partition disks and
+                  build a Linux playground yourself, verify upstream Core
+                  tarballs via GPG <code>guix.sigs</code>, and configure every OS
+                  and Core boundary by hand.
                 </p>
                 <button
                   type="button"
@@ -293,8 +345,8 @@ export function CurriculumOverview({
                   }}
                 >
                   {returning && continueEntry
-                    ? `Continue DIY build (${continueEntry.lessonNumber})`
-                    : "Start Stock Debian DIY"}
+                    ? `Continue Track B (${continueEntry.lessonNumber})`
+                    : "Start Track B · Stock Debian DIY"}
                   <ArrowRight aria-hidden="true" />
                 </button>
               </article>
@@ -308,8 +360,8 @@ export function CurriculumOverview({
                 </h3>
                 <p className="course-track-card__body">
                   Move off a vendor device cleanly via a verified descriptor
-                  vault, staged UTXO sweeps, and a timed decommission—never
-                  importing the old seed.
+                  vault, staged UTXO sweeps, and a timed decommission. Never
+                  import the old seed.
                 </p>
                 <button
                   type="button"
@@ -340,7 +392,6 @@ export function CurriculumOverview({
               }}
             />
           </details>
-          <DebianImagesNotice compact />
           <CurriculumGateway />
           <section
             className="course-three-parts"
@@ -465,14 +516,30 @@ export function CurriculumOverview({
                             )
                             .map((lesson) => lesson.chapter)
                         ),
-                      ].map((chapter) => (
+                      ].map((chapter) => {
+                        const isProductionMigration =
+                          chapter === "Move to real Bitcoin" ||
+                          chapter === "Migrate from a hardware wallet and BIP39"
+                        return (
                         <li key={chapter}>
-                          <details className="course-milestone course-milestone--optional">
+                          <details
+                            className={`course-milestone ${
+                              isProductionMigration
+                                ? "course-milestone--production"
+                                : "course-milestone--optional"
+                            }`}
+                          >
                             <summary>
                               <span>{chapter}</span>
-                              <small>
-                                Optional · outside the required path
-                              </small>
+                              {isProductionMigration ? (
+                                <small className="course-badge--production">
+                                  Production &amp; Migration
+                                </small>
+                              ) : (
+                                <small>
+                                  Optional · outside the required path
+                                </small>
+                              )}
                             </summary>
                             <ol>
                               {phase.lessons
@@ -508,7 +575,14 @@ export function CurriculumOverview({
                                         </span>
                                         <small>
                                           {`${kindLabel}${lesson.estimatedTime ? ` · ${lesson.estimatedTime}` : ""}`}{" "}
-                                          · {isDone ? "Completed · optional" : "Open optional step"}
+                                          ·{" "}
+                                          {isDone
+                                            ? isProductionMigration
+                                              ? "Completed · production"
+                                              : "Completed · optional"
+                                            : isProductionMigration
+                                              ? "Production & Migration"
+                                              : "Open optional step"}
                                         </small>
                                       </button>
                                     </li>
@@ -517,7 +591,8 @@ export function CurriculumOverview({
                             </ol>
                           </details>
                         </li>
-                      ))}
+                        )
+                      })}
                     </ol>
                   </li>
                 )
@@ -588,7 +663,14 @@ export function CurriculumOverview({
               lastReviewed="Source and hands-on review dates and scope are listed per lesson"
             />
           </details>
-          <ValueForValueCard className="course-overview-v4v" />
+          <ContextualNextSteps
+            variant="course-and-manuals"
+            className="my-10"
+            selfGuidedPrimary={{
+              label: "Open Core 32.1 Wallet Manual →",
+              href: "/bitcoin-core/wallet-setup-backup-recovery/",
+            }}
+          />
           <p className="course-local-note">
             Never enter a password, recovery words, private key or wallet file on
             this website.

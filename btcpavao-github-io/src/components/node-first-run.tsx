@@ -54,7 +54,7 @@ export function NodeFirstRun() {
       </div>
       <nav className="first-run-links" aria-label="Continue from Node setup">
         <a href="#practice-without-funds">See a payment signed with both computers</a>
-        <a href="#ask-node-setup"><MessageCircle size={18} aria-hidden="true" /> Ask Pavao about Node</a>
+        <a href="#ask-node-setup"><MessageCircle size={18} aria-hidden="true" /> Ask me about Node</a>
       </nav>
     </section>
   )

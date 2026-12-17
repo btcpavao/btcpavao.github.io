@@ -18,9 +18,12 @@ import {
   needsLongRoadArticleSource,
   needsBip39ArticleSource,
   normalizePath,
+  MEDIA_PATH,
+  RED_TEAM_PATH,
   START_HERE_PATH,
   SUPPORT_PATH,
   SUPPORT_THANK_YOU_PATH,
+  WORK_WITH_ME_PATH,
   NOT_FOUND_PATH,
 } from "@/routes"
 
@@ -70,6 +73,12 @@ async function startApp() {
   } else if (initialPath === "/") {
     const { Homepage } = await import("./homepage")
     routedPage = <Homepage />
+  } else if (initialPath === WORK_WITH_ME_PATH) {
+    const { WorkWithMePage } = await import("./work-with-me")
+    routedPage = <WorkWithMePage />
+  } else if (initialPath === MEDIA_PATH) {
+    const { MediaPage } = await import("./media")
+    routedPage = <MediaPage />
   } else if (initialPath === EN_BITCOIN_CORE_CURRICULUM_PATH) {
     const { BitcoinCoreCurriculumEnPage } =
       await import("./bitcoin-core-curriculum-en")
@@ -77,6 +86,9 @@ async function startApp() {
   } else if (initialPath === START_HERE_PATH) {
     const { BitcoinCoreStartPage } = await import("./bitcoin-core-start")
     routedPage = <BitcoinCoreStartPage />
+  } else if (initialPath === RED_TEAM_PATH) {
+    const { RedTeamPage } = await import("./red-team/red-team-page")
+    routedPage = <RedTeamPage />
   } else if (initialPath === BITCOIN_CORE_WALLET_GUIDE_PATH) {
     const { BitcoinCoreWalletGuidePage } =
       await import("./bitcoin-core-wallet-guide")

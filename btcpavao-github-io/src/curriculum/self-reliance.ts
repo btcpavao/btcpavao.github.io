@@ -89,7 +89,7 @@ export const selfRelianceLessons: PlayerLesson[] = [
     explanation: [
       "You do not need to become a Linux guru, programmer or system administrator. You need to find your files, install chosen software, read a result and know when to stop. Linux gives you room to learn those actions directly.",
       "If you can use a computer, search the web and ask good questions, modern AI tools can help you learn enough Linux to operate your Bitcoin system deliberately. They can explain an unfamiliar word or command while you work. AI is a tutor, not a root of trust.",
-      "Choose one small thing you would like your computer to do differently. Keep that goal for the playground. We will practice on a spare machine before there are wallet secrets to protect.",
+      "Choose one small thing you would like your computer to do differently. Keep that goal for the playground. Practice on a spare machine first, before there are wallet secrets to protect.",
     ],
     takeaway:
       "You can learn a missing skill without first becoming an expert in the whole system.",
@@ -110,8 +110,8 @@ export const selfRelianceLessons: PlayerLesson[] = [
       },
     ],
     explanation: [
-      "Debian has a long project history, a broad community and a large package ecosystem. Stable follows a conservative release model with maintained updates. That gives us an established place to obtain tools and a predictable base to document.",
-      "This course uses Debian Stable for the dedicated online Core computer and the persistent offline signer. We are optimizing for understandable, boring and durable. That is a reason for the default, not a claim that Debian removes software or hardware trust.",
+      "Debian has a long project history, a broad community and a large package ecosystem. Stable follows a conservative release model with maintained updates. That gives you an established place to obtain tools and a predictable base to document.",
+      "This course uses Debian Stable for the dedicated online Core computer and the persistent offline signer. It optimizes for understandable, boring and durable. That is a reason for the default, not a claim that Debian removes software or hardware trust.",
       "Fedora, NixOS and Arch are legitimate Linux systems with different maintenance choices. Tails remains an optional tool for a specific threat model. Start with Debian here so you can learn one coherent procedure before comparing alternatives.",
     ],
     takeaway:
@@ -148,6 +148,17 @@ export const selfRelianceLessons: PlayerLesson[] = [
     ],
     explanation: [
       "The goal is agency over your computer. A spare supported PC or older ThinkPad is enough to begin; check its actual hardware support. XFCE is a lightweight desktop option, especially useful on older equipment. A beautiful desktop is optional. Understanding a change is the exercise.",
+    ],
+    callouts: [
+      {
+        kind: "mental-model",
+        title: "Using Track A (Pre-Configured Vault & Node ISOs)?",
+        body: "If you are a macOS or Windows holder choosing Track A, you can skip installing a separate Linux 'playground' computer (Lessons 1.21–1.23) and move straight from threat modeling and 15-minute Quick Practice to verifying and booting the pre-built Debian Vault & Node ISOs.",
+        url: "/bitcoin-core/debian-images/",
+        ctaLabel: "Go to Vault & Node ISOs",
+        secondaryUrl: "/bitcoin-core/start-here/",
+        secondaryLabel: "Try Quick Core Practice",
+      },
     ],
     guidedSteps: [
       {

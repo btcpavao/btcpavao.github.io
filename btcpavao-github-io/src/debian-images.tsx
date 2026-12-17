@@ -13,8 +13,12 @@ import { IsoBackupStory } from "./components/iso-backup-story"
 import { useEffect } from "react"
 import { captures } from "./curriculum/practice-captures"
 import { ZoomableImage } from "./components/zoomable-image"
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
+import { PgpProvenanceCallout } from "@/components/pgp-provenance-callout"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { RED_TEAM_PATH } from "@/routes"
 import "./iso-download-guide.css"
 
 const lesson = (slug: string) => `/bitcoin-core/self-custody/#lesson/${slug}`
@@ -165,12 +169,13 @@ function ReleaseDownloads() {
         <article id="node-release" className="iso-release-row" aria-labelledby="node-download-heading">
           <div>
             <h3 id="node-download-heading">Bitcoin Core Node</h3>
-            <p>Test release candidate · <code>{nodeBuild.tag}</code> · Debian 13 · {nodeBuild.signatureStatus === "signed" ? "PGP signed" : "PGP signature pending"}</p>
+            <p>Release Candidate · <code>{nodeBuild.tag}</code> · Debian 13 · {nodeBuild.signatureStatus === "signed" ? "PGP signed" : "SHA-256 manifest published · OpenPGP .asc issued on final v0.1.0"}</p>
           </div>
           <a className="iso-file" href={nodeBuild.isoUrl}><ArrowDownToLine aria-hidden="true" /> Download Node ISO <small>{nodeBuild.downloadSize}</small></a>
           <a className="iso-check" href="#verify-node-download">Verify Node <ArrowRight aria-hidden="true" /></a>
         </article>
       </div>
+      <PgpProvenanceCallout className="mt-6" />
       <details className="iso-release-evidence">
         <summary>Release files and build records</summary>
         <div className="iso-release-evidence-grid">
@@ -189,7 +194,7 @@ function ReleaseDownloads() {
             <p>This release publishes the approved local ISO, matching source and recorded build and validation evidence. A byte-identical independent rebuild of this ISO has not yet been demonstrated.</p>
             <ul>
               <li><a href={nodeBuild.releaseUrl}>Node release notes and files</a></li>
-              <li><a href={nodeBuild.manifestUrl}>SHA256SUMS</a>{nodeBuild.signatureStatus === "signed" ? <> and <a href={nodeBuild.signatureUrl}>OpenPGP signature</a></> : " · PGP signature pending"}</li>
+              <li><a href={nodeBuild.manifestUrl}>SHA256SUMS</a>{nodeBuild.signatureStatus === "signed" ? <> and <a href={nodeBuild.signatureUrl}>OpenPGP signature</a></> : " · Release Candidate: SHA-256 & source provenance published (detached OpenPGP .asc issued upon final v0.1.0)"}</li>
               {nodeBuild.signatureStatus === "signed" && <li><a href={nodeBuild.isoUrl + ".asc"}>PGP signature for the ISO itself</a></li>}
               <li><a href={nodeBuild.sourceUrl}>Matching Node source archive</a></li>
               <li><a href={nodeBuild.proofUrl}>Source and build provenance</a></li>
@@ -241,6 +246,10 @@ export function DebianImagesPage() {
         Skip to content
       </a>
       <SiteHeader />
+      <CoreBreadcrumb
+        currentHref="/bitcoin-core/debian-images/"
+        currentLabel="Vault & Node Debian ISOs"
+      />
       <main id="main-content" className="debian-images-page iso-landing">
         <IsoLandingHero />
         <LegacyVerificationLinks />
@@ -248,7 +257,7 @@ export function DebianImagesPage() {
         <section id="setup-guides" className="iso-guides-group" aria-labelledby="setup-guides-heading">
           <div className="iso-guides-heading">
             <h2 id="setup-guides-heading">Setup guides</h2>
-            <a href="#ask-pavao">Ask Pavao a question</a>
+            <a href="#ask-pavao">Ask me a question</a>
           </div>
           <details name="iso-setup-guide" className="iso-reference-panel iso-guide">
             <summary><Usb aria-hidden="true" /><span>Start Vault and back up an empty wallet</span><ChevronDown aria-hidden="true" /></summary>
@@ -461,7 +470,32 @@ export function DebianImagesPage() {
           </section>
           </div>
         </details>
+        <aside
+          aria-label="Threat assumptions and failure-mode analysis"
+          className="my-8 rounded-[24px] border border-border/80 bg-card/85 p-6 shadow-soft sm:p-7"
+        >
+          <p className="font-mono text-[11px] font-bold tracking-[0.16em] text-primary uppercase">
+            Threat Assumptions &amp; Failure Modes
+          </p>
+          <h2 className="mt-2 font-display text-xl font-bold tracking-[-0.03em] text-foreground sm:text-2xl">
+            Hostile-review your custody architecture before funding it
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base">
+            Pressure-test your setup across six failure scenarios (physical
+            targetedness, fire or device loss, passphrase bitrot, multisig
+            metadata lockout, vendor supply-chain risk, and primary-holder
+            death) with zero secrets shared.
+          </p>
+          <a
+            href={RED_TEAM_PATH}
+            className="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary underline underline-offset-4"
+          >
+            Inspect the 6-Scenario Red-Team Blueprint
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </aside>
         <IsoCustodyQuestions />
+        <ContextualNextSteps variant="custody-and-vault" className="my-10" />
       </main>
       <SiteFooter />
     </div>

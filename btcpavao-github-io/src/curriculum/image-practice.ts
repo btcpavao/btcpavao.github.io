@@ -92,7 +92,7 @@ export const imagePractice: Record<string, ImageLesson> = {
       "verify-image": {
         role: "Vault and Node",
         title: "If you downloaded a prepared ISO",
-        instructions: ["Open the current download guide for the exact Vault or Node release and check its signature status. For a signed release, confirm Pavao’s key fingerprint and verify the signature on its checksum list, then compare the whole ISO’s SHA-256 with its entry. A checksum without a signature does not authenticate the publisher."],
+        instructions: ["Open the current download guide for the exact Vault or Node release and check its signature status. For a signed release, confirm my key fingerprint and verify the signature on its checksum list, then compare the whole ISO’s SHA-256 with its entry. A checksum without a signature does not authenticate the publisher."],
         links: [downloadCheck, rebuild],
       },
       "boot-install-clean-v42": {
@@ -117,7 +117,7 @@ export const imagePractice: Record<string, ImageLesson> = {
       signature: {
         role: "Vault and Node",
         title: "Who signed which download?",
-        instructions: ["The builders in this exercise attest to the upstream Bitcoin Core release. Pavao’s separate signature on an image’s checksum list covers the complete Vault or Node image, including its desktop, installer and project tools. The screenshot verifies the signed Node v0.1.0-rc.4 ISO. Follow the current download guide for signature status, checksum and rebuild checks."],
+        instructions: ["The builders in this exercise attest to the upstream Bitcoin Core release. My separate signature on an image’s checksum list covers the complete Vault or Node image, including its desktop, installer and project tools. The screenshot verifies the signed Node ISO (pictured on RC4; current download is v0.1.0-rc.5). Follow the current download guide for signature status, checksum and rebuild checks."],
         links: [downloadCheck, rebuild],
       },
     },
@@ -234,7 +234,7 @@ export const imagePractice: Record<string, ImageLesson> = {
       },
       isolate: {
         replacesStep: true, role: "Vault", title: "Check the offline boundary",
-        instructions: ["Disconnect the cable and disable radios. Launch Bitcoin Core from Vault Home and choose Window → Console. Run each command below on its own line. Check that networking is disabled and the peer count is zero, then record the chain shown by the third command."],
+        instructions: ["Disconnect the cable and disable radios. Launch Bitcoin Core from Vault Home and choose Window → Console. Run each command below on its own line. Check that networking is disabled and the peer count is zero, then record the chain shown by the third command. Note: [field] bracket filtering works inside Bitcoin Core's Window → Console GUI, not in bitcoin-cli bash shells."],
         command: { title: "Bitcoin Core console · Vault", code: "getnetworkinfo()[networkactive]\ngetconnectioncount\ngetblockchaininfo()[chain]" },
         result: "Core reports networkactive false and zero peer connections. You have written down the actual chain.",
       },
@@ -265,8 +265,8 @@ export const imagePractice: Record<string, ImageLesson> = {
       },
       "inspect-gui-v4": {
         replacesStep: true, role: "Node", title: "Select Signet on a dedicated practice Node",
-        instructions: ["On a fresh Node v0.1.0-rc.4 installation with its default clearnet profile, open Terminal from Home before starting Bitcoin Core. Network & Privacy controls how Node connects to peers. To select the Bitcoin chain, copy the command below into Terminal and press Enter. It reads the existing settings, changes the chain to Signet, and applies them through Node’s configuration tool.", "When the tool returns a successful result, open Bitcoin Core from Home. Choose a data location and block storage limit in Welcome. Open Window → Information and look for Name under Network. It should read signet. Wait for the online Node to catch up before you spend. Leave networking disabled on Vault."],
-        command: { title: "Terminal · dedicated Node v0.1.0-rc.4 with the default clearnet profile", code: `python3 -c 'import json; s=json.load(open("/etc/bitcoin-core-node/setup.json")); assert s["profile"]=="clearnet"; s["network"]="signet"; print(json.dumps({"setup":s}))' | pkexec /usr/libexec/core-node-admin configure` },
+        instructions: ["On a fresh Node v0.1.0-rc.5 installation with its default clearnet profile, open Terminal from Home before starting Bitcoin Core. Network & Privacy controls how Node connects to peers. To select the Bitcoin chain, copy the command below into Terminal and press Enter. It reads the existing settings, changes the chain to Signet, and applies them through Node’s configuration tool.", "When the tool returns a successful result, open Bitcoin Core from Home. Choose a data location and block storage limit in Welcome. Open Window → Information and look for Name under Network. It should read signet. Wait for the online Node to catch up before you spend. Leave networking disabled on Vault."],
+        command: { title: "Terminal · dedicated Node v0.1.0-rc.5 with the default clearnet profile", code: `python3 -c 'import json; s=json.load(open("/etc/bitcoin-core-node/setup.json")); assert s["profile"]=="clearnet"; s["network"]="signet"; print(json.dumps({"setup":s}))' | pkexec /usr/libexec/core-node-admin configure` },
         result: "Both Core windows identify Signet. Only the online Node synchronizes with peers.",
       },
     },
@@ -274,7 +274,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "watch-only-setup": {
     overview: {
       role: "Vault and Node", title: "Use the native Core 32.1 watch-only export",
-      instructions: ["The screenshots follow one wallet from the offline Signet Signer on Vault v0.9.0 to Signet Watch on Node v0.1.0-rc.4. Check the chain in both windows before exporting. A watch-only copy lets Node recognize the signer’s addresses. It can also reveal labels and transaction history to anyone who can read the file. Keep the signing wallet and its recovery backup on Vault."],
+      instructions: ["The screenshots follow one wallet from the offline Signet Signer on Vault v0.9.0 to Signet Watch on Node (pictured on RC4; current download is v0.1.0-rc.5). Check the chain in both windows before exporting. A watch-only copy lets Node recognize the signer’s addresses. It can also reveal labels and transaction history to anyone who can read the file. Keep the signing wallet and its recovery backup on Vault."],
       links: [{ label: "Start Vault and Node on Signet", href: imageCourse + "start-bitcoin-core-on-signet" }, nativeExport],
     },
     steps: {
@@ -290,13 +290,13 @@ export const imagePractice: Record<string, ImageLesson> = {
       },
       import: {
         replacesStep: true, role: "Node", title: "Check that the online wallet cannot sign",
-        instructions: ["Choose Window → Console and select the restored wallet. Run the two commands below separately. In this example the first returns Signet Watch and the second returns false. If the second returns true, stop and check which file you brought online."],
+        instructions: ["Choose Window → Console and select the restored wallet. Run the two commands below separately. In this example the first returns Signet Watch and the second returns false. If the second returns true, stop and check which file you brought online. Note: [field] bracket filtering works inside Bitcoin Core's Window → Console GUI, not in bitcoin-cli bash shells."],
         command: { title: "Bitcoin Core console · selected Node watch-only wallet", code: "getwalletinfo()[walletname]\ngetwalletinfo()[private_keys_enabled]" },
         result: "The intended wallet reports private_keys_enabled: false. The native export already supplied its public descriptors.",
       },
       address: {
         replacesStep: true, role: "Vault and Node", title: "Check one address on both computers",
-        instructions: ["Choose one receiving address to compare. You can create it on Node after restoring the public wallet, or record it on Vault before exporting, as in this exercise. On each machine, select its corresponding wallet in Window → Console. Replace the placeholder with that same complete address and check ismine. Two separately generated requests can use different address indices."],
+        instructions: ["Choose one receiving address to compare. You can create it on Node after restoring the public wallet, or record it on Vault before exporting, as in this exercise. On each machine, select its corresponding wallet in Window → Console. Replace the placeholder with that same complete address and check ismine. Two separately generated requests can use different address indices. Note: [field] bracket filtering works inside Bitcoin Core's Window → Console GUI, not in bitcoin-cli bash shells."],
         command: { title: "Bitcoin Core console · corresponding wallet on each computer", code: 'getaddressinfo("YOUR_PUBLIC_TEST_RECEIVING_ADDRESS")[ismine]' },
         result: "Vault recognizes the exact address shown by Node as its own. If the address or wallet differs, stop before requesting payment.",
       },
@@ -305,7 +305,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "first-offline-signed-transaction": {
     overview: {
       role: "Vault and Node", title: "Follow one test payment across two devices",
-      instructions: ["These screenshots follow one payment on public Signet. Signet Watch on Node v0.1.0-rc.4 prepared it from an 8,000 sat deposit. Signet Signer on Vault v0.9.0 signed it offline, and the same watch-only Node broadcast it. For your own run, use your own funded practice wallet and an independently recorded Signet recipient address."],
+      instructions: ["These screenshots follow one payment on public Signet. Signet Watch on Node (pictured on RC4; current download is v0.1.0-rc.5) prepared it from an 8,000 sat deposit. Signet Signer on Vault v0.9.0 signed it offline, and the same watch-only Node broadcast it. For your own run, use your own funded practice wallet and an independently recorded Signet recipient address."],
       links: [{ label: "Verify the practice network first", href: imageCourse + "start-bitcoin-core-on-signet" }, { label: "View this payment on public Signet", href: "https://mempool.space/signet/tx/acbb0d39d07dd07d6d2595f43c211b03d48576c9509cef674f12b07fa324cd51" }],
     },
     steps: {
@@ -326,7 +326,7 @@ export const imagePractice: Record<string, ImageLesson> = {
       },
       broadcast: {
         replacesStep: true, role: "Node", title: "Broadcast and wait for confirmation",
-        instructions: ["Return the USB to Node and reopen Bitcoin Core if you closed it to eject the drive. Choose File → Load PSBT from file and open payment-signed.psbt. Check the recipient, change, and fee. When Core says the transaction is fully signed and ready for broadcast, choose Broadcast Tx. Record the transaction ID from the green message. In Transactions, double-click the outgoing payment and match the transaction ID. At one confirmation this version displayed “1/unconfirmed” in Details. For the exact count and block height, select the watch-only wallet in Window → Console and use your own ID in the two commands below."],
+        instructions: ["Return the USB to Node and reopen Bitcoin Core if you closed it to eject the drive. Choose File → Load PSBT from file and open payment-signed.psbt. Check the recipient, change, and fee. When Core says the transaction is fully signed and ready for broadcast, choose Broadcast Tx. Record the transaction ID from the green message. In Transactions, double-click the outgoing payment and match the transaction ID. At one confirmation this version displayed “1/unconfirmed” in Details. For the exact count and block height, select the watch-only wallet in Window → Console and use your own ID in the two commands below. Note: [field] bracket filtering works inside Bitcoin Core's Window → Console GUI, not in bitcoin-cli bash shells."],
         command: { title: "Bitcoin Core console · online watch-only wallet", code: 'gettransaction("YOUR_TRANSACTION_ID")[confirmations]\ngettransaction("YOUR_TRANSACTION_ID")[blockheight]' },
         result: "For the payment shown here, Signet Watch reported one confirmation in block 332687. Before inclusion, the confirmation count is zero and there is no block height.",
       },
@@ -377,7 +377,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     steps: {
       "media-review-v4": {
         role: "Vault and Node", title: "Test the copy on the medium you intend to trust",
-        instructions: ["Restore one externally stored signing-wallet backup on a fresh offline system. Separately test the Node data you plan to reuse. Node RC4 exports have no read-back verification pass; restore checks remain enabled. A recovery drill shows whether your particular saved copy works."],
+        instructions: ["Restore one externally stored signing-wallet backup on a fresh offline system. Separately test the Node data you plan to reuse. Node v0.1.0-rc.5 exports (also true on RC4) have no read-back verification pass; restore checks remain enabled. A recovery drill shows whether your particular saved copy works."],
       },
     },
   },

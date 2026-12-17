@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowUpRight, CalendarDays, Check, Copy, X, Zap } from "lucide-react"
-import { BOOKING_URL } from "@/site-config"
+import { ArrowUpRight, Briefcase, Check, Copy, X, Zap } from "lucide-react"
+import { WORK_WITH_ME_PATH } from "@/routes"
 
 export const OPENNODE_CHECKOUT_URL =
   "https://checkout.opennode.com/p/5d3032e8-dc66-4e0f-9fbe-e523ea62dc05"
@@ -14,7 +14,7 @@ const labels = {
   eyebrow: "Value for value",
   title: "Did this save you time or headaches?",
   description:
-    "Every essay, course lesson, and Debian image here is free and open — no paywalls, no sponsors, no affiliate links. If this work helped you simplify or recover a Bitcoin setup, you can support it with whatever amount feels fair.",
+    "Every essay, course lesson, and Debian image here is free and open: no paywalls, no sponsors, no affiliate links. If this work helped you simplify or recover a Bitcoin setup, you can support it with whatever amount feels fair.",
   principle: "No fixed price. No paywall. No obligation.",
   action: "Support this work with sats",
   visualAlt:
@@ -120,9 +120,14 @@ export function ValueForValueReaderBar({
         document
           .querySelector('[data-v4v-card="true"]')
           ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+      const nextStepsTop =
+        document
+          .querySelector('aside[aria-label="Next steps"]')
+          ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
       const hideForBottom =
         footerTop < window.innerHeight - 12 ||
-        cardTop < window.innerHeight - 24
+        cardTop < window.innerHeight - 24 ||
+        nextStepsTop < window.innerHeight - 24
       setCardVisible(hideForBottom)
       if (hideForBottom) setOpen(false)
 
@@ -197,7 +202,7 @@ export function ValueForValueReaderBar({
   const pillMetric = isCourse ? `${courseDone}/${courseTotal}` : `${percent}%`
   const popoverTitle = isCourse
     ? isComplete
-      ? "Foundation complete — 12/12!"
+      ? "Foundation complete (12/12)!"
       : "Learning from the course?"
     : "Enjoying this essay?"
   const shareLabel = copied
@@ -284,13 +289,11 @@ export function ValueForValueReaderBar({
               <span>{shareLabel}</span>
             </button>
             <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={WORK_WITH_ME_PATH}
               className="v4v-popover__secondary"
             >
-              <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
-              <span>Book a free 15-min call</span>
+              <Briefcase className="size-4 shrink-0" aria-hidden="true" />
+              <span>Work With Me (1-on-1 &amp; Cohort)</span>
               <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>

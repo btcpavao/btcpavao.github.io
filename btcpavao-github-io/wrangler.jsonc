@@ -11,7 +11,27 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/ask-pavao*", "/en", "/en/*"]
+    "run_worker_first": [
+      "/api/ask-pavao*",
+      "/api/red-team*",
+      "/api/cohort-waitlist*",
+      "/en",
+      "/en/*",
+      "/hr",
+      "/hr/*",
+      "/about",
+      "/about/*",
+      "/about.html",
+      "/contact",
+      "/contact/*",
+      "/contact.html",
+      "/core",
+      "/core/*",
+      "/core.html",
+      "/server",
+      "/server/*",
+      "/server.html"
+    ]
   },
   "routes": [
     {"pattern": "btcpavao.com", "custom_domain": true},
@@ -24,6 +44,9 @@
     "destination_address": "pavao@hey.com",
     "allowed_sender_addresses": ["curriculum@btcpavao.com"]
   }],
-  "ratelimits": [{"name": "ASK_PAVAO_LIMITER", "namespace_id": "2026091601", "simple": {"limit": 5, "period": 60}}],
+  "ratelimits": [
+    {"name": "ASK_PAVAO_LIMITER", "namespace_id": "2026091601", "simple": {"limit": 5, "period": 60}},
+    {"name": "RED_TEAM_LIMITER", "namespace_id": "2026121301", "simple": {"limit": 12, "period": 60}}
+  ],
   "observability": {"enabled": false}
 }

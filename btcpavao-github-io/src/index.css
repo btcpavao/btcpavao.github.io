@@ -344,6 +344,18 @@
     transform: translateY(0);
   }
 
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    overflow: hidden;
+    visibility: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
   [data-slot="button"] {
     min-height: 2.5rem;
     scale: 1 !important;
@@ -7955,7 +7967,11 @@ input:focus-visible + .curriculum-checkbox {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.course-gateway { max-width: 70rem; }
+.course-gateway { width: 100%; max-width: none; }
+.course-gateway__grid { display: grid; gap: 1.5rem; }
+@media (min-width: 960px) {
+  .course-gateway__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 2.5rem; align-items: start; }
+}
 .course-gateway h2 { max-width: 30ch; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.2; }
 .course-gateway p, .course-human-help p { max-width: 78ch; margin-block: 1rem; line-height: 1.75; }
 .course-gateway .course-gateway__eyebrow { margin-top: 0; font-size: .75rem; color: var(--muted-foreground); }
@@ -8428,6 +8444,12 @@ input:focus-visible + .curriculum-checkbox {
 .v4v-reader-bar--right { left: auto; right: 1rem; }
 @media (min-width: 640px) { .v4v-reader-bar--right { left: auto; right: 1.5rem; } }
 .v4v-reader-bar--visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+@media (max-width: 767.98px) {
+  .v4v-reader-bar,
+  .floating-top-button {
+    display: none !important;
+  }
+}
 .v4v-reader-pill { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .45rem .95rem; border: 1px solid color-mix(in oklab, var(--border) 88%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--background) 92%, transparent); color: var(--foreground); font-size: .85rem; font-weight: 600; box-shadow: 0 2px 6px rgba(33, 26, 20, 0.08), 0 14px 32px rgba(33, 26, 20, 0.14); backdrop-filter: blur(12px); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
 .v4v-reader-pill:hover { border-color: color-mix(in oklab, var(--primary) 45%, var(--border)); background: var(--card); }
 .v4v-reader-pill:active { transform: scale(0.96); }
@@ -8880,6 +8902,7 @@ input:focus-visible + .curriculum-checkbox {
 }
 
 .course-track-card__cta {
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -8892,12 +8915,24 @@ input:focus-visible + .curriculum-checkbox {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.course-track-card__cta:hover {
+  border-color: color-mix(in oklch, var(--foreground) 28%, var(--border));
+  background: var(--card);
 }
 
 .course-track-card__cta--primary {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--primary-button);
+  background: var(--primary-button);
+  color: var(--primary-button-foreground);
+}
+
+.course-track-card__cta--primary:hover {
+  border-color: var(--primary-button-hover);
+  background: var(--primary-button-hover);
+  color: var(--primary-button-foreground);
 }
 
 .course-track-card__cta:active {
@@ -10294,72 +10329,6 @@ input:focus-visible + .curriculum-checkbox {
   opacity: 1;
 }
 
-/* Below-the-fold scroll choreography (elements initially in view stay visible) */
-[data-delight-reveal="pending"] {
-  opacity: 0;
-  transform: translateY(16px) scale(0.988);
-}
-
-[data-delight-reveal="visible"] {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition:
-    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-delight-reveal="pending"] .essay-takeaways__item,
-[data-delight-reveal="pending"] .essay-visual-card__col,
-[data-delight-reveal="pending"] .essay-visual-card__step,
-[data-delight-reveal="pending"] .essay-visual-card__scenario,
-.custody-progression[data-delight-reveal="pending"] li {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-[data-delight-reveal="visible"] .essay-takeaways__item,
-[data-delight-reveal="visible"] .essay-visual-card__col,
-[data-delight-reveal="visible"] .essay-visual-card__step,
-[data-delight-reveal="visible"] .essay-visual-card__scenario,
-.custody-progression[data-delight-reveal="visible"] li {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 440ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms ease,
-    box-shadow 200ms ease,
-    background-color 200ms ease;
-}
-
-[data-delight-reveal="visible"] .essay-takeaways__item:nth-child(2),
-[data-delight-reveal="visible"] .essay-visual-card__col:nth-child(2),
-[data-delight-reveal="visible"] .essay-visual-card__step:nth-child(2),
-[data-delight-reveal="visible"] .essay-visual-card__scenario:nth-child(2),
-.custody-progression[data-delight-reveal="visible"] li:nth-child(2) {
-  transition-delay: 70ms;
-}
-
-[data-delight-reveal="visible"] .essay-takeaways__item:nth-child(3),
-[data-delight-reveal="visible"] .essay-visual-card__step:nth-child(3),
-[data-delight-reveal="visible"] .essay-visual-card__scenario:nth-child(3),
-.custody-progression[data-delight-reveal="visible"] li:nth-child(3) {
-  transition-delay: 140ms;
-}
-
-[data-delight-reveal="visible"] .essay-visual-card__step:nth-child(4),
-.custody-progression[data-delight-reveal="visible"] li:nth-child(4) {
-  transition-delay: 210ms;
-}
-
-.custody-progression[data-delight-reveal="visible"] li:nth-child(5) {
-  transition-delay: 280ms;
-}
-
-.essay-visual-card[data-delight-reveal="visible"] .essay-visual-card__step-arrow {
-  animation: flow-arrow-pulse 720ms cubic-bezier(0.2, 0, 0, 1) 260ms 1;
-}
-
 /* Custody progression cards & brass connector lift */
 .custody-progression li {
   transition:
@@ -10761,16 +10730,6 @@ button:hover svg.lucide-arrow-up {
 @media (prefers-reduced-motion: reduce) {
   .home-hero-background img {
     animation: none !important;
-    transform: none !important;
-  }
-
-  [data-delight-reveal="pending"],
-  [data-delight-reveal="pending"] .essay-takeaways__item,
-  [data-delight-reveal="pending"] .essay-visual-card__col,
-  [data-delight-reveal="pending"] .essay-visual-card__step,
-  [data-delight-reveal="pending"] .essay-visual-card__scenario,
-  .custody-progression[data-delight-reveal="pending"] li {
-    opacity: 1 !important;
     transform: none !important;
   }
 
@@ -11315,6 +11274,139 @@ button:hover svg.lucide-arrow-up {
   margin-top: 1.75rem;
 }
 
+/* Single semantic responsive comparison table on /work-with-me/ (cards on < 768px) */
+@media (max-width: 767.98px) {
+  .wwm-comparison-wrapper {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .wwm-comparison-table,
+  .wwm-comparison-table tbody,
+  .wwm-comparison-table tr,
+  .wwm-comparison-table th,
+  .wwm-comparison-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wwm-comparison-table {
+    min-width: 0 !important;
+  }
+
+  .wwm-comparison-table thead {
+    display: none;
+  }
+
+  .wwm-comparison-table tbody tr {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .wwm-comparison-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .wwm-comparison-table tbody th[scope="row"] {
+    position: static;
+    border: 0;
+    background: transparent;
+    padding: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .wwm-comparison-table tbody td {
+    margin-top: 0.625rem;
+    padding: 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--background) 96%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .wwm-comparison-table tbody td::before {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(1) {
+    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(1)::before {
+    content: "Sovereign Core (Vault + Node)";
+    color: var(--primary);
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(2)::before {
+    content: "Retail Hardware Wallets";
+  }
+
+  .wwm-comparison-table tbody td:nth-of-type(3)::before {
+    content: "KYC Collaborative Multisig";
+  }
+}
+
+/* Curriculum v4.6: Production & Migration prominence + Callout CTA buttons */
+.course-milestone--production {
+  border-top-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+  background: color-mix(in oklab, var(--primary) 3.5%, transparent);
+}
+
+.course-badge--production {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 42%, transparent);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--primary) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.course-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin-top: 0.7rem;
+}
+
+.course-callout__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.course-callout__actions a:hover {
+  color: var(--foreground);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .course-milestone-toast,
   .course-guided__stage,
@@ -11322,5 +11414,58 @@ button:hover svg.lucide-arrow-up {
   .course-scenario-drill__feedback,
   .course-lesson__completion.is-just-completed {
     animation: none !important;
+  }
+}
+
+.core-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.core-breadcrumb__list > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.core-breadcrumb__list > li + li::before {
+  content: "/" / "";
+  color: var(--muted-foreground);
+  opacity: 0.65;
+}
+
+.core-breadcrumb__list a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.core-breadcrumb__list a:hover,
+.core-breadcrumb__list a:focus-visible {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.core-breadcrumb__list a[aria-current="page"] {
+  font-weight: 650;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  .core-breadcrumb__list a[aria-current="page"] {
+    text-decoration: underline;
   }
 }

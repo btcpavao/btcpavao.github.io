@@ -405,6 +405,8 @@ try {
       assert.equal(r.headers.get("Cache-Control"), "no-store")
       const source = await readFile("worker/index.ts", "utf8")
       assert.ok(!/console\./.test(source))
+      const waitlistSource = await readFile("worker/cohort-waitlist.ts", "utf8")
+      assert.ok(!/console\./.test(waitlistSource))
       const config = JSON.parse(await readFile("wrangler.jsonc", "utf8"))
       assert.equal(config.send_email[0].destination_address, "pavao@hey.com")
       assert.deepEqual(config.send_email[0].allowed_sender_addresses, [
@@ -416,6 +418,167 @@ try {
       const local = JSON.parse(await readFile("wrangler.local.jsonc", "utf8"))
       assert.equal(local.send_email, undefined)
       assert.notEqual(local.main, config.main)
+    }
+  )
+
+  await check(
+    "Legacy 404 paths and Croatian /hr routes redirect properly at the edge while /hr/ and /hr/bitcoin-core/ serve ASSETS",
+    async () => {
+      const s = setup()
+      let fetchedPath = null
+      const envWithAssets = {
+        ...s.env,
+        ASSETS: {
+          fetch: async (req) => {
+            fetchedPath = new URL(req.url).pathname
+            return new Response("hr-bridge-ok", { status: 200 })
+          },
+        },
+      }
+      for (const [from, to] of [
+        ["/about/", "https://btcpavao.com/work-with-me/#about"],
+        ["/about.html", "https://btcpavao.com/work-with-me/#about"],
+        ["/contact/", "https://btcpavao.com/work-with-me/"],
+        ["/core/", "https://btcpavao.com/bitcoin-core/"],
+        ["/server/", "https://btcpavao.com/bitcoin-core/debian-images/"],
+        ["/hr", "https://btcpavao.com/hr/"],
+        ["/hr/bitcoin-core", "https://btcpavao.com/hr/bitcoin-core/"],
+        ["/hr/podrska/", "https://bitcoin-savjetovanje.com/razgovor/"],
+        [
+          "/hr/bitcoin-core/samostalna-pohrana/",
+          "https://btcpavao.com/hr/bitcoin-core/",
+        ],
+      ]) {
+        const response = await s.handle(
+          new Request("https://btcpavao.com" + from),
+          envWithAssets
+        )
+        assert.equal(response.status, 301, from)
+        assert.equal(response.headers.get("Location"), to, from)
+      }
+      for (const bridgePath of ["/hr/", "/hr/bitcoin-core/"]) {
+        fetchedPath = null
+        const response = await s.handle(
+          new Request("https://btcpavao.com" + bridgePath),
+          envWithAssets
+        )
+        assert.equal(response.status, 200, bridgePath)
+        assert.equal(fetchedPath, bridgePath)
+      }
+    }
+  )
+
+  await check(
+    "/api/cohort-waitlist accepts JSON POST and form-urlencoded POST (including Tor same-origin Referer without Origin), enforces honeypot, privacy guard, and rate limit",
+    async () => {
+      const s = setup()
+      const callWaitlist = (body, overrides = {}) =>
+        s.handle(
+          new Request("https://btcpavao.com/api/cohort-waitlist", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Origin: s.env.APP_ORIGIN,
+              "CF-Connecting-IP": "198.51.100.77",
+              ...overrides.headers,
+            },
+            body: typeof body === "string" ? body : JSON.stringify(body),
+          }),
+          s.env
+        )
+
+      const jsonResp = await callWaitlist({
+        contact: "holder@example.com",
+        interest: "both",
+        notes: "Two refurbished ThinkPads",
+        source_page: "/work-with-me/",
+        website_url: "",
+      })
+      assert.equal(jsonResp.status, 200)
+      assert.deepEqual(await jsonResp.json(), { ok: true })
+      assert.equal(s.emails.length, 1)
+      assert.equal(s.emails[0].replyTo, "holder@example.com")
+      assert.match(s.emails[0].subject, /Cohort \+ 1-on-1 Vault/)
+
+      const formResp = await s.handle(
+        new Request("https://btcpavao.com/api/cohort-waitlist", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Referer: "https://btcpavao.com/work-with-me/",
+            "CF-Connecting-IP": "198.51.100.78",
+          },
+          body: new URLSearchParams({
+            contact: "@signal_holder.01",
+            interest: "cohort",
+            notes: "Migrating from hardware wallet",
+            source_page: "/work-with-me/",
+            website_url: "",
+          }).toString(),
+        }),
+        s.env
+      )
+      assert.equal(formResp.status, 303)
+      assert.equal(
+        formResp.headers.get("Location"),
+        "https://btcpavao.com/work-with-me/?waitlist=confirmed#cohort"
+      )
+      assert.equal(s.emails.length, 2)
+      assert.equal(s.emails[1].replyTo, undefined)
+
+      // Honeypot check: suppresses rate limit & email silently
+      const callsBeforeHp = s.calls.length
+      const hpJson = await callWaitlist({
+        contact: "bot@example.com",
+        interest: "cohort",
+        notes: "",
+        source_page: "/work-with-me/",
+        website_url: "https://spam.example",
+      })
+      assert.equal(hpJson.status, 200)
+      assert.equal(s.calls.length, callsBeforeHp)
+      assert.equal(s.emails.length, 2)
+
+      // Privacy guard blocks BIP39 words and stack balances
+      const sensitiveSeed = await callWaitlist({
+        contact: "holder@example.com",
+        interest: "cohort",
+        notes: "abandon ability able about above",
+        source_page: "/work-with-me/",
+        website_url: "",
+      })
+      assert.equal(sensitiveSeed.status, 422)
+
+      const sensitiveAmount = await callWaitlist({
+        contact: "holder@example.com",
+        interest: "cohort",
+        notes: "Securing 12.5 BTC",
+        source_page: "/work-with-me/",
+        website_url: "",
+      })
+      assert.equal(sensitiveAmount.status, 422)
+
+      // Rate limit enforcement
+      const limitedSetup = setup({ rate: false })
+      const limitedResp = await limitedSetup.handle(
+        new Request("https://btcpavao.com/api/cohort-waitlist", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Origin: limitedSetup.env.APP_ORIGIN,
+            "CF-Connecting-IP": "198.51.100.79",
+          },
+          body: JSON.stringify({
+            contact: "holder@example.com",
+            interest: "cohort",
+            notes: "",
+            source_page: "/work-with-me/",
+            website_url: "",
+          }),
+        }),
+        limitedSetup.env
+      )
+      assert.equal(limitedResp.status, 429)
     }
   )
   console.log(

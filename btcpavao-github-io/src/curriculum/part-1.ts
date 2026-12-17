@@ -40,6 +40,17 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Begin with the threat",
     optional: false,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "verify",
+        title: "Two ways through this curriculum: Fast-Track ISOs (Track A) vs. Stock Debian DIY (Track B)",
+        body: "Track A (recommended for macOS / Windows holders): read the Part I threat-model lessons, try the 15-minute Quick Bitcoin Core Practice, then use pre-configured Debian Vault v0.9.0 & Node v0.1.0-rc.5 ISOs—skipping manual playground Linux installs (1.21–1.23) and manual guix.sigs tarball unpacking (2.3). Track B (full DIY): install stock Debian Stable and upstream Bitcoin Core from scratch.",
+        url: "/bitcoin-core/start-here/",
+        ctaLabel: "Try 15-min Quick Practice",
+        secondaryUrl: "/bitcoin-core/debian-images/",
+        secondaryLabel: "View Vault & Node ISOs (Track A)",
+      },
+    ],
     takeaway:
       "Self-custody protects your ability to authorize payments and recover after failure. Choosing equipment comes after identifying the threats.",
   },
@@ -113,6 +124,15 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Begin with the threat",
     optional: false,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "important",
+        title: "Stress-test your written threat model without entering secrets",
+        body: "Put your draft threat model through six real-world failure scenarios (device theft, spouse recovery, house fire, corrupted backups, and coercion) inside the zero-server Custody Red-Team Audit.",
+        url: "/bitcoin-core/red-team/",
+        ctaLabel: "Open Custody Red-Team Audit",
+      },
+    ],
     takeaway:
       "Your threat model names the failures you need to survive, the people who might attack you and the people who must be able to recover.",
   },
@@ -241,7 +261,7 @@ export const part1Lessons: PlayerLesson[] = [
     kind: "reading",
     explanation: [
       "The wallet keeps the information needed to receive and authorize payments. The node downloads Bitcoin data and checks it against consensus rules: the rules that determine which transactions and blocks it will accept.",
-      "A full validating node checks the chain locally. Bitcoin Core therefore gives you a wallet and a verifier in the same maintained project. We start here to understand Bitcoin through fewer additional layers. Core still depends on its implementation, your operating system and hardware. Its graphical application runs both; you do not need a separate server program just to use its windows and menus.",
+      "A full validating node checks the chain locally. Bitcoin Core therefore gives you a wallet and a verifier in the same maintained project. You start here to understand Bitcoin through fewer additional layers. Core still depends on its implementation, your operating system and hardware. Its graphical application runs both; you do not need a separate server program just to use its windows and menus.",
       "The jobs can also be separated. An online computer can validate and prepare payments without having private keys. An offline computer can hold the keys and sign a prepared payment without downloading the blockchain.",
     ],
     prerequisites: ["custody-economics"],
@@ -568,7 +588,7 @@ export const part1Lessons: PlayerLesson[] = [
     referenceVersion: "Bitcoin Core 31.1",
     explanation: [
       "I recommend dedicated generic hardware because it is replaceable, widely available and lets you choose the operating system and software. Recovery should not require one wallet-device manufacturer to remain in business.",
-      "A clean Linux computer gives us software we can inspect and documented operations we can repeat. Commodity hardware still has firmware and supply-chain trust; inspectable software does not make every chip verifiable. Dedicated signing appliances can constrain interaction, but add their own firmware, vendor and recovery dependencies.",
+      "A clean Linux computer gives you software you can inspect and documented operations you can repeat. Commodity hardware still has firmware and supply-chain trust; inspectable software does not make every chip verifiable. Dedicated signing appliances can constrain interaction, but add their own firmware, vendor and recovery dependencies.",
       "Use a supported ordinary computer, dedicate it to the task and keep the installation small. The argument is continuity and visible trust. The examples below explain particular failure classes; they are additional reading, not a reason to act from fear.",
     ],
     notes: [
@@ -576,10 +596,10 @@ export const part1Lessons: PlayerLesson[] = [
       "I recommend the second architecture. A Bitcoin-specific device makes its intended use legible to a seller, shipping provider or attacker who encounters it. A generic laptop is bought for many purposes. Its model alone gives much less evidence that its owner will store Bitcoin keys.",
       "That difference changes the economics of targeting. A list of wallet-device customers concentrates likely cryptocurrency users in one place. Finding a similarly relevant set of buyers among ordinary-computer customers takes additional information. This is an architectural judgment about target selection, not a measured claim that all attacks on generic hardware cost more.",
       "Even a perfectly manufactured hardware wallet retains that specialization. Its category also adds a manufacturer’s firmware, update process, component choices, recovery interface and continuity. Closed secure elements, where used, can make some physical attacks harder while limiting what an outsider can inspect. Checking software source cannot establish that a particular physical unit matches it.",
-      "These are the reasons hardware wallets are outside the recommended path. The incident examples below illustrate separate failure classes; they are not the foundation of the argument. We criticize the architecture and incentives, not the people who use these devices.",
+      "These are the reasons hardware wallets are outside the recommended path. The incident examples below illustrate separate failure classes; they are not the foundation of the argument. I criticize the architecture and incentives, not the people who use these devices.",
       "Hardware inspection is a separate problem. A backdoor is a hidden way to bypass the intended protection. Checking a downloaded program against a published fingerprint is cheap and repeatable. That establishes a file match, not the absence of malicious code. Establishing what every chip actually does can require specialist equipment and destructive examination. Research has demonstrated chip modifications that evade optical inspection. Reading published source code, checking a seal or using attestation, a device-authenticity check, cannot prove that all the hardware is free of backdoors. This limitation applies to ordinary computers too.",
-      "Attack and review have different economics. A thief can profit directly from a weakness. Preventing that loss requires someone to fund skilled reviewers, equipment and time. Public source code makes review possible; it does not tell us whether the relevant code path and the shipped device were examined thoroughly. The Coldcard case below shows why we do not equate available source with completed security review.",
-      "Some institutional custody systems use tools quite different from retail hardware wallets. Coinbase's 2025 annual report, for example, describes proprietary software and hardware security modules for cold-storage custody. A hardware security module is a specialized device for protecting cryptographic keys within a larger system. Security work on an institution's own system does not tell us how thoroughly a consumer product has been reviewed. A claim about review quality needs evidence of the work actually performed.",
+      "Attack and review have different economics. A thief can profit directly from a weakness. Preventing that loss requires someone to fund skilled reviewers, equipment and time. Public source code makes review possible; it does not tell you whether the relevant code path and the shipped device were examined thoroughly. The Coldcard case below shows why you should not equate available source with completed security review.",
+      "Some institutional custody systems use tools quite different from retail hardware wallets. Coinbase's 2025 annual report, for example, describes proprietary software and hardware security modules for cold-storage custody. A hardware security module is a specialized device for protecting cryptographic keys within a larger system. Security work on an institution's own system does not tell you how thoroughly a consumer product has been reviewed. A claim about review quality needs evidence of the work actually performed.",
     ],
     callouts: [
       {
@@ -681,7 +701,7 @@ export const part1Lessons: PlayerLesson[] = [
     notes: [
       "The economic argument concerns finding worthwhile targets. When a product already identifies likely cryptocurrency users, an attacker can spend less effort separating them from unrelated customers. A generic computer has many possible uses, so its purchase supplies less of that information. This can raise the effort needed to identify Bitcoin victims; it does not establish a universal cost advantage for every attack. Ordinary computers are also valuable targets for widespread malware.",
       "The risk continues after delivery. Customer records, branded support messages and update instructions can give criminals ways to approach the owner. Phishing means impersonating a trusted source to obtain a secret or induce a harmful action. Social engineering is the broader practice of manipulating a person into helping an attacker. A fake support agent asking for recovery words attacks the owner even when the device keeps its keys isolated.",
-      "We therefore leave retail hardware wallets out of this curriculum's savings setup. Their dedicated signing controls can simplify use, but they do not remove the purchase signal, vendor relationship or hardware-verification problem. Our choice avoids those Bitcoin-specific dependencies while accepting the work of maintaining a dedicated Linux computer. Verify the software, keep the signer offline, control physical access and rehearse recovery.",
+      "I therefore leave retail hardware wallets out of this curriculum's savings setup. Their dedicated signing controls can simplify use, but they do not remove the purchase signal, vendor relationship or hardware-verification problem. My choice avoids those Bitcoin-specific dependencies while accepting the work of maintaining a dedicated Linux computer. Verify the software, keep the signer offline, control physical access and rehearse recovery.",
     ],
     concepts: [],
     warnings: [],
@@ -716,7 +736,7 @@ export const part1Lessons: PlayerLesson[] = [
     notes: [
       "A complete wallet snapshot is not a backup of the entire custody setup. It does not supply a forgotten password, separate instructions, another participant's private keys, records kept in a different wallet, or changes made after the backup. Keep the recovery guide and password separately recoverable, refresh backups when the wallet changes, and test restoration. The node's public blockchain data can be downloaded again.",
       "Core's wallet encryption protects private key material; it does not encrypt all wallet metadata. Treat the backup as private financial information even when locked. A generic filename is not protection against someone who examines the file. Keep the private-key backup off the online computer and never upload it to this website.",
-      "We favor Core's long-running wallet-backup approach and its public development and review process. File formats and wallet features have changed over time, so test restoration with the version and wallet you actually use. Correctly generated BIP39 words can have strong randomness. Our objection is to treating them as the whole recovery plan and adding a recovery-word workflow that this Core setup does not need.",
+      "I favor Core's long-running wallet-backup approach and its public development and review process. File formats and wallet features have changed over time, so test restoration with the version and wallet you actually use. Correctly generated BIP39 words can have strong randomness. My objection is to treating them as the whole recovery plan and adding a recovery-word workflow that this Core setup does not need.",
     ],
     sources: [
       {
@@ -881,7 +901,7 @@ export const part1Lessons: PlayerLesson[] = [
     kind: "reading",
     explanation: [
       "A mnemonic checksum detects some transcription errors. It is calculated from the encoded data; it cannot tell whether a person, a secure generator or a published example chose that data.",
-      "In Sparrow 2.5.4, we opened New Wallet → New or Imported Software Wallet → Mnemonic Words (BIP39) → Use 24 Words. Pasting a public test vector corresponding to all-zero entropy produced “Valid checksum”; Create Keystore and Import Keystore then accepted it. This used a disconnected Signet test profile, with no funds. The deterministic public input was not a secret, regardless of its valid format.",
+      "In Sparrow 2.5.4, I opened New Wallet → New or Imported Software Wallet → Mnemonic Words (BIP39) → Use 24 Words. Pasting a public test vector corresponding to all-zero entropy produced “Valid checksum”; Create Keystore and Import Keystore then accepted it. This used a disconnected Signet test profile, with no funds. The deterministic public input was not a secret, regardless of its valid format.",
       "This does not mean Sparrow’s Generate New produces weak randomness. Importing existing words is a legitimate recovery capability. The lesson is that syntactic acceptance does not certify how the words were created. Never invent a mnemonic or fund one from an example.",
       "Core’s normal create-wallet flow generates its own root key material and does not present a field for choosing root words. Secure defaults matter because a first-time user does not yet know which mistakes are fatal.",
     ],
@@ -986,7 +1006,7 @@ export const part1Lessons: PlayerLesson[] = [
     explanation: [
       "Bitcoin Core does not make a compromised computer trustworthy. A malicious operating system can capture a passphrase or interfere with signing. Firmware and physical access remain relevant on generic hardware. An offline signer reduces routine network exposure, but transferred files and handling procedures still need discipline.",
       "Core cannot recover a forgotten strong passphrase for you. A backup can be lost, corrupted or too old to include a later wallet change. Encryption protects private key material; it does not hide all wallet metadata. Software downloads must be authenticated, and updates need a deliberate procedure.",
-      "These are the boundaries of the model we recommend, not reasons to abandon it. The practical part addresses them through minimal installations, independent transaction review, separated passphrases, redundant current backups and demonstrated recovery.",
+      "These are the boundaries of the model I recommend, not reasons to abandon it. The practical part addresses them through minimal installations, independent transaction review, separated passphrases, redundant current backups and demonstrated recovery.",
     ],
     prerequisites: ["software-continuity"],
     sources: [
@@ -1096,6 +1116,15 @@ export const part1Lessons: PlayerLesson[] = [
     chapter: "Start clean and verify",
     optional: false,
     sourceReviewed: "2026-09-13",
+    callouts: [
+      {
+        kind: "mental-model",
+        title: "Part II stays 100% free — or build live alongside a 12-person cohort",
+        body: "Self-directed builders can continue directly to Part II (Master the Simple System) free forever. If you want structured accountability deploying and recovery-testing two ThinkPads live with feedback, join the 12-seat Live Cohort Bootcamp waitlist.",
+        url: "/work-with-me/#cohort",
+        ctaLabel: "Join 12-Seat Cohort Waitlist",
+      },
+    ],
     scenarioDrill: {
       id: "drill-sha256-without-pgp",
       prompt:

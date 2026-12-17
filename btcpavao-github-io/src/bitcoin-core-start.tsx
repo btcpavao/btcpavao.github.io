@@ -15,7 +15,10 @@ import {
   ShieldAlert,
 } from "lucide-react"
 
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
 import { Button } from "@/components/ui/button"
+import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import {
@@ -23,9 +26,8 @@ import {
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH,
   START_HERE_PATH,
+  SUPPORT_PATH,
 } from "@/routes"
-
-const SITE_URL = "https://btcpavao.com"
 
 const downloadUrl = "https://bitcoincore.org/en/download/"
 const verifyVaultUrl = DEBIAN_IMAGES_PATH + "#verify-vault-download"
@@ -90,6 +92,10 @@ export function BitcoinCoreStartPage() {
         Skip to lesson
       </a>
       <SiteHeader />
+      <CoreBreadcrumb
+        currentHref={START_HERE_PATH}
+        currentLabel="Quick Core Practice"
+      />
 
       <main id="lesson">
         <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
@@ -142,14 +148,14 @@ export function BitcoinCoreStartPage() {
             className="mt-8"
             goal="Create an empty wallet and identify the files and passphrases you need to recover it."
             difficulty="Beginner"
-            estimatedTime={vault ? "30–45 minutes once the verified Vault boot USB is ready." : "30–45 minutes for the wallet exercise. Allow extra time for downloading and verifying Core."}
+            estimatedTime={vault ? "15–30 minutes for the empty-wallet exercise once the verified Vault boot USB is ready." : "15–30 minutes for the empty-wallet exercise, plus download verification."}
             realBitcoin="Use an unfunded, disposable practice wallet."
             softwareVersion={vault ? "Bitcoin Core 32.1 in Vault v0.9.0" : "Bitcoin Core 32.1"}
             operatingSystems={vault ? "Vault runs Debian 13 on supported amd64 (64-bit Intel or AMD) computers." : "macOS 14 or later (Intel or Apple silicon), Windows 10 version 1903 or later, or a maintained Linux distribution."}
             recommendedOs={vault ? "Start Vault from USB in Live RAM mode for this exercise." : "Use a maintained operating system on a computer you already know."}
             prerequisites={vault ? "A Vault boot USB, a separate removable backup drive and separate passphrase records. Use the native macOS package for Core on an Apple silicon Mac." : "A separate practice environment, removable backup media and a separate passphrase record."}
             outcome="A backup outside the working session and a recorded address and label to compare when you restore it."
-            lastReviewed={vault ? "November 26, 2026. On Vault v0.9.0 we restored an encrypted backup from a virtual USB drive after restarting and matched the original receiving address and label." : "Instructions reviewed against the Bitcoin Core 32.1 release on November 11, 2026. The focused guide labels each practical test by platform."}
+            lastReviewed={vault ? "November 26, 2026. On Vault v0.9.0 I restored an encrypted backup from a virtual USB drive after restarting and matched the original receiving address and label." : "Instructions reviewed against the Bitcoin Core 32.1 release on November 11, 2026. The focused guide labels each practical test by platform."}
           />
 
           <div className="mt-10 rounded-[28px] bg-card p-6 shadow-[var(--shadow-border)] sm:p-8">
@@ -294,7 +300,7 @@ export function BitcoinCoreStartPage() {
                   href={DEBIAN_IMAGES_PATH + "#ask-feedback"}
                   className="inline-flex min-h-11 items-center justify-center text-center text-sm font-semibold text-white underline underline-offset-4"
                 >
-                  Tell Pavao what worked or where you got stuck
+                  Tell me what worked or where you got stuck
                 </a>
               )}
               <a
@@ -312,17 +318,23 @@ export function BitcoinCoreStartPage() {
             </div>
           </div>
         </section>
+
+        <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20">
+          <ContextualNextSteps
+            variant="course-and-manuals"
+            selfGuidedPrimary={{
+              label: "Continue to Core 32.1 Wallet Manual →",
+              href: `${walletGuide}#step-8`,
+            }}
+            selfGuidedSecondary={{
+              label: "Support open work via Value for Value →",
+              href: SUPPORT_PATH,
+            }}
+          />
+        </section>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-xs text-muted-foreground">
-        <p>
-          Practical education and guidance. Not investment, legal, or tax
-          advice.
-        </p>
-        <p className="mt-2">
-          {SITE_URL.replace("https://", "")} · {START_HERE_PATH}
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

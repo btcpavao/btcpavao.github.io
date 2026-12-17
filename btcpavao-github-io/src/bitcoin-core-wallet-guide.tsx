@@ -17,7 +17,6 @@ import {
   type ReactNode,
 } from "react"
 import {
-  ArrowLeft,
   Brain,
   Check,
   CheckCircle2,
@@ -31,18 +30,20 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
+import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { ConsultingInvitation } from "@/components/consulting-invitation"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import { ValueForValueCard } from "@/components/value-for-value"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
-  EN_BITCOIN_CORE_SERIES_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
+  SUPPORT_PATH,
 } from "@/routes"
+import { SITE_URL } from "@/site-config"
 import { SOCIAL_CARD_IMAGES } from "@/social-card-images"
 
-const SITE_URL = "https://btcpavao.com"
 const STEP_STORAGE_KEY = "btcpavao-core-wallet-guide-steps-v2"
 const CHECKLIST_STORAGE_KEY = "btcpavao-core-wallet-guide-checklist-v2"
 const LEGACY_STEP_STORAGE_KEY = "btcpavao-core-wallet-guide-steps-v1"
@@ -174,7 +175,7 @@ const legacySteps: GuideStep[] = [
     content: (
       <p>
         Bitcoin Core can run and stay synchronized without a wallet loaded. In
-        this exercise, we start from that state and create a new wallet from
+        this exercise, you start from that state and create a new wallet from
         scratch.
       </p>
     ),
@@ -231,7 +232,7 @@ const legacySteps: GuideStep[] = [
         <p>
           Select <strong>Encrypt Wallet</strong>, then choose <strong>Create</strong>. This protects the secret keys
           that approve payments. You will need your wallet passphrase to use
-          those keys to sign a transaction — in other words, to authorize spending.
+          those keys to sign a transaction to authorize spending.
         </p>
         <p>
           Someone with a copy of this wallet can still view its addresses,
@@ -296,7 +297,7 @@ const legacySteps: GuideStep[] = [
         <p>
           The calculator gives you a rough feel for that relationship. Under its
           starting assumptions, eight random words imply an enormous guessing
-          cost — and so do seven and even six. Move the slider through six,
+          cost, and so do seven and even six. Move the slider through six,
           seven and eight words and compare the numbers yourself. Fewer random
           words are generally easier to remember but offer less protection
           against guessing; more words offer more protection but are harder to
@@ -435,15 +436,13 @@ const legacySteps: GuideStep[] = [
           Encrypting a file does not make an infected computer safe.
         </p>
         <p>
-          <strong>
-            Before continuing, choose the environment deliberately.
-          </strong>{" "}
-          For meaningful amounts, I do not recommend creating or unlocking a
-          wallet on your daily computer. Browsers, extensions, email attachments
-          and everyday software expose that machine to malware. An antivirus or
-          anti-malware scan reporting “clean” does not establish that it is safe
-          to handle wallet secrets. Even after cleanup, that residual risk is
-          too high for serious savings in my view.
+          Before continuing, choose the environment deliberately. For long-term
+          savings, I do not recommend creating or unlocking a wallet on your daily
+          computer. Browsers, extensions, email attachments, and everyday
+          software expose that machine to malware. An antivirus or anti-malware
+          scan reporting “clean” does not establish that it is safe to handle
+          wallet secrets. Even after cleanup, that residual risk is too high for
+          serious savings in my view.
         </p>
         <p>
           Use a dedicated generic computer with a fresh Linux installation. My
@@ -556,9 +555,9 @@ const legacySteps: GuideStep[] = [
           With one GPG layer, you have <strong>three things to keep</strong>:
         </p>
         <ul>
-          <li><strong>The GPG-encrypted file</strong> — the backup containing your wallet.</li>
-          <li><strong>The GPG passphrase</strong> — opens that file.</li>
-          <li><strong>The Bitcoin Core passphrase</strong> — unlocks the wallet’s keys to approve payments.</li>
+          <li><strong>The GPG-encrypted file:</strong> the backup containing your wallet.</li>
+          <li><strong>The GPG passphrase:</strong> opens that file.</li>
+          <li><strong>The Bitcoin Core passphrase:</strong> unlocks the wallet’s keys to approve payments.</li>
         </ul>
         <p>
           Keep more than one copy of <strong>each</strong>, in separate locations.
@@ -869,10 +868,10 @@ const steps: GuideStep[] = [
           Generating another receiving address advances to a new entry.</p>
         <p>In the pictured Regtest exercise, Core wrote the original wallet snapshot, then GnuPG encrypted it
           using a separate passphrase. After stopping Core and removing the original practice data and plaintext
-          snapshot, we decrypted the backup and restored it in a fresh data directory. The recovered file
+          snapshot, I decrypted the backup and restored it in a fresh data directory. The recovered file
           matched the original snapshot byte for byte.</p>
         <p>Core opened the restored wallet with a zero balance and its keys locked. It refused to sign a test message
-          until we entered the original Core passphrase. We signed a short message with a separate legacy address in
+          until I entered the original Core passphrase. I signed a short message with a separate legacy address in
           this wallet, verified the signature and locked the wallet again. This local test required no payment.</p>
         <p>To check that a restored wallet can also authorize a payment, follow the
           <ResourceLink href={vaultLesson("first-offline-signed-transaction")}> first offline-signed Regtest payment</ResourceLink>,
@@ -1463,7 +1462,8 @@ function ArchitectureDiagram({ onOpen }: { onOpen: (image: GuideImage, opener: H
       </h2>
       <p className="mt-5 max-w-3xl leading-8 text-muted-foreground">
         This optional two-computer exercise comes after the single-wallet restore.
-        Vault v0.9.0 holds the private signing wallet offline. Node v0.1.0-rc.4
+        Vault v0.9.0 holds the private signing wallet offline. Node v0.1.0-rc.5
+        (pictured in earlier RC4 VMs; current download is v0.1.0-rc.5)
         tracks payments, prepares proposals and broadcasts signed transactions online.
         <ResourceLink href={DEBIAN_IMAGES_PATH + "#verify-node-download"}>Check the Node download</ResourceLink> before installation.
         Both include Bitcoin Core 32.1. Current interface captures use disposable test VMs;
@@ -1556,19 +1556,11 @@ export function BitcoinCoreWalletGuidePage() {
       </a>
 
       <SiteHeader />
-      <div className="border-b border-border/60 bg-background/92">
-        <div className="mx-auto flex min-h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-          <HeaderProgress completed={completedCount} total={steps.length} />
-          <a
-            href={EN_BITCOIN_CORE_SERIES_PATH}
-            aria-label="Back to Bitcoin Core guides"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-muted-foreground transition-[color,background-color,transform] duration-200 hover:bg-card hover:text-foreground active:scale-[0.96] sm:px-4"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Bitcoin Core</span>
-          </a>
-        </div>
-      </div>
+      <CoreBreadcrumb
+        currentHref={BITCOIN_CORE_WALLET_GUIDE_PATH}
+        currentLabel="Core 32.1 Wallet Manual"
+        rightSlot={<HeaderProgress completed={completedCount} total={steps.length} />}
+      />
 
       <main id="guide">
         <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">
@@ -1619,7 +1611,7 @@ export function BitcoinCoreWalletGuidePage() {
             recommendedOs={vault ? "Use Vault offline on a dedicated compatible computer. Both live and installed modes start each private session in RAM." : "For this empty-wallet exercise, use a maintained desktop OS. For serious funds, I recommend a dedicated computer with a fresh Debian Stable installation."}
             prerequisites={vault ? "Verified Vault ISO, a separate external backup medium, and separate records for the Core and GPG passphrases." : "Verified Bitcoin Core, a separate practice environment and backup destination, and separate passphrase records."}
             outcome="A restored practice wallet with the same receiving address and label."
-            lastReviewed="November 26, 2026 · Current Vault v0.9.0 and Node v0.1.0-rc.4 interface captures use disposable offline VMs and unfunded wallets. Earlier Debian 13 Regtest examples use Bitcoin Core 32.1. macOS reference screens use Core 31.1 and were reviewed on October 16, 2026."
+            lastReviewed="November 26, 2026 · Current Vault v0.9.0 and Node v0.1.0-rc.5 (pictured on RC4) interface captures use disposable offline VMs and unfunded wallets. Earlier Debian 13 Regtest examples use Bitcoin Core 32.1. macOS reference screens use Core 31.1 and were reviewed on October 16, 2026."
           />
 
           <div className="mt-10 grid gap-4 rounded-[28px] bg-card p-5 shadow-[var(--shadow-border)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-7">
@@ -1837,7 +1829,7 @@ export function BitcoinCoreWalletGuidePage() {
           <h2 className="mb-4 text-2xl font-bold">Before you commit serious funds</h2>
           <p className="mb-6 max-w-3xl text-base leading-8 text-muted-foreground">
             Completing this exercise is a learning milestone. Before deploying
-            meaningful savings, work through the full self-custody curriculum,
+            long-term savings, work through the full self-custody curriculum,
             rehearse recovery and prepare a dedicated computer with a fresh Linux
             installation. I would not use a daily computer for that job, even if
             antivirus or anti-malware software says it is clean. A scan cannot
@@ -1846,21 +1838,34 @@ export function BitcoinCoreWalletGuidePage() {
           <a className="mb-10 inline-flex min-h-12 items-center rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-primary-foreground" {...articleLinkProps(EN_BITCOIN_CORE_CURRICULUM_PATH)}>
             Continue with the self-custody curriculum
           </a>
-          <ConsultingInvitation
-            question="Want to prove your own backup and recovery plan?"
-            detail="Bring one question from this exercise: what to back up, where to keep passphrases, or how to check a restore before using real funds."
+          <ContextualNextSteps
+            variant="course-and-manuals"
             className="mb-10"
+            selfGuidedPrimary={{
+              label: "Continue with the self-custody curriculum →",
+              href: EN_BITCOIN_CORE_CURRICULUM_PATH,
+            }}
+            selfGuidedSecondary={{
+              label: "Support open work via Value for Value →",
+              href: SUPPORT_PATH,
+            }}
+            guidedEyebrow="Live Recovery Drill · Settled in BTC"
+            guidedHeading="Prove clean-hardware disaster recovery and heir readiness live."
+            guidedCopy="A backup you have only tested on the same machine is still an assumption. Together we can set up Vault and Node on two laptops, verify restoration from scratch on clean hardware, and write a plain-English recovery protocol for your spouse or heirs."
+            guidedPrimary={{
+              label: "Private 1-on-1 Recovery Drill & Vault Setup",
+              href: "/work-with-me/#private-vault",
+            }}
+            guidedSecondary={{
+              label: "Or join the 12-seat Live Cohort Bootcamp Waitlist →",
+              href: "/work-with-me/#cohort",
+            }}
           />
           <ValueForValueCard language="en" />
         </div>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-xs leading-6 text-muted-foreground">
-        <p>Educational material, not investment, legal, or tax advice.</p>
-        <p>
-          {SITE_URL.replace("https://", "")} · {BITCOIN_CORE_WALLET_GUIDE_PATH}
-        </p>
-      </footer>
+      <SiteFooter />
 
       {gallery && <ImageViewer {...gallery} opener={lightboxOpener} onClose={() => setGallery(null)} />}
     </div>

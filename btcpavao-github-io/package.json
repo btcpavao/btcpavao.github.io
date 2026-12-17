@@ -19,6 +19,7 @@
     "verify:articles": "node scripts/verify-article-browser.mjs",
     "verify:questions": "node scripts/verify-curriculum-questions.mjs",
     "verify:worker": "node scripts/verify-ask-pavao-worker.mjs",
+    "verify:red-team": "node scripts/verify-red-team.mjs",
     "typecheck:worker": "tsc -p tsconfig.worker.json",
     "worker:types": "wrangler types worker/env.d.ts --env-interface AskPavaoEnv --include-runtime false --strict-vars false",
     "worker:check": "wrangler deploy --dry-run --outdir .cache/worker-build",
@@ -28,6 +29,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.8",
+    "@google/genai": "^3.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0",

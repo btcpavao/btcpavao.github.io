@@ -17,6 +17,8 @@ const sources = {
   xArticle4: "articles/we-made-bitcoin-self-custody-harder-than-it-had-to-be/00.webp",
 
   homepage: "btcpavao-home-share-v3.jpg",
+  workWithMe: "software/illustrations/origin/two-computer-workbench.webp",
+  media: "btcpavao-home-share-v3.jpg",
   default: "og-image-v2.jpg",
   debianImages: "software/illustrations/origin/two-computer-workbench.webp",
   bitcoinCore: "bitcoin-core-entropija-cover-v2-share.jpg",
