@@ -261,10 +261,10 @@ export function CustodyFragilityCheck({
           </ul>
           <div className="mt-5 flex flex-col gap-3 border-t border-border/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-5 text-muted-foreground">
-              Run the full 6-scenario Hostile Red-Team Audit, get a staged
-              Vault/Node Migration Runbook, and print your Zero-Secret Family
-              Continuity Manual (free 3-PDF sample blueprint · optional $129
-              BTC/Lightning workspace · zero secrets).
+              Run the full 6-scenario Hostile Red-Team Self-Audit in your
+              browser and inspect or print the 3-PDF Continuity Blueprint and
+              pen-ready Family Manual (100% free · zero accounts · zero
+              secrets).
             </p>
             <a
               href={RED_TEAM_PATH}

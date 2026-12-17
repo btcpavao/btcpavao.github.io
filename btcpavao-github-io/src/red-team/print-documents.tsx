@@ -125,12 +125,14 @@ export function PrintDocuments({
   deterministicAudit,
   blueprint,
   isSample = false,
+  initialDoc = "audit",
 }: {
   deterministicAudit: DeterministicAudit
   blueprint: BlueprintDocumentPack
   isSample?: boolean
+  initialDoc?: ActiveDoc
 }) {
-  const [activeDoc, setActiveDoc] = useState<ActiveDoc>("audit")
+  const [activeDoc, setActiveDoc] = useState<ActiveDoc>(initialDoc)
 
   function handleDownloadMarkdown() {
     const md = buildMarkdownExport(deterministicAudit, blueprint)

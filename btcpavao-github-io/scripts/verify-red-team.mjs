@@ -440,6 +440,55 @@ try {
     }
   )
 
+  await check(
+    "Public /bitcoin-core/red-team/ removes $129 paywall, hides RT1 behind ?operator=1, and exposes free 6-scenario audit + /work-with-me/ bridge",
+    async () => {
+      const pageSrc = await readFile("src/red-team/red-team-page.tsx", "utf8")
+      assert.ok(!pageSrc.includes("$129"), "src/red-team/red-team-page.tsx must not contain $129")
+      assert.ok(
+        !pageSrc.includes("OPENNODE_CHECKOUT_URL"),
+        "src/red-team/red-team-page.tsx must not reference OPENNODE_CHECKOUT_URL"
+      )
+      assert.ok(
+        pageSrc.includes('params.get("operator") === "1"') &&
+          pageSrc.includes('window.location.hash === "#operator"'),
+        "Operator RT1 gate must check ?operator=1 or #operator"
+      )
+
+      const fragSrc = await readFile(
+        "src/components/custody-fragility-check.tsx",
+        "utf8"
+      )
+      assert.ok(!fragSrc.includes("$129"), "custody-fragility-check.tsx must not mention $129")
+
+      let builtHtml = null
+      try {
+        builtHtml = await readFile("dist/bitcoin-core/red-team/index.html", "utf8")
+      } catch {
+        // Optional when run before build; asserted whenever dist/ exists.
+      }
+      if (builtHtml) {
+        assert.ok(!builtHtml.includes("$129"), "Built /bitcoin-core/red-team/ must not contain $129")
+        assert.ok(
+          !builtHtml.includes("Enter operator RT1 access token"),
+          "Built /bitcoin-core/red-team/ must hide RT1 token form in default public HTML"
+        )
+        assert.ok(
+          builtHtml.includes("Fire or single-location physical destruction") &&
+            builtHtml.includes("Metadata, derivation path, and descriptor lockout"),
+          "Built /bitcoin-core/red-team/ must render the 6 deterministic scenarios immediately"
+        )
+        assert.ok(
+          builtHtml.includes("/bitcoin-core/self-custody/") &&
+            builtHtml.includes("/bitcoin-core/debian-images/") &&
+            builtHtml.includes("/work-with-me/#diagnostic") &&
+            builtHtml.includes("/work-with-me/#private-vault"),
+          "Built /bitcoin-core/red-team/ must include self-guided and /work-with-me/ bridge links"
+        )
+      }
+    }
+  )
+
   console.log(`\n${checks} Red-Team architecture, security, and Worker checks passed.`)
 } finally {
   await rm(dir, { recursive: true, force: true })
