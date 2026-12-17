@@ -17,7 +17,7 @@ export const VIDEO_CATALOG: Record<VideoCatalogKey, VideoCatalogEntry> = {
     key: "iso_verification",
     title: "Verify Debian Vault & Node Images (PGP + SHA-256)",
     description:
-      "Confirm signed checksums against Pavao's verified OpenPGP key before flashing any USB installer.",
+      "Confirm signed checksums against my verified OpenPGP key before flashing any USB installer.",
     fallbackPath: "/bitcoin-core/debian-images/verification/",
     fallbackLabel: "Debian image verification guide",
     videoUrl: null,

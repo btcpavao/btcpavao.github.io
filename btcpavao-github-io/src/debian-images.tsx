@@ -257,7 +257,7 @@ export function DebianImagesPage() {
         <section id="setup-guides" className="iso-guides-group" aria-labelledby="setup-guides-heading">
           <div className="iso-guides-heading">
             <h2 id="setup-guides-heading">Setup guides</h2>
-            <a href="#ask-pavao">Ask Pavao a question</a>
+            <a href="#ask-pavao">Ask me a question</a>
           </div>
           <details name="iso-setup-guide" className="iso-reference-panel iso-guide">
             <summary><Usb aria-hidden="true" /><span>Start Vault and back up an empty wallet</span><ChevronDown aria-hidden="true" /></summary>
@@ -481,10 +481,10 @@ export function DebianImagesPage() {
             Hostile-review your custody architecture before funding it
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base">
-            Pressure-test your setup across six failure scenarios—physical
+            Pressure-test your setup across six failure scenarios (physical
             targetedness, fire or device loss, passphrase bitrot, multisig
             metadata lockout, vendor supply-chain risk, and primary-holder
-            death—with zero secrets shared.
+            death) with zero secrets shared.
           </p>
           <a
             href={RED_TEAM_PATH}

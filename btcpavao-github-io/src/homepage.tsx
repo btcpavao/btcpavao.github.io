@@ -41,7 +41,7 @@ const pathTopics = [
       "Align household cash flow, zero debt, and long-term custody under clear rules. Build coherent household or treasury discipline for zero-based cash flow and long-term conviction.",
     topics: [
       "Zero-based budgeting, liquidity buffers, and treasury discipline",
-      "Debt elimination—Bitcoin and leverage do not mix",
+      "Debt elimination: Bitcoin and leverage do not mix",
       "Block-normalized power-law conviction across market cycles",
       "Household financial rules couples actually follow",
       "75-min private Diagnostic + 24-hour written roadmap",
@@ -52,9 +52,9 @@ const pathTopics = [
   },
   {
     eyebrow: "Path two · Open Curriculum & Implementation",
-    title: "Master Bitcoin Core—or deploy 1-on-1",
+    title: "Master Bitcoin Core, or deploy 1-on-1",
     description:
-      "Replace single-vendor signing gadgets with auditable Debian and Bitcoin Core workflows. Learn verified Debian Linux, disposable practice wallets, and recovery drills—or implement Vault & Node together 1-on-1.",
+      "Replace single-vendor signing gadgets with verifiable Debian and Bitcoin Core workflows. Learn Debian Linux, disposable practice wallets, and recovery drills, or set up Vault & Node with me 1-on-1.",
     topics: [
       "Threat-model the failures you actually need to survive",
       "Verify Debian Vault & Node ISOs via OpenPGP + SHA-256",
@@ -74,7 +74,7 @@ const custodyPracticeIntro =
 const coreStages = [
   {
     title: "Define your threat model",
-    copy: "Name the failures you actually need to survive—device loss, fire, coercion, inheritance, or theft—before choosing software.",
+    copy: "Name the failures you actually need to survive (device loss, fire, coercion, inheritance, or theft) before choosing software.",
   },
   {
     title: "Choose verifiable tools first",
@@ -94,7 +94,7 @@ const coreStages = [
   },
   {
     title: "Earn any extra policy complexity",
-    copy: "Multisig solves shared authorization—not bad backups. Only add threshold scripts when you can name the exact risk they remove.",
+    copy: "Multisig solves shared authorization, not bad backups. Only add threshold scripts when you can name the exact risk they remove.",
   },
 ]
 
@@ -291,7 +291,7 @@ export function Homepage() {
                 Proprietary Firmware, or Third-Party Custodians.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
-                First-principles Bitcoin Core education, auditable Debian{" "}
+                First-principles Bitcoin Core education, open-source Debian{" "}
                 <code className="font-mono text-[0.9em] text-foreground">Vault</code> &amp;{" "}
                 <code className="font-mono text-[0.9em] text-foreground">Node</code>{" "}
                 environments with published build recipes, source provenance,
@@ -336,18 +336,18 @@ export function Homepage() {
           <CredibilityStrip />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8">
           <SovereignCoreSchematic compact />
         </div>
 
-        <section className="px-4 sm:px-6 lg:px-8">
+        <section className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="principles-panel mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-[36px] px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-14 lg:py-16">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.22em] text-white/62 uppercase">
                 First principles
               </p>
               <h2 className="mt-4 max-w-[15ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-white sm:text-5xl">
-                Simplicity is fewer assumptions—not fewer clicks.
+                Simplicity is fewer assumptions, not fewer clicks.
               </h2>
             </div>
             <div className="space-y-5 text-base leading-8 text-white/76 sm:text-lg">
@@ -478,7 +478,7 @@ export function Homepage() {
                 <SectionIntro
                   eyebrow="The 6-stage curriculum"
                   title="One path from threat model to offline signing."
-                  copy={`${custodyPracticeIntro} Twelve core milestones across nineteen structured chapters move in strict sequence—from threat modeling and OS verification to air-gapped PSBT signing.`}
+                  copy={`${custodyPracticeIntro} Twelve core milestones across nineteen structured chapters move in strict sequence from threat modeling and OS verification to air-gapped PSBT signing.`}
                 />
                 <figure className="mt-10 rounded-[32px] bg-card p-2 shadow-[var(--shadow-border)]">
                   <picture>
@@ -640,8 +640,8 @@ export function Homepage() {
                   do not depend on a vendor surviving.
                 </p>
                 <p className="rounded-2xl bg-background p-5 text-sm leading-7 shadow-[var(--shadow-border)] sm:p-6">
-                  Why generic laptops + Debian Stable? Because commoditized,
-                  auditable Linux hardware keeps you free from supply-chain
+                  Why generic laptops + Debian Stable? Because commodity,
+                  inspectable Linux hardware keeps you free from supply-chain
                   specialties, proprietary firmware, and closed recovery flows.
                 </p>
               </div>
@@ -690,7 +690,9 @@ export function Homepage() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><DebianImagesNotice /></div>
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <DebianImagesNotice />
+        </div>
 
         <section
           id="writing"
@@ -782,7 +784,7 @@ export function Homepage() {
               />
             </figure>
             <div className="max-w-4xl">
-              <Eyebrow>About Pavao · {AUTHOR_ROLE_TITLE}</Eyebrow>
+              <Eyebrow>Operator Background · {AUTHOR_ROLE_TITLE}</Eyebrow>
               <h2 className="mt-4 max-w-[20ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] sm:text-5xl">
                 Six years operating on a Bitcoin standard and building verifiable
                 Bitcoin Core workflows.
@@ -790,7 +792,7 @@ export function Homepage() {
               <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
                 <div className="space-y-5 text-base leading-8 text-muted-foreground">
                   <p>
-                    I’m Pavao—a <strong className="font-semibold text-foreground">{AUTHOR_ROLE_TITLE}</strong>. Living on a full Bitcoin standard since 2020 and working for six years alongside Dr. Saifedean Ammous (<span className="text-foreground">saifedean.com</span> / <em>The Bitcoin Standard Podcast</em>, featured guest on{" "}
+                    I’m Pavao, a <strong className="font-semibold text-foreground">{AUTHOR_ROLE_TITLE}</strong>. Living on a full Bitcoin standard since 2020 and working for six years alongside Dr. Saifedean Ammous (<span className="text-foreground">saifedean.com</span> / <em>The Bitcoin Standard Podcast</em>, featured guest on{" "}
                     <a
                       href={`${MEDIA_PATH}#ep-341`}
                       className="font-semibold text-foreground underline decoration-primary/45 underline-offset-4 hover:text-primary"
@@ -815,8 +817,8 @@ export function Homepage() {
                     </h3>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
                       Zero hardware-wallet kickbacks, zero paid sponsors, and
-                      zero customer databases—so every custody architecture
-                      choice stays 100% independent.
+                      zero customer databases, so every custody choice stays
+                      100% independent.
                     </p>
                   </li>
                   <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
@@ -841,7 +843,8 @@ export function Homepage() {
                       >
                         1-on-1 or in a 12-seat cohort
                       </a>{" "}
-                      when execution certainty matters most.
+                      when getting the setup right and proving recovery matters
+                      most.
                     </p>
                   </li>
                 </ul>
@@ -895,7 +898,7 @@ export function Homepage() {
 
         <section
           id="work-with-me"
-          className="scroll-mt-24 px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"
+          className="scroll-mt-24 px-4 pt-4 pb-16 sm:px-6 sm:pt-6 sm:pb-20 lg:px-8"
         >
           <div className="final-cta mx-auto grid max-w-7xl grid-cols-1 gap-10 overflow-hidden rounded-[36px] px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-14 lg:py-16">
             <div className="max-w-3xl">
@@ -903,11 +906,12 @@ export function Homepage() {
                 The Red Hat Model for Sovereign Bitcoin
               </p>
               <h2 className="mt-4 max-w-[18ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-white sm:text-5xl">
-                Build it yourself for free—or deploy it 1-on-1 with certainty.
+                Build it yourself for free, or set it up 1-on-1 with a tested
+                restore.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/74 sm:text-lg">
                 Every course lesson, Core 32.1 manual, and Debian ISO on this
-                site stays 100% open. When you are securing meaningful savings
+                site stays 100% open. When you are securing long-term savings
                 and want live PGP verification, clean-hardware disaster recovery
                 drills, and a plain-English heir runbook, work with me directly.
               </p>

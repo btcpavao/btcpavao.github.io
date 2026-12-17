@@ -168,7 +168,7 @@ export function CurriculumOverview({
           </p>
           <p className="leading-6 text-muted-foreground md:border-l md:border-border/60 md:pl-6">
             <strong className="font-semibold text-foreground">
-              Securing meaningful BTC?
+              Securing long-term BTC?
             </strong>{" "}
             Deploy &amp; recovery-test the two-laptop Vault &amp; Node live →{" "}
             <a
@@ -300,7 +300,7 @@ export function CurriculumOverview({
                   <a href={DEBIAN_IMAGES_PATH} className="underline underline-offset-4">
                     <code>Vault v0.9.0</code> &amp; <code>Node v0.1.0-rc.5</code> ISOs
                   </a>{" "}
-                  with Core 32.1 built in—skipping manual playground Linux
+                  with Core 32.1 built in. This skips manual playground Linux
                   installs (1.21–1.23) and manual <code>guix.sigs</code>{" "}
                   unpacking (2.3).
                 </p>
@@ -360,8 +360,8 @@ export function CurriculumOverview({
                 </h3>
                 <p className="course-track-card__body">
                   Move off a vendor device cleanly via a verified descriptor
-                  vault, staged UTXO sweeps, and a timed decommission—never
-                  importing the old seed.
+                  vault, staged UTXO sweeps, and a timed decommission. Never
+                  import the old seed.
                 </p>
                 <button
                   type="button"

@@ -52,7 +52,7 @@ export function PgpProvenanceCallout({
 
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
         All releases build strictly on upstream Debian 13, Bitcoin Core 32.1,
-        and KeePassXC 2.8.0 (upstream AppImage in Vault v0.9.0; stock Debian 13 APT provides 2.7.10+dfsg1-1) signatures. Verify Pavao&apos;s release signing key
+        and KeePassXC 2.8.0 (upstream AppImage in Vault v0.9.0; stock Debian 13 APT provides 2.7.10+dfsg1-1) signatures. Verify my release signing key
         fingerprint via{" "}
         <a href={PGP_PUBLIC_KEY_PATH}>btcpavao-pgp.asc</a> or{" "}
         <a href={PGP_VERIFICATION_GUIDE_PATH}>pgp.txt</a>, then verify the

@@ -172,17 +172,17 @@ export function DebianImageVerification() {
         Before you put a wallet on a computer, you can ask what will run when it starts.
         An ISO is one downloadable file containing the operating system, applications and settings that
         start when you boot the USB stick. Think of a fitted tool case. Debian, Bitcoin Core and
-        KeePassXC supply tools. Pavao chooses what goes in the case, fits the pieces together and
-        supplies instructions for making another. Verifying the download identifies the case you received.
+        KeePassXC supply tools. I choose what goes in the case, fit the pieces together and
+        publish instructions for making another. Verifying the download identifies the case you received.
         Building the image means following those instructions on your own computer.
       </p>
       <VerificationIllustration file="inside-the-iso"
         alt="An open tool case contains three ready-made tools. A hand fits a custom divider beside them using an assembly drawing."
-        caption="Debian supplies the system and many packages. The projects behind Bitcoin Core and KeePassXC publish their own software. Pavao’s build recipe selects versions, adds configuration and includes project code. Some components, including Vault’s file manager and installer, have published changes of their own." />
+        caption="Debian supplies the system and many packages. The projects behind Bitcoin Core and KeePassXC publish their own software. My build recipe selects versions, adds configuration and includes project code. Some components, including Vault’s file manager and installer, have published changes of their own." />
       <nav className="verification-map" aria-label="Choose a verification question">
         <a href="#signed-manifest"><Fingerprint aria-hidden="true" /><strong>Which ISO did I download?</strong><span>Check the release fingerprint</span></a>
         <a href="#upstream-programs"><PackageOpen aria-hidden="true" /><strong>Are the programs genuine?</strong><span>Compare with their publishers</span></a>
-        <a href="#review-project-code"><Braces aria-hidden="true" /><strong>What did Pavao change?</strong><span>Trace an action in the code</span></a>
+        <a href="#review-project-code"><Braces aria-hidden="true" /><strong>What did I change?</strong><span>Trace an action in the code</span></a>
         <a href="#rebuild-tutorial"><GitCompareArrows aria-hidden="true" /><strong>Can I make the same ISO?</strong><span>Build it and compare every byte</span></a>
       </nav>
       <p>
@@ -195,7 +195,7 @@ export function DebianImageVerification() {
       <h3 id="upstream-programs" className="learning-heading"><PackageOpen className="section-pictogram" aria-hidden="true" /><span>Where do the programs come from?</span></h3>
       <p>
         <strong>Upstream</strong> means the project that supplies a piece of software. For instance,
-        the Bitcoin Core developers publish the program that signs a transaction. BTC Pavao supplies
+        the Bitcoin Core developers publish the program that signs a transaction. I supply
         the Vault configuration that launches it offline and controls which exports it can save to USB.
         You can examine those two contributions separately.
       </p>
@@ -204,7 +204,7 @@ export function DebianImageVerification() {
           come as <strong>packages</strong> (bundles of program files). Debian signs its catalog.
           Its package manager, APT, checks the catalog’s signature, then follows its checksums down to
           the individual package. For example, the <code>gpg</code> program inside the earlier Vault v0.7.0 and the earlier signed Node RC2
-          matched Debian’s package <code>2.4.7-21+deb13u1+b5</code> byte for byte in our check.
+          matched Debian’s package <code>2.4.7-21+deb13u1+b5</code> byte for byte in my check.
           A package inventory lists the versions installed.{" "}
           <a href="https://www.debian.org/doc/manuals/debian-handbook/sect.package-authentication.en.html">How Debian authenticates packages</a>{" · "}
           <a href={vaultRepo + "/blob/" + vaultBuild.revision + "/tools/rebuild/inside.sh#L11-L45"}>How Vault checks the Debian snapshot</a></dd></div>
@@ -261,14 +261,14 @@ export function DebianImageVerification() {
       <p>
         <strong>Two different fingerprints appear in this check.</strong> One identifies a person’s signing key. The other identifies a file.</p>
       <figure className="verification-two-checks">
-        <figcaption>How the signed list connects Pavao to your download</figcaption>
+        <figcaption>How the signed list connects my key to your download</figcaption>
         <ol>
           <li><Fingerprint aria-hidden="true" /><span><strong>Known signing key → signed list</strong>
-            Confirm the key’s 40-character fingerprint with Pavao through a channel you already trust. GnuPG uses that public key and the
+            Confirm the key’s 40-character fingerprint through a channel you already trust. GnuPG uses that public key and the
             separate signature file (<code>SHA256SUMS.asc</code>) to authenticate the list.</span></li>
           <li><Disc3 aria-hidden="true" /><span><strong>Signed list → your ISO</strong>
             Calculate the ISO’s 64-character SHA-256. A match with the entry for your filename
-            means your copy contains the bytes covered by Pavao’s signature.</span></li>
+            means your copy contains the bytes covered by my signature.</span></li>
         </ol>
       </figure>
       <VerificationIllustration file="signed-list-and-file-match"
@@ -297,7 +297,7 @@ export function DebianImageVerification() {
             <summary>Get the source folder for my assistant</summary>
             <p>For Vault, follow the <a href={DEBIAN_IMAGES_PATH + "#verify-vault-download"}>Vault verifier setup</a> and confirm the signing-key fingerprint. The first block opens the verified Vault source in a new folder.</p>
             <SourceFolder product="Vault" />
-            <p>For Node, use a fresh directory on Debian 13 with curl, tar and sha256sum. The block checks the archive against the exact hash published here and extracts its tracked files into <code>node-inspection</code>. Compare the archival revision in <a href={nodeBuild.sourceCommitUrl}>SOURCE-COMMIT.txt</a> with the <a href={nodeBuild.proofUrl}>source provenance</a>. {nodeBuild.signatureStatus === "pending" && "Under the Release Candidate policy, detached OpenPGP .asc signing occurs at final v0.1.0 promotion—use the published SHA-256 and provenance records for RC testing."}</p>
+            <p>For Node, use a fresh directory on Debian 13 with curl, tar and sha256sum. The block checks the archive against the exact hash published here and extracts its tracked files into <code>node-inspection</code>. Compare the archival revision in <a href={nodeBuild.sourceCommitUrl}>SOURCE-COMMIT.txt</a> with the <a href={nodeBuild.proofUrl}>source provenance</a>. {nodeBuild.signatureStatus === "pending" && "Under the Release Candidate policy, detached OpenPGP .asc signing occurs at final v0.1.0 promotion. Use the published SHA-256 and provenance records for RC testing."}</p>
             <SourceFolder product="Node" />
             <VerificationShot shot={captures["node-revision"]} />
           </details>

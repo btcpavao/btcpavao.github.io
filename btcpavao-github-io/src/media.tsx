@@ -37,7 +37,7 @@ const TECHNICAL_DEMOS: TechnicalDemo[] = [
     category: "Provenance & Build Audit",
     title: "PGP & SHA-256 Verification for Debian Vault & Node ISOs",
     description:
-      "Confirm the 40-character signing key fingerprint, verify SHA256SUMS.asc, and inspect upstream Debian 13, Bitcoin Core 32.1, and KeePassXC 2.8.0 (upstream AppImage in Vault v0.9.0) artifacts before flashing a USB drive.",
+      "Confirm the 40-character signing key fingerprint, verify SHA256SUMS.asc, and inspect upstream Debian 13, Bitcoin Core 32.1, and KeePassXC 2.8.0 (upstream AppImage in Vault v0.9.0) files before flashing a USB drive.",
     interactiveHref: DEBIAN_IMAGE_VERIFICATION_PATH,
     interactiveLabel: "Open verification guide",
     watchUrl: null,
@@ -47,7 +47,7 @@ const TECHNICAL_DEMOS: TechnicalDemo[] = [
     category: "Two-Machine Signing",
     title: "Watch-Only Node to Offline RAM-Only Vault PSBT Signing",
     description:
-      "Construct an unsigned PSBT on the online watch-only Node, verify and sign strictly in volatile RAM on the air-gapped Vault, and broadcast cleanly without exposing keys.",
+      "Build an unsigned PSBT on the online watch-only Node, verify and sign strictly in volatile RAM on the air-gapped Vault, and broadcast cleanly without exposing keys.",
     interactiveHref: `${EN_BITCOIN_CORE_CURRICULUM_PATH}?setup=vault-node#lesson/first-offline-signed-transaction`,
     interactiveLabel: "Open interactive walkthrough",
     watchUrl: null,
@@ -57,7 +57,7 @@ const TECHNICAL_DEMOS: TechnicalDemo[] = [
     category: "Encrypted Backups",
     title: "AES-256 OpenPGP + KeePassXC Passphrase Clean-Hardware Restore",
     description:
-      "Separate high-entropy passphrases from machine-readable encrypted wallet backups and prove end-to-end restoration on a clean machine.",
+      "Separate high-entropy passphrases from machine-readable encrypted wallet backups and test end-to-end restoration on a clean machine.",
     interactiveHref: BITCOIN_CORE_WALLET_GUIDE_PATH,
     interactiveLabel: "Open Core 32.1 wallet manual",
     watchUrl: null,
@@ -67,7 +67,7 @@ const TECHNICAL_DEMOS: TechnicalDemo[] = [
     category: "Heir Continuity",
     title: "Zero-Secret Family Inheritance Runbook & Spouse Recovery Drill",
     description:
-      "Build a printable recovery playbook that lets trusted family members restore without third-party cosigners or exposing raw secrets inside wills.",
+      "Build a printable recovery playbook so trusted family members can restore without third-party cosigners or raw secrets inside wills.",
     interactiveHref: `${EN_BITCOIN_CORE_CURRICULUM_PATH}#curriculum-runbook-builder`,
     interactiveLabel: "Build recovery runbook",
     watchUrl: null,
@@ -75,10 +75,10 @@ const TECHNICAL_DEMOS: TechnicalDemo[] = [
 ]
 
 const EPISODE_341_TAKEAWAYS = [
-  "Why storing meaningful Bitcoin with plain Bitcoin Core on an ordinary, locally bought business laptop removes Bitcoin-branded shipping trails and hardware-wallet vendor dependencies.",
-  "Why BIP39 mnemonic seed rituals made the wrong thing human-readable—and how encrypted machine-readable wallet backups with separated high-entropy passphrases compare.",
+  "Why storing long-term Bitcoin with plain Bitcoin Core on an ordinary, locally bought business laptop removes Bitcoin-branded shipping trails and hardware-wallet vendor dependencies.",
+  "Why BIP39 mnemonic seed rituals made the wrong thing human-readable, and how encrypted machine-readable wallet backups with separated high-entropy passphrases compare.",
   "Why dedicated, single-purpose offline signing and online watch-only validation machines outperform general-purpose daily devices.",
-  "How to evaluate multisig from first principles: distinguishing genuine shared authorization needs from false security theater.",
+  "How to evaluate multisig from first principles by distinguishing genuine shared authorization needs from security theater.",
   "Why third-party custodians, KYC coordinator databases, and shipping trails create avoidable long-term honeypots.",
   "Why leverage, lending, and speculative gambling remain the fastest ways holders destroy otherwise solid Bitcoin stacks.",
 ] as const
@@ -168,8 +168,8 @@ export function MediaPage() {
               Interviews, Custody Debates &amp; Over-the-Shoulder Walkthroughs.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
-              Long-form discussions and technical demonstrations showing how
-              sovereign Bitcoin Core custody works on generic hardware—without
+              Long-form discussions and technical walkthroughs showing how
+              sovereign Bitcoin Core custody works on generic hardware, without
               proprietary signing devices or third-party trust.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -239,31 +239,54 @@ export function MediaPage() {
                     type="button"
                     onClick={() => setVideoLoaded(true)}
                     aria-label="Load and play The Bitcoin Standard Podcast Episode 341 video from youtube-nocookie.com"
-                    className="group relative flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-8"
+                    className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_22%_18%,rgba(124,201,255,0.16),transparent_45%),radial-gradient(circle_at_82%_80%,rgba(247,147,26,0.16),transparent_48%),linear-gradient(135deg,#071526_0%,#0c2540_55%,#091c32_100%)] p-5 text-left text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-8"
                   >
-                    <img
-                      src="/homepage-hero-v2.webp"
-                      alt=""
-                      width={1774}
-                      height={887}
-                      decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-                    />
-                    <div
+                    <svg
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09213a] via-[#09213a]/60 to-[#09213a]/75"
-                    />
+                      viewBox="0 0 1200 675"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+                    >
+                      <defs>
+                        <pattern
+                          id="ep341-studio-grid"
+                          width="48"
+                          height="48"
+                          patternUnits="userSpaceOnUse"
+                        >
+                          <path
+                            d="M 48 0 L 0 0 0 48"
+                            fill="none"
+                            stroke="rgba(255,255,255,0.14)"
+                            strokeWidth="1"
+                          />
+                        </pattern>
+                      </defs>
+                      <rect width="1200" height="675" fill="url(#ep341-studio-grid)" />
+                      <path
+                        d="M0 440 Q 150 385, 300 435 T 600 420 T 900 445 T 1200 410"
+                        fill="none"
+                        stroke="rgba(247,147,26,0.45)"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M0 470 Q 180 510, 360 460 T 720 480 T 1080 455 T 1200 475"
+                        fill="none"
+                        stroke="rgba(124,201,255,0.38)"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
                     <div className="relative flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-white">
                         <ShieldCheck className="size-3.5 text-[#7cc9ff]" aria-hidden="true" />
                         Privacy-First Embed · Zero Google Cookies Until Clicked
                       </span>
-                      <span className="font-mono text-xs text-white/75">
-                        youtube-nocookie.com
+                      <span className="rounded-full border border-white/15 bg-black/25 px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.08em] text-white/85">
+                        THE BITCOIN STANDARD PODCAST · EP. 341
                       </span>
                     </div>
                     <div className="relative flex flex-col items-center justify-center gap-3 py-4 text-center">
-                      <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-white/15 transition-[background-color,box-shadow] duration-200 group-hover:bg-[var(--primary-button-hover)] group-hover:ring-white/30 sm:size-20">
+                      <span className="grid size-16 place-items-center rounded-full bg-[var(--primary-button)] text-[var(--primary-button-foreground)] shadow-lg ring-4 ring-white/15 transition-[background-color,box-shadow] duration-200 group-hover:bg-[var(--primary-button-hover)] group-hover:ring-white/30 sm:size-20">
                         <Play className="ml-0.5 size-7 fill-current sm:size-8" aria-hidden="true" />
                       </span>
                       <span className="font-display text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
@@ -273,7 +296,7 @@ export function MediaPage() {
                     <p className="relative text-xs leading-5 text-white/78 sm:text-sm">
                       Click to stream Episode 341 via{" "}
                       <code className="font-mono text-white">youtube-nocookie.com</code>{" "}
-                      — zero external requests made on initial page load.
+                      with zero external requests on initial page load.
                     </p>
                   </button>
                 )}
@@ -283,6 +306,7 @@ export function MediaPage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button
                 asChild
+                variant="outline"
                 size="lg"
                 className="h-auto min-h-12 max-w-full whitespace-normal rounded-full px-6 py-3 text-center"
               >
@@ -292,7 +316,7 @@ export function MediaPage() {
                   rel="noopener noreferrer"
                 >
                   <PlayCircle className="size-4 shrink-0" aria-hidden="true" />
-                  Watch Episode 341 on YouTube
+                  Watch on YouTube
                   <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
                 </a>
               </Button>

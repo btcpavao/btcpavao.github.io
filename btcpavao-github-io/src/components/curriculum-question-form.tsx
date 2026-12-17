@@ -122,7 +122,7 @@ export function CurriculumQuestionForm({
 
   if (!siteKey) {
     return (
-      <div className="course-question" aria-label="Ask Pavao a question">
+      <div className="course-question" aria-label="Ask a question">
         {isGuide && (
           <p className="iso-contact-topic" id={`${id}-topic`}>
             About {context.section} · {context.lesson}
@@ -142,7 +142,7 @@ export function CurriculumQuestionForm({
             className="course-action course-action--primary"
             href={CONTACT_EMAIL_URL}
           >
-            Email Pavao directly
+            Email me directly
           </a>
           <a
             className="course-action"
@@ -170,7 +170,7 @@ export function CurriculumQuestionForm({
       className="course-question"
       onSubmit={submit}
       noValidate
-      aria-label="Ask Pavao a question"
+      aria-label="Ask a question"
       aria-busy={status === "sending"}
     >
       {import.meta.env.DEV && siteKey === "1x00000000000000000000AA" && (
@@ -205,7 +205,7 @@ export function CurriculumQuestionForm({
           {errors.question}
         </p>
       )}
-      <label htmlFor={`${id}-name`}>Name — optional</label>
+      <label htmlFor={`${id}-name`}>Name (optional)</label>
       <input
         id={`${id}-name`}
         name="name"
@@ -223,7 +223,7 @@ export function CurriculumQuestionForm({
           {errors.name}
         </p>
       )}
-      <label htmlFor={`${id}-email`}>Email — optional</label>
+      <label htmlFor={`${id}-email`}>Email (optional)</label>
       <input
         id={`${id}-email`}
         name="email"

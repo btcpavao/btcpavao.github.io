@@ -155,7 +155,7 @@ export function BitcoinCoreStartPage() {
             recommendedOs={vault ? "Start Vault from USB in Live RAM mode for this exercise." : "Use a maintained operating system on a computer you already know."}
             prerequisites={vault ? "A Vault boot USB, a separate removable backup drive and separate passphrase records. Use the native macOS package for Core on an Apple silicon Mac." : "A separate practice environment, removable backup media and a separate passphrase record."}
             outcome="A backup outside the working session and a recorded address and label to compare when you restore it."
-            lastReviewed={vault ? "November 26, 2026. On Vault v0.9.0 we restored an encrypted backup from a virtual USB drive after restarting and matched the original receiving address and label." : "Instructions reviewed against the Bitcoin Core 32.1 release on November 11, 2026. The focused guide labels each practical test by platform."}
+            lastReviewed={vault ? "November 26, 2026. On Vault v0.9.0 I restored an encrypted backup from a virtual USB drive after restarting and matched the original receiving address and label." : "Instructions reviewed against the Bitcoin Core 32.1 release on November 11, 2026. The focused guide labels each practical test by platform."}
           />
 
           <div className="mt-10 rounded-[28px] bg-card p-6 shadow-[var(--shadow-border)] sm:p-8">
@@ -300,7 +300,7 @@ export function BitcoinCoreStartPage() {
                   href={DEBIAN_IMAGES_PATH + "#ask-feedback"}
                   className="inline-flex min-h-11 items-center justify-center text-center text-sm font-semibold text-white underline underline-offset-4"
                 >
-                  Tell Pavao what worked or where you got stuck
+                  Tell me what worked or where you got stuck
                 </a>
               )}
               <a

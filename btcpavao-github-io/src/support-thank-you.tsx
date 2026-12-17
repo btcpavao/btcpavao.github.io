@@ -132,7 +132,7 @@ export function SupportThankYouPage() {
 
             <aside
               className="self-start rounded-[1.75rem] bg-background p-6 shadow-[var(--shadow-border)] sm:p-8"
-              aria-label="Contact Pavao"
+              aria-label="Get in touch"
             >
               <div className="flex items-start gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">

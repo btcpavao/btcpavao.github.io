@@ -95,7 +95,7 @@ export function SupportPage() {
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
               Every course lesson, Core 32.1 wallet manual, Core Explorer
-              article, and auditable Debian{" "}
+              article, and open-source Debian{" "}
               <code className="font-mono text-[0.9em] text-foreground">
                 Vault
               </code>{" "}
@@ -103,7 +103,7 @@ export function SupportPage() {
               <code className="font-mono text-[0.9em] text-foreground">
                 Node
               </code>{" "}
-              image here is published free—without paywalls, hardware-wallet
+              image here is published free without paywalls, hardware-wallet
               affiliate kickbacks, or sponsors. If the open work saved you hours
               or hardened a custody decision, Value for Value patronage keeps it
               open for everyone.

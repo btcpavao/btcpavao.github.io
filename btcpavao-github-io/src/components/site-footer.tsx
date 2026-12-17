@@ -72,11 +72,11 @@ export function SiteFooter() {
               {AUTHOR_ROLE_TITLE}
             </p>
             <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
-              Open-source Bitcoin Core self-custody curriculum, auditable Debian
+              Open-source Bitcoin Core self-custody curriculum, inspectable Debian
               Vault &amp; Node systems, and private 1-on-1 implementation.
             </p>
             <p className="mt-4 max-w-md text-xs leading-6 text-muted-foreground">
-              100% open documentation—0% hardware-wallet affiliates, 0% sponsors,
+              100% open documentation. 0% hardware-wallet affiliates, 0% sponsors,
               0% KYC. Client advisory benchmarks in USD, settled in Bitcoin.
             </p>
           </div>

@@ -76,10 +76,11 @@ export function ContextualNextSteps({
         label: "Download open-source Vault & Node ISOs →",
         href: DEBIAN_IMAGES_PATH,
       },
-      guidedEyebrow: "Guided Execution · Settled in BTC",
-      guidedHeading: "Want execution certainty & a tested heir runbook?",
+      guidedEyebrow: "Work With Me · Settled in BTC",
+      guidedHeading:
+        "Want to set this up together and test recovery on clean hardware?",
       guidedCopy:
-        "Deploy your two-laptop Sovereign Core Vault & Node 1-on-1 with live PGP verification, UTXO migration planning, and a clean-hardware disaster recovery drill—or join the 12-seat Live Cohort.",
+        "Everything needed to build Vault and Node yourself is published here for free. If you are securing long-term savings and want to walk through PGP verification, UTXO migration, and a live clean-hardware restore drill together, I offer private 1-on-1 implementation and a 12-seat cohort.",
       guidedPrimary: {
         label: "Private 1-on-1 Vault & Heir Implementation",
         href: `${WORK_WITH_ME_PATH}#private-vault`,
@@ -91,7 +92,7 @@ export function ContextualNextSteps({
     },
     "course-and-manuals": {
       selfEyebrow: "Practice & Verify · Open Source",
-      selfHeading: "Keep practicing—or back the open work.",
+      selfHeading: "Keep practicing, or back the open work.",
       selfCopy:
         "Complete the free 12-milestone Bitcoin Core curriculum on disposable Signet coins first, or support free public access to these manuals through Value for Value.",
       selfPrimary: {
@@ -102,11 +103,10 @@ export function ContextualNextSteps({
         label: "Support open-source education (V4V) →",
         href: SUPPORT_PATH,
       },
-      guidedEyebrow: "Build Live Together",
-      guidedHeading:
-        "Want to deploy and recovery-test this live on two ThinkPads in a 12-person cohort?",
+      guidedEyebrow: "Live Practice & Diagnostics",
+      guidedHeading: "Prefer to build and test your two-laptop setup live?",
       guidedCopy:
-        "Join the small-group Live Cohort Bootcamp (strictly capped at 12 participants) or book a 75-minute 1-on-1 Custody Diagnostic for your specific setup.",
+        "You can work through every milestone here at your own pace. If you want live feedback, join the 12-seat Cohort Bootcamp waitlist or book a 75-minute 1-on-1 Custody Diagnostic to review your setup.",
       guidedPrimary: {
         label: "Join Live Cohort Bootcamp Waitlist",
         href: `${WORK_WITH_ME_PATH}#cohort`,
@@ -120,7 +120,7 @@ export function ContextualNextSteps({
       selfEyebrow: "Explore Further · Open Essays",
       selfHeading: "Connect monetary discipline to real custody.",
       selfCopy:
-        "Explore why hardware-wallet supply chains fail economic security tests and how plain Bitcoin Core removes fragile vendor dependencies.",
+        "Read why hardware-wallet supply chains fail economic security tests and how plain Bitcoin Core removes fragile vendor dependencies.",
       selfPrimary: {
         label: "Read: The Long Road Back to Bitcoin Core →",
         href: LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH,
@@ -129,16 +129,16 @@ export function ContextualNextSteps({
         label: "Read: Hardware Wallets Are an Economic Security Failure →",
         href: HARDWARE_WALLETS_ECONOMIC_SECURITY_PATH,
       },
-      guidedEyebrow: "Personal Strategy · Value for Value",
-      guidedHeading: "1-on-1 Custody & Bitcoin Standard Diagnostic.",
+      guidedEyebrow: "1-on-1 Advisory · Value for Value",
+      guidedHeading: "Review your custody setup and household Bitcoin rules.",
       guidedCopy:
-        "Spend 75 minutes auditing your custody architecture, hardware-wallet exit plan, or transition to 100% debt-free Bitcoin Standard cash-flow rules—plus a concise written action roadmap within 24 hours.",
+        "In a 75-minute 1-on-1 Diagnostic, we review your current custody architecture, plan a clean exit from hardware wallets, or align debt-free cash flow with long-term custody. You receive a written action plan within 24 hours.",
       guidedPrimary: {
         label: "Book 1-on-1 Diagnostic Session",
         href: `${WORK_WITH_ME_PATH}#diagnostic`,
       },
       guidedSecondary: {
-        label: "Or explore full 1-on-1 Vault implementation →",
+        label: "Or browse full 1-on-1 Vault implementation →",
         href: `${WORK_WITH_ME_PATH}#private-vault`,
       },
     },
@@ -161,7 +161,7 @@ export function ContextualNextSteps({
       className={`rounded-[30px] border border-border/75 bg-card/88 p-6 shadow-soft sm:p-8 ${className}`.trim()}
     >
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col">
           <div>
             <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-muted-foreground uppercase">
               <Compass className="size-3.5 text-primary" aria-hidden="true" />
@@ -174,7 +174,7 @@ export function ContextualNextSteps({
               {copy}
             </p>
           </div>
-          <div className="mt-5 grid gap-2.5 border-t border-border/60 pt-4">
+          <div className="mt-6 grid gap-2.5 border-t border-border/60 pt-5">
             <a
               href={primarySelf.href}
               className="inline-flex min-h-10 items-center text-sm font-semibold text-foreground underline decoration-primary/45 underline-offset-4 hover:text-primary"

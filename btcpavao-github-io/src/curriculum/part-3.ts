@@ -1096,7 +1096,7 @@ export const part3Lessons: PlayerLesson[] = [
       {
         kind: "verify",
         title: "The Red Hat Model: Open Knowledge or 1-on-1 Family & Treasury Implementation",
-        body: "All curriculum, Debian images, and Regtest labs remain 100% free forever—support open education via Value for Value, or book a Private 1-on-1 Implementation or 75-Min Diagnostic for family and business treasuries.",
+        body: "All curriculum, Debian images, and Regtest labs remain 100% free forever. Support open education via Value for Value, or book a Private 1-on-1 Implementation or 75-Min Diagnostic for family and business treasuries.",
         url: "/work-with-me/",
         ctaLabel: "Explore Private Implementation & Advisory",
         secondaryUrl: "/support/",
@@ -1151,7 +1151,7 @@ export const part3Lessons: PlayerLesson[] = [
     explanation: [
       "Core Explorer aims to be a user-friendly interface for advanced Bitcoin Core capabilities through its JSON-RPC. Its stated scope includes descriptor inspection, coin selection, PSBT review, multisig policy construction and offline signing. Bitcoin Core remains the backend for keys, signing and validation.",
       "The interface is optional. The base course and the advanced laboratory work without it. Learn the underlying Core primitives first. The GUI can then reduce operational work: abstraction after understanding, not abstraction instead of understanding.",
-      "Core Explorer is the author’s experimental, unaudited interface. Its repository is currently private, and this course provides no public installation path. Its documented testing is mainly macOS and Regtest; it is not a recommendation for meaningful mainnet funds. An additional interface is still additional software to verify and maintain: using Core for cryptography does not make every request from that interface harmless.",
+      "Core Explorer is my experimental, unaudited interface. Its repository is currently private, and this course provides no public installation path. Its documented testing is mainly macOS and Regtest; it is not a recommendation for serious mainnet funds. An additional interface is still additional software to verify and maintain: using Core for cryptography does not make every request from that interface harmless.",
     ],
     prerequisites: ["single-sig-mastery", "advanced-mastery"],
     sources: [
@@ -1214,7 +1214,7 @@ export const part3Lessons: PlayerLesson[] = [
       {
         kind: "verify",
         title: "End of curriculum: Back open-source Bitcoin Core education or work together 1-on-1",
-        body: "Every lesson, Core 32.1 manual, and Debian image on btcpavao.com stays open without paywalls or hardware affiliate links. Support public access through Value for Value patronage—or engage privately for family custody, operating treasury architecture, or live cohort deployment.",
+        body: "Every lesson, Core 32.1 manual, and Debian image on btcpavao.com stays open without paywalls or hardware affiliate links. Support public access through Value for Value patronage, or work with me privately on family custody, operating treasury architecture, or live cohort deployment.",
         url: "/support/",
         ctaLabel: "Support Open Education (V4V)",
         secondaryUrl: "/work-with-me/",

@@ -747,9 +747,9 @@ function BitcoinCoreSeriesPage() {
             Examine threat assumptions before trusting a setup
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
-            Run a zero-secret deterministic audit across fire/physical loss,
+            Run a zero-secret deterministic audit across fire or physical loss,
             targeted supply chains, descriptor lockouts, passphrase bitrot, and
-            family continuity—and compare your current model directly against
+            family continuity, and compare your current model directly against
             Sovereign Vault &amp; Node.
           </p>
           <a
@@ -763,7 +763,7 @@ function BitcoinCoreSeriesPage() {
         <section id="essays" className="mt-16 scroll-mt-24 border-t border-border/60 pt-16">
           <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">Essays</h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">
-            Ten essays examining the architecture, history, and trade-offs behind Bitcoin Core self-custody—from entropy and BIP39 to hardware wallets, backups, and multisig.
+            Ten essays examining the architecture, history, and trade-offs behind Bitcoin Core self-custody, from entropy and BIP39 to hardware wallets, backups, and multisig.
           </p>
           <EssayBrowser />
         </section>
@@ -1033,7 +1033,7 @@ function BitcoinCoreArticlePage({
                 The same principle applies to a wallet passphrase
               </h2>
               <p className="mt-3 text-base leading-7 text-muted-foreground">
-                The reason we rely on cryptographically secure computer-generated randomness for keys also applies to a wallet-encryption passphrase. On a clean, verified Linux environment, the curriculum uses KeePassXC for independent random word selections. The two applications need not have the same RNG implementation for that reasoning to hold.
+                The reason Bitcoin Core relies on cryptographically secure computer-generated randomness for keys also applies to a wallet-encryption passphrase. On a clean, verified Linux environment, the curriculum uses KeePassXC for independent random word selections. The two applications need not have the same RNG implementation for that reasoning to hold.
               </p>
               <p className="mt-3 text-base leading-7">
                 <a className="font-semibold underline underline-offset-4" {...articleLinkProps(`${EN_BITCOIN_CORE_CURRICULUM_PATH}#lesson/generate-passphrase`)}>
@@ -1097,6 +1097,19 @@ function BitcoinCoreArticlePage({
             <ContextualNextSteps
               variant="custody-and-vault"
               className="article-shell mt-14"
+              selfGuidedHeading="Generate and verify keys cleanly on your own."
+              selfGuidedCopy="Read the passphrase-strength lesson or work through the Wallet Manual to pair Core key generation with tested encrypted backups."
+              guidedEyebrow="Work With Me · Settled in BTC"
+              guidedHeading="Want to pair Core keys with clean backups and recovery?"
+              guidedCopy="If you are setting up dedicated Linux machines for serious holdings, we can walk through PGP verification, KeePassXC passphrase separation, and a live clean-hardware restore test together."
+              guidedPrimary={{
+                label: "Private 1-on-1 Vault & Heir Implementation",
+                href: "/work-with-me/#private-vault",
+              }}
+              guidedSecondary={{
+                label: "Book a 75-min custody diagnostic →",
+                href: "/work-with-me/#diagnostic",
+              }}
             />
 
             <ValueForValueCard className="article-shell mt-14" />
@@ -1379,6 +1392,19 @@ function Bip39ArticlePage({
             <ContextualNextSteps
               variant="custody-and-vault"
               className="article-shell mt-14"
+              selfGuidedHeading="Move from seed words to encrypted wallet backups."
+              selfGuidedCopy="See the step-by-step Core 32.1 Wallet Manual or inspect the Vault and Node Debian images to run air-gapped recovery yourself."
+              guidedEyebrow="Work With Me · Settled in BTC"
+              guidedHeading="Want help replacing fragile BIP39 sheets with encrypted backups?"
+              guidedCopy="We can map an unhurried migration from your existing hardware-wallet seed to offline Bitcoin Core signing and test a clean-hardware restore for your family."
+              guidedPrimary={{
+                label: "Private 1-on-1 Vault & Heir Implementation",
+                href: "/work-with-me/#private-vault",
+              }}
+              guidedSecondary={{
+                label: "Join the 12-seat Live Cohort Waitlist →",
+                href: "/work-with-me/#cohort",
+              }}
             />
             <ValueForValueCard className="article-shell mt-14" />
 
@@ -1584,6 +1610,19 @@ function MultisigArticlePage() {
             <ContextualNextSteps
               variant="custody-and-vault"
               className="article-shell mt-14"
+              selfGuidedHeading="Compare single-sig and descriptor multisig in practice."
+              selfGuidedCopy="Follow the 12-milestone curriculum through encrypted single-sig first, then Part III's native descriptor multisig labs if multiple signers are actually required."
+              guidedEyebrow="Work With Me · Settled in BTC"
+              guidedHeading="Trying to decide whether your setup actually needs multisig?"
+              guidedCopy="Bring your household, inheritance, or business treasury requirements. In a 75-minute diagnostic we can separate authorization rules from backup redundancy without guesswork."
+              guidedPrimary={{
+                label: "Book a 75-min custody diagnostic",
+                href: "/work-with-me/#diagnostic",
+              }}
+              guidedSecondary={{
+                label: "Private 1-on-1 Vault & Heir Implementation →",
+                href: "/work-with-me/#private-vault",
+              }}
             />
             <ValueForValueCard className="article-shell mt-14" />
 
@@ -1881,6 +1920,8 @@ function LongRoadArticlePage({
             <ContextualNextSteps
               variant="bitcoin-standard"
               className="article-shell mt-14"
+              selfGuidedHeading="Take the direct route back to Bitcoin Core."
+              selfGuidedCopy="Work through the 12-milestone curriculum or test Vault and Node on generic laptops at your own pace. Every guide, image, and essay stays free."
               selfGuidedPrimary={{
                 label: "Open the free 12-milestone Bitcoin Core curriculum →",
                 href: EN_BITCOIN_CORE_CURRICULUM_PATH,
@@ -1888,6 +1929,17 @@ function LongRoadArticlePage({
               selfGuidedSecondary={{
                 label: "Download open-source Vault & Node ISOs →",
                 href: DEBIAN_IMAGES_PATH,
+              }}
+              guidedEyebrow="Work With Me · Settled in BTC"
+              guidedHeading="Want to test this architecture together and align your household plan?"
+              guidedCopy="If you want a calm second set of eyes on your Bitcoin Core rollout, migration from hardware wallets, or debt-free Bitcoin Standard cash flow, book a 75-minute diagnostic or private 1-on-1 implementation."
+              guidedPrimary={{
+                label: "Book a 75-min custody & standard diagnostic",
+                href: "/work-with-me/#diagnostic",
+              }}
+              guidedSecondary={{
+                label: "Explore private 1-on-1 Vault setup →",
+                href: "/work-with-me/#private-vault",
               }}
             />
             <ValueForValueCard className="article-shell mt-14" />

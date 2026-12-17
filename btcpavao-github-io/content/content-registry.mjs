@@ -200,7 +200,7 @@ export const contentRegistry = [
     locale: "en",
     title: "BTC Pavao — Sovereign Bitcoin Core Self-Custody & Private Advisory",
     description:
-      "Sovereign Bitcoin self-custody without hardware wallets, proprietary firmware, or third-party custodians. Free 12-milestone Bitcoin Core curriculum, auditable Debian Vault & Node ISOs, and private 1-on-1 implementation.",
+      "Sovereign Bitcoin self-custody without hardware wallets, proprietary firmware, or third-party custodians. Free 12-milestone Bitcoin Core curriculum, open-source Debian Vault & Node ISOs, and private 1-on-1 implementation.",
     contentType: "page",
     section: "home",
     publishedAt: null,

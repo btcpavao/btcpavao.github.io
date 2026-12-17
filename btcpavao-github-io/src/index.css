@@ -7967,7 +7967,11 @@ input:focus-visible + .curriculum-checkbox {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.course-gateway { max-width: 70rem; }
+.course-gateway { width: 100%; max-width: none; }
+.course-gateway__grid { display: grid; gap: 1.5rem; }
+@media (min-width: 960px) {
+  .course-gateway__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 2.5rem; align-items: start; }
+}
 .course-gateway h2 { max-width: 30ch; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.2; }
 .course-gateway p, .course-human-help p { max-width: 78ch; margin-block: 1rem; line-height: 1.75; }
 .course-gateway .course-gateway__eyebrow { margin-top: 0; font-size: .75rem; color: var(--muted-foreground); }
@@ -8905,12 +8909,24 @@ input:focus-visible + .curriculum-checkbox {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.course-track-card__cta:hover {
+  border-color: color-mix(in oklch, var(--foreground) 28%, var(--border));
+  background: var(--card);
 }
 
 .course-track-card__cta--primary {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--primary-button);
+  background: var(--primary-button);
+  color: var(--primary-button-foreground);
+}
+
+.course-track-card__cta--primary:hover {
+  border-color: var(--primary-button-hover);
+  background: var(--primary-button-hover);
+  color: var(--primary-button-foreground);
 }
 
 .course-track-card__cta:active {

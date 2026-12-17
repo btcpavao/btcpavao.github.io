@@ -14,7 +14,7 @@ const labels = {
   eyebrow: "Value for value",
   title: "Did this save you time or headaches?",
   description:
-    "Every essay, course lesson, and Debian image here is free and open — no paywalls, no sponsors, no affiliate links. If this work helped you simplify or recover a Bitcoin setup, you can support it with whatever amount feels fair.",
+    "Every essay, course lesson, and Debian image here is free and open: no paywalls, no sponsors, no affiliate links. If this work helped you simplify or recover a Bitcoin setup, you can support it with whatever amount feels fair.",
   principle: "No fixed price. No paywall. No obligation.",
   action: "Support this work with sats",
   visualAlt:
@@ -197,7 +197,7 @@ export function ValueForValueReaderBar({
   const pillMetric = isCourse ? `${courseDone}/${courseTotal}` : `${percent}%`
   const popoverTitle = isCourse
     ? isComplete
-      ? "Foundation complete — 12/12!"
+      ? "Foundation complete (12/12)!"
       : "Learning from the course?"
     : "Enjoying this essay?"
   const shareLabel = copied

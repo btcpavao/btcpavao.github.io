@@ -43,7 +43,7 @@ export function CredibilityStrip({
       icon: Slash,
       eyebrow: "Zero Conflict of Interest",
       title: "0% Hardware Affiliates · 0% Sponsors · 0% KYC",
-      copy: "100% open documentation and generic off-the-shelf hardware—never sponsored by wallet vendors or custodians.",
+      copy: "100% open documentation and generic off-the-shelf hardware, never sponsored by wallet vendors or custodians.",
       cta: "Read the zero-affiliate standard",
       href: noAffiliatesHref,
     },

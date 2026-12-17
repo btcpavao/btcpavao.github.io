@@ -137,7 +137,7 @@ export function SovereignCoreSchematic({
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
             Separate online chain validation from offline key custody using two
-            ordinary, locally sourced business laptops—plus a tested
+            ordinary, locally sourced business laptops, plus a tested
             clean-hardware recovery drill your family can execute without you.
           </p>
         </div>

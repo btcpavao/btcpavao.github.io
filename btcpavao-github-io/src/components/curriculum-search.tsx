@@ -91,7 +91,7 @@ export function CurriculumSearch({
             )}
           </div>
           <p id="curriculum-search-help">
-            Find a topic in all three parts — try labels, UTXO, PSBT or Linux.
+            Find a topic in all three parts: try labels, UTXO, PSBT, or Linux.
           </p>
         </form>
         <p
@@ -154,8 +154,8 @@ export function CurriculumSearch({
                 <h2>No matching lesson found.</h2>
                 <p>
                   Try a broader term. Can’t find what you’re looking for? Ask
-                  Pavao. If the topic is missing, your question may help me add
-                  it to the curriculum.
+                  me. If the topic is missing, your question may help me add it
+                  to the curriculum.
                 </p>
                 <CurriculumHelp
                   context={{ section: "Curriculum search", searchQuery: query }}

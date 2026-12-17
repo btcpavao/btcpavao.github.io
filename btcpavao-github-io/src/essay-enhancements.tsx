@@ -82,7 +82,7 @@ const takeawaysByEssay: Record<string, readonly TakeawayItem[]> = {
     {
       icon: GitBranch,
       label: "Authorization model",
-      text: "Multisig defines governance and spending rules—it is not a security tier above single-sig.",
+      text: "Multisig defines governance and spending rules; it is not a security tier above single-sig.",
     },
     {
       icon: HardDrive,
@@ -99,7 +99,7 @@ const takeawaysByEssay: Record<string, readonly TakeawayItem[]> = {
     {
       icon: FileCode2,
       label: "Clean encryption",
-      text: "We secure every other valuable file by encrypting the file with a passphrase—not writing unencrypted secrets on paper.",
+      text: "You secure every other valuable file by encrypting it with a passphrase, rather than writing unencrypted secrets on paper.",
     },
     {
       icon: AlertTriangle,
@@ -126,7 +126,7 @@ const takeawaysByEssay: Record<string, readonly TakeawayItem[]> = {
     {
       icon: HardDrive,
       label: "Restores prove safety",
-      text: "Confidence comes from wiping and restoring a practice setup—not admiring steel plates.",
+      text: "Confidence comes from wiping and restoring a practice setup, not admiring steel plates.",
     },
   ],
   "en-core-entropy": [
@@ -150,7 +150,7 @@ const takeawaysByEssay: Record<string, readonly TakeawayItem[]> = {
     {
       icon: FileCode2,
       label: "Machine metadata",
-      text: "Machines should preserve wallet files, scripts, and derivation paths—not ask humans to remember descriptors.",
+      text: "Machines should preserve wallet files, scripts, and derivation paths, rather than asking humans to remember descriptors.",
     },
     {
       icon: Lock,
@@ -172,7 +172,7 @@ const takeawaysByEssay: Record<string, readonly TakeawayItem[]> = {
     {
       icon: HardDrive,
       label: "Tested restores",
-      text: "One backup taken early deterministically recovers future Bitcoin Core addresses—proven by restore tests.",
+      text: "One backup taken early deterministically recovers future Bitcoin Core addresses, as proven by restore tests.",
     },
     {
       icon: Cpu,
@@ -294,7 +294,7 @@ const visualBreakConfigs: Record<string, VisualBreakConfig> = {
     eyebrow: "Architecture comparison",
     title: "2-of-3 Hardware Multisig vs. 2-of-20 Core Singlesig",
     caption:
-      "Same theft protection through passphrase separation—radically simpler stealth, marginal cost, and heir recovery.",
+      "Same theft protection through passphrase separation, with far simpler stealth, marginal cost, and heir recovery.",
     columns: [
       {
         badge: "Usual complexity",
@@ -473,7 +473,7 @@ const visualBreakConfigs: Record<string, VisualBreakConfig> = {
     eyebrow: "Inside MakeNewKey",
     title: "How Bitcoin Core turns system entropy into a HD wallet",
     caption:
-      "No single source is trusted alone—everything passes through SHA-512 pooling and secp256k1 verification.",
+      "No single source is trusted alone. Everything passes through SHA-512 pooling and secp256k1 verification.",
     steps: [
       {
         icon: Shuffle,

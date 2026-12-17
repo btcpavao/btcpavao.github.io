@@ -62,7 +62,7 @@ export const SAMPLE_FOLLOWUP_QUESTIONS: readonly FollowUpQuestion[] = [
 export const SAMPLE_BLUEPRINT_PACK: BlueprintDocumentPack = {
   audit: {
     executiveVerdict:
-      "I would not entrust meaningful long-term Bitcoin savings to this architecture in its current state. While distributing steel backups across two locations lowers single-building fire risk, the combination of a memorized passphrase, a password-manager-only multisig descriptor, three vendor supply chains, and zero clean restore drills makes accidental family lockout far more likely than external theft.",
+      "I would not entrust serious long-term Bitcoin savings to this architecture in its current state. While distributing steel backups across two locations lowers single-building fire risk, the combination of a memorized passphrase, a password-manager-only multisig descriptor, three vendor supply chains, and zero clean restore drills makes accidental family lockout far more likely than external theft.",
     currentSetupStrengths: [
       "Backup material is split across two physical locations ([LOCATION_A] and [LOCATION_B]), avoiding single-building fire destruction.",
       "You thought about separating a passphrase from the underlying mnemonic material rather than leaving a bare single-factor sheet on a desk.",
@@ -126,7 +126,7 @@ export const SAMPLE_BLUEPRINT_PACK: BlueprintDocumentPack = {
     architecturalRecommendation:
       "For serious long-term Bitcoin self-custody, move away from multi-vendor hardware-wallet ceremonies toward plain Bitcoin Core running on clean, dedicated Debian GNU/Linux hardware (offline Vault + online watch-only Node), protected by OpenPGP-encrypted descriptor wallet backups in two locations and a physically separated high-entropy passphrase.",
     targetPathRationale:
-      "Because you have never executed a full clean-machine restore, you must start with valueless Signet practice drills—never mainnet migration—until you can verify checksums, encrypt a wallet, delete it, and restore it cleanly under zero stress.",
+      "Because you have never executed a full clean-machine restore, you must start with valueless Signet practice drills, not mainnet migration, until you can verify checksums, encrypt a wallet, delete it, and restore it cleanly under zero stress.",
   },
   runbook: {
     intro:
@@ -140,7 +140,7 @@ export const SAMPLE_BLUEPRINT_PACK: BlueprintDocumentPack = {
       {
         stepNumber: 1,
         title: "Verify Debian Vault & Node images before flashing",
-        goal: "Remove blind binary trust by confirming Pavao's OpenPGP manifest and SHA-256 checksums independently.",
+        goal: "Remove blind binary trust by confirming my OpenPGP manifest and SHA-256 checksums independently.",
         commandsOrActions: [
           "Download the ISO, SHA256SUMS manifest, and .asc signature onto a clean machine.",
           "Import and confirm the signing key fingerprint, then run gpg --verify and sha256sum -c.",
@@ -166,7 +166,7 @@ export const SAMPLE_BLUEPRINT_PACK: BlueprintDocumentPack = {
         title: "Build two-layer GPG wallet backups and separate your passphrase",
         goal: "Replace plaintext BIP39 metal plates and memorized passphrases with encrypted artifacts and separated credentials.",
         commandsOrActions: [
-          "Generate an 8-word high-entropy passphrase using an auditable uniform selection method (never human-invented patterns).",
+          "Generate an 8-word high-entropy passphrase using an inspectable uniform selection method (never human-invented patterns).",
           "Store the OpenPGP-encrypted backup copies at [LOCATION_A] and [LOCATION_B], and keep the unlocking credential physically apart.",
         ],
         verificationCheck:

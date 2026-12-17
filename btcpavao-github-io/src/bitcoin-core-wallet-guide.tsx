@@ -175,7 +175,7 @@ const legacySteps: GuideStep[] = [
     content: (
       <p>
         Bitcoin Core can run and stay synchronized without a wallet loaded. In
-        this exercise, we start from that state and create a new wallet from
+        this exercise, you start from that state and create a new wallet from
         scratch.
       </p>
     ),
@@ -232,7 +232,7 @@ const legacySteps: GuideStep[] = [
         <p>
           Select <strong>Encrypt Wallet</strong>, then choose <strong>Create</strong>. This protects the secret keys
           that approve payments. You will need your wallet passphrase to use
-          those keys to sign a transaction — in other words, to authorize spending.
+          those keys to sign a transaction to authorize spending.
         </p>
         <p>
           Someone with a copy of this wallet can still view its addresses,
@@ -297,7 +297,7 @@ const legacySteps: GuideStep[] = [
         <p>
           The calculator gives you a rough feel for that relationship. Under its
           starting assumptions, eight random words imply an enormous guessing
-          cost — and so do seven and even six. Move the slider through six,
+          cost, and so do seven and even six. Move the slider through six,
           seven and eight words and compare the numbers yourself. Fewer random
           words are generally easier to remember but offer less protection
           against guessing; more words offer more protection but are harder to
@@ -436,15 +436,13 @@ const legacySteps: GuideStep[] = [
           Encrypting a file does not make an infected computer safe.
         </p>
         <p>
-          <strong>
-            Before continuing, choose the environment deliberately.
-          </strong>{" "}
-          For meaningful amounts, I do not recommend creating or unlocking a
-          wallet on your daily computer. Browsers, extensions, email attachments
-          and everyday software expose that machine to malware. An antivirus or
-          anti-malware scan reporting “clean” does not establish that it is safe
-          to handle wallet secrets. Even after cleanup, that residual risk is
-          too high for serious savings in my view.
+          Before continuing, choose the environment deliberately. For long-term
+          savings, I do not recommend creating or unlocking a wallet on your daily
+          computer. Browsers, extensions, email attachments, and everyday
+          software expose that machine to malware. An antivirus or anti-malware
+          scan reporting “clean” does not establish that it is safe to handle
+          wallet secrets. Even after cleanup, that residual risk is too high for
+          serious savings in my view.
         </p>
         <p>
           Use a dedicated generic computer with a fresh Linux installation. My
@@ -557,9 +555,9 @@ const legacySteps: GuideStep[] = [
           With one GPG layer, you have <strong>three things to keep</strong>:
         </p>
         <ul>
-          <li><strong>The GPG-encrypted file</strong> — the backup containing your wallet.</li>
-          <li><strong>The GPG passphrase</strong> — opens that file.</li>
-          <li><strong>The Bitcoin Core passphrase</strong> — unlocks the wallet’s keys to approve payments.</li>
+          <li><strong>The GPG-encrypted file:</strong> the backup containing your wallet.</li>
+          <li><strong>The GPG passphrase:</strong> opens that file.</li>
+          <li><strong>The Bitcoin Core passphrase:</strong> unlocks the wallet’s keys to approve payments.</li>
         </ul>
         <p>
           Keep more than one copy of <strong>each</strong>, in separate locations.
@@ -870,10 +868,10 @@ const steps: GuideStep[] = [
           Generating another receiving address advances to a new entry.</p>
         <p>In the pictured Regtest exercise, Core wrote the original wallet snapshot, then GnuPG encrypted it
           using a separate passphrase. After stopping Core and removing the original practice data and plaintext
-          snapshot, we decrypted the backup and restored it in a fresh data directory. The recovered file
+          snapshot, I decrypted the backup and restored it in a fresh data directory. The recovered file
           matched the original snapshot byte for byte.</p>
         <p>Core opened the restored wallet with a zero balance and its keys locked. It refused to sign a test message
-          until we entered the original Core passphrase. We signed a short message with a separate legacy address in
+          until I entered the original Core passphrase. I signed a short message with a separate legacy address in
           this wallet, verified the signature and locked the wallet again. This local test required no payment.</p>
         <p>To check that a restored wallet can also authorize a payment, follow the
           <ResourceLink href={vaultLesson("first-offline-signed-transaction")}> first offline-signed Regtest payment</ResourceLink>,
@@ -1831,7 +1829,7 @@ export function BitcoinCoreWalletGuidePage() {
           <h2 className="mb-4 text-2xl font-bold">Before you commit serious funds</h2>
           <p className="mb-6 max-w-3xl text-base leading-8 text-muted-foreground">
             Completing this exercise is a learning milestone. Before deploying
-            meaningful savings, work through the full self-custody curriculum,
+            long-term savings, work through the full self-custody curriculum,
             rehearse recovery and prepare a dedicated computer with a fresh Linux
             installation. I would not use a daily computer for that job, even if
             antivirus or anti-malware software says it is clean. A scan cannot
@@ -1852,8 +1850,8 @@ export function BitcoinCoreWalletGuidePage() {
               href: SUPPORT_PATH,
             }}
             guidedEyebrow="Live Recovery Drill · Settled in BTC"
-            guidedHeading="Prove clean-hardware disaster recovery & spouse/heir readiness live."
-            guidedCopy="A backup you have only tested on the same machine is still an assumption. Execute a private 1-on-1 Sovereign Vault & Node deployment complete with a live clean-hardware disaster recovery drill and a plain-English, zero-secret Spouse / Heir Recovery Protocol."
+            guidedHeading="Prove clean-hardware disaster recovery and heir readiness live."
+            guidedCopy="A backup you have only tested on the same machine is still an assumption. Together we can set up Vault and Node on two laptops, verify restoration from scratch on clean hardware, and write a plain-English recovery protocol for your spouse or heirs."
             guidedPrimary={{
               label: "Private 1-on-1 Recovery Drill & Vault Setup",
               href: "/work-with-me/#private-vault",

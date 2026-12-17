@@ -17,7 +17,7 @@ function ProjectChanges() {
   const menu = captures["vault-watch-menu"]
   return (
     <section id="what-pavao-added" className="iso-project-changes" aria-labelledby="project-changes-heading">
-      <h2 id="project-changes-heading">What did Pavao add?</h2>
+      <h2 id="project-changes-heading">What did I add?</h2>
       <p>You can set up an offline signer and an online node yourself with Debian and Bitcoin Core. I packaged those roles with their settings, startup services, backup tools and USB transfer tools. <a href={coreGuide}>Read Bitcoin Core’s offline signing guide.</a></p>
       <div className="iso-usb-example">
         <figure>
@@ -91,7 +91,7 @@ export function DebianImageReviewPage() {
         <DebianImageVerification />
         <nav className="iso-guide-nav" aria-label="After reviewing the release">
           <a href={DEBIAN_IMAGES_PATH + "#first-run"}>Try Vault with an empty wallet</a>
-          <a href={DEBIAN_IMAGES_PATH + "#ask-pavao"}>Ask Pavao about the evidence</a>
+          <a href={DEBIAN_IMAGES_PATH + "#ask-pavao"}>Ask me about the evidence</a>
         </nav>
         <ContextualNextSteps variant="custody-and-vault" className="my-10" />
       </main>

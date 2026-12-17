@@ -51,18 +51,18 @@ const contextualCtas: Record<string, ContextualCta> = {
     secondaryHref: "/bitcoin-core/wallet-setup-backup-recovery/",
     consultingQuestion: "Would your backup actually restore under stress?",
     consultingDetail:
-      "Walk through your backup artifacts, passphrase separation, and restore process with Pavao before trusting real funds to it.",
+      "Walk through your backup files, passphrase separation, and restore process with me before trusting real funds to it.",
   },
   "en-core-economic-security": {
     heading: "Run the node that enforces your rules.",
-    copy: "Full validation isn't abstract philosophy—start with a verified Bitcoin Core setup and see how independent verification and self-custody fit together.",
+    copy: "Full validation is not abstract philosophy. Start with a verified Bitcoin Core setup and see how independent verification and self-custody fit together.",
     primaryLabel: "Open the self-custody curriculum →",
     primaryHref: "/bitcoin-core/self-custody/",
     secondaryLabel: "Browse verified Vault and Node images →",
     secondaryHref: "/bitcoin-core/debian-images/",
     consultingQuestion: "Does your setup actually verify what you hold?",
     consultingDetail:
-      "Discuss moving your personal or company treasury off third-party servers and onto your own Bitcoin Core node.",
+      "Talk through moving your personal or company treasury off third-party servers and onto your own Bitcoin Core node.",
   },
   "en-core-self-custody-got-weird": {
     heading: "Strip self-custody back to essentials.",
@@ -73,17 +73,17 @@ const contextualCtas: Record<string, ContextualCta> = {
     secondaryHref: "/bitcoin-core/self-custody/",
     consultingQuestion: "Has your custody setup grown more fragile than the threat?",
     consultingDetail:
-      "Review your current devices, backups, and operational habits to simplify away single points of failure.",
+      "Review your current devices, backups, and operational habits together so we can simplify away single points of failure.",
   },
   "en-core-single-sig-multisig": {
     heading: "Map authorization to real-world rules.",
-    copy: "See how the curriculum builds clean single-signer recovery first—and when moving to a threshold policy or Vault + Node coordination actually earns its complexity.",
+    copy: "See how the curriculum builds clean single-signer recovery first, and when moving to a threshold policy or Vault + Node coordination actually earns its complexity.",
     primaryLabel: "Open the self-custody curriculum →",
     primaryHref: "/bitcoin-core/self-custody/",
     secondaryLabel: "Follow the Vault and Node walkthrough →",
     secondaryHref:
       "/bitcoin-core/self-custody/?setup=vault-node#lesson/prepare-offline-signer",
-    consultingQuestion: "Do you need multisig—or clearer recovery?",
+    consultingQuestion: "Do you need multisig, or clearer recovery?",
     consultingDetail:
       "Bring your family, partner, or treasury governance requirements so we can match the signing structure to the actual risk.",
   },
@@ -350,6 +350,39 @@ export function PublishedArticlePage({
               selfGuidedSecondary={{
                 label: cta.secondaryLabel,
                 href: cta.secondaryHref,
+              }}
+              guidedEyebrow="Work With Me · Settled in BTC"
+              guidedHeading={cta.consultingQuestion}
+              guidedCopy={cta.consultingDetail}
+              guidedPrimary={{
+                label:
+                  article.id === "en-core-self-custody-got-weird" ||
+                  article.id === "en-core-single-sig-multisig"
+                    ? "Book a 75-min custody diagnostic"
+                    : "Private 1-on-1 Vault & Heir Implementation",
+                href:
+                  article.id === "en-core-self-custody-got-weird" ||
+                  article.id === "en-core-single-sig-multisig"
+                    ? "/work-with-me/#diagnostic"
+                    : "/work-with-me/#private-vault",
+              }}
+              guidedSecondary={{
+                label:
+                  article.id === "en-core-self-custody-got-weird" ||
+                  article.id === "en-core-single-sig-multisig"
+                    ? "Private 1-on-1 Vault & Heir Implementation →"
+                    : article.id === "en-core-hardware-wallets-backups" ||
+                        article.id === "en-core-self-custody-harder"
+                      ? "Book a 75-min custody diagnostic →"
+                      : "Join the 12-seat Live Cohort Waitlist →",
+                href:
+                  article.id === "en-core-self-custody-got-weird" ||
+                  article.id === "en-core-single-sig-multisig"
+                    ? "/work-with-me/#private-vault"
+                    : article.id === "en-core-hardware-wallets-backups" ||
+                        article.id === "en-core-self-custody-harder"
+                      ? "/work-with-me/#diagnostic"
+                      : "/work-with-me/#cohort",
               }}
             />
             <CustodyFragilityCheck className="mt-14" />

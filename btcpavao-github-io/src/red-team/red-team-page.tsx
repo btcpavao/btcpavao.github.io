@@ -379,8 +379,8 @@ export function RedTeamPage() {
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 The full 3-PDF sample blueprint above is free to inspect. If you
                 purchased an optional self-service capability token, paste it
-                here—no email or account is created—to generate a custom red-team
-                audit and printable runbook.
+                here (no email or account is created) to generate a custom
+                red-team audit and printable runbook.
               </p>
 
               <label
@@ -422,7 +422,7 @@ export function RedTeamPage() {
                 Inspecting the sample blueprint above and following the
                 12-milestone curriculum is 100% free. This optional self-service
                 automated workspace ($129 one-time, settled strictly in Bitcoin
-                or Lightning—zero fiat card rails, zero accounts) generates
+                or Lightning, with no fiat card rails and no accounts) generates
                 custom 6-scenario failure scoring, surgical follow-up
                 interrogation, a Vault/Node transition runbook linked to
                 canonical Core guides, and a pen-ready Family Continuity Manual.
@@ -758,7 +758,7 @@ export function RedTeamPage() {
                         [q.id]: e.target.value,
                       }))
                     }
-                    placeholder="Answer abstractly using [DEVICE_1], [LOCATION_A], [TRUSTED_PERSON_1] — never real names or secrets."
+                    placeholder="Answer abstractly using [DEVICE_1], [LOCATION_A], [TRUSTED_PERSON_1] (never real names or secrets)."
                     className="mt-3 w-full rounded-xl border border-border bg-card p-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
                   />
                 </div>

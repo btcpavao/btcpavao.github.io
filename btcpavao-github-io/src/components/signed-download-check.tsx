@@ -70,7 +70,7 @@ function PendingNodeDownloadCheck() {
           <p>Once final <code>v0.1.0</code> is promoted and signed, full OpenPGP <code>.asc</code> verification commands activate automatically here. If full OpenPGP publisher authentication is required for your deployment today, wait for the signed <code>v0.1.0</code> manifest before installing.</p>
           <div className="signed-download-check__next">
             <a href="#install-node">Node setup on a spare disk</a>
-            <a href="#ask-node-verify">Ask Pavao about this check</a>
+            <a href="#ask-node-verify">Ask me about this check</a>
           </div>
         </div>
       </details>
@@ -91,7 +91,7 @@ function NodeDownloadCheck() {
           <details className="signed-download-check">
             <summary>Verify on Debian 13</summary>
             <div className="signed-download-check__body">
-              <p>Save the <a href={nodeBuild.isoUrl}>Node ISO</a> in Downloads. Before you start, confirm Pavao’s signing-key fingerprint through a separate channel you already trust.</p>
+              <p>Save the <a href={nodeBuild.isoUrl}>Node ISO</a> in Downloads. Before you start, confirm my signing-key fingerprint through a separate channel you already trust.</p>
               <code className="debian-signing-fingerprint">787A 2AAF B0D1 19CA 0522 B2A5 B9C9 9AF8 5788 96D0</code>
               <p>Open Terminal. If you need curl or GnuPG, install them with <code>sudo apt install curl gnupg</code>. Paste the block below. It downloads the public key and signed checksum list from the <a href={nodeBuild.releaseUrl}>Node release</a>, verifies the signature in a temporary keyring, then checks your entire ISO against its signed entry for {nodeBuild.tag}.</p>
               <Commands title="Verify the Node signature and ISO" lines={[
@@ -126,7 +126,7 @@ function NodeDownloadCheck() {
           </details>
           <div className="signed-download-check__next">
             <a href="#install-node">Continue to Node setup on a spare disk</a>
-            <a href="#ask-node-verify">Ask Pavao about this check</a>
+            <a href="#ask-node-verify">Ask me about this check</a>
           </div>
         </div>
       </details>
@@ -161,7 +161,7 @@ export function SignedDownloadCheck({ product }: { product: "Vault" | "Node" }) 
                 ]} />
               </li>
               <li>
-                <strong>Confirm who signed the release.</strong> This block displays Pavao’s public signing key. Compare all 40 characters of its fingerprint with Pavao through a separate channel you already trust.
+                <strong>Confirm who signed the release.</strong> This block displays my public signing key. Compare all 40 characters of its fingerprint through a separate channel you already trust.
                 <Commands title="Display the signing-key fingerprint" lines={[
                   "curl --fail --location --output btcpavao-pgp.asc " + vaultBuild.signingKeyUrl + " &&",
                   "  gpg --show-keys --with-fingerprint btcpavao-pgp.asc",
@@ -190,7 +190,7 @@ export function SignedDownloadCheck({ product }: { product: "Vault" | "Node" }) 
         </details>
         <div className="signed-download-check__next">
           <a href="#prepare-usb">Continue to USB preparation</a>
-          <a href="#ask-verify">Ask Pavao about this check</a>
+          <a href="#ask-verify">Ask me about this check</a>
         </div>
         <a href={DEBIAN_IMAGE_VERIFICATION_PATH + "#signed-manifest"}>How do the signature and checksum work together?</a>
       </div>

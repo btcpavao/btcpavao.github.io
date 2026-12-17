@@ -18,8 +18,8 @@ const questions = [
     ],
   },
   {
-    question: "How do I know I downloaded the file Pavao published?",
-    answer: "For Vault, confirm Pavao’s signing-key fingerprint through a separate trusted channel, verify the signature on its checksum list, then compare your ISO with the listed SHA-256. " + (nodeBuild.signatureStatus === "signed" ? "The same signature and checksum checks are available for Node " + nodeBuild.tag + "." : "The PGP signature for Node " + nodeBuild.tag + " is pending. Its published SHA-256 lets you check that your copy matches the listed file; that check does not authenticate the publisher."),
+    question: "How do I know I downloaded the file you published?",
+    answer: "For Vault, confirm my signing-key fingerprint through a separate trusted channel, verify the signature on its checksum list, then compare your ISO with the listed SHA-256. " + (nodeBuild.signatureStatus === "signed" ? "The same signature and checksum checks are available for Node " + nodeBuild.tag + "." : "The PGP signature for Node " + nodeBuild.tag + " is pending. Its published SHA-256 lets you check that your copy matches the listed file; that check does not authenticate the publisher."),
     links: [
       ["Check my Vault download", "#verify-vault-download"],
       ["Check my Node download", "#verify-node-download"],
@@ -55,7 +55,7 @@ const questions = [
     ],
   },
   {
-    question: "Could my family recover the wallet if the laptop broke or Pavao became unavailable?",
+    question: "Could my family recover the wallet if the laptop broke or you became unavailable?",
     answer: "With a readable backup and every required passphrase, a family member can decrypt the backup with standard GnuPG and restore the wallet in Bitcoin Core on a different offline computer. Give them written instructions and disposable practice materials. Ask them to recover and sign a test payment without your help. A familiar address alone can also appear in a watch-only wallet.",
     links: [
       ["Recover without the original computers", imageLesson("recovery-drill-without-original-coordinator")],
@@ -179,19 +179,19 @@ export function IsoCustodyQuestions() {
         {Object.keys(contactTopics).filter(id => id !== "ask-pavao").map(id => (
           <span className="iso-contact-anchor" key={id} id={id} aria-hidden="true" />
         ))}
-        <h2 id="iso-contact-title">Ask Pavao about Vault or Node</h2>
+        <h2 id="iso-contact-title">Ask me about Vault or Node</h2>
         <p>You can ask a question without entering your name or email. Please include an email address if you would like a personal reply. Keep wallet files, addresses and passphrases private.</p>
         <details ref={panel} className="iso-contact-form course-question-panel" onToggle={(event) => { if (event.currentTarget.open) setShowForm(true) }}>
-          <summary><MessageCircle aria-hidden="true" /> Write to Pavao</summary>
+          <summary><MessageCircle aria-hidden="true" /> Write to me</summary>
           {showForm && <CurriculumQuestionForm
             context={{ section: topic.section, lesson: topic.lesson, material: "download guide" }}
             questionLabel={topic.prompt ?? "What did you expect to see, and what appeared on your screen?"}
           />}
-          <noscript>Please enable JavaScript to use the form, or email Pavao below.</noscript>
+          <noscript>Please enable JavaScript to use the form, or email me below.</noscript>
         </details>
         <div className="iso-contact-options">
           <div>
-            <a href={CONTACT_EMAIL_URL}><Mail aria-hidden="true" /> Email Pavao</a>
+            <a href={CONTACT_EMAIL_URL}><Mail aria-hidden="true" /> Email me</a>
             <p>For a personal reply, write to {CONTACT_EMAIL} or leave a reply address in the form.</p>
           </div>
           <div>

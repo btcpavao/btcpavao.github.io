@@ -18,7 +18,7 @@ export function ConsultingInvitation({
   return (
     <section
       className={`rounded-[28px] border border-border/70 bg-card/82 p-6 shadow-soft sm:p-8 ${className}`.trim()}
-      aria-label="Discuss your Bitcoin question with Pavao"
+      aria-label="Discuss your Bitcoin question with me"
     >
       <div className="flex items-start gap-4">
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">

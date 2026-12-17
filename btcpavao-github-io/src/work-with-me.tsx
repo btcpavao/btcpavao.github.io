@@ -47,16 +47,16 @@ const COMPARISON_ROWS = [
   {
     dimension: "Closed-Source Firmware / Secure Elements",
     sovereign:
-      "None — 100% auditable Debian GNU/Linux + upstream Bitcoin Core 32.1",
+      "None. 100% open-source Debian GNU/Linux and upstream Bitcoin Core 32.1.",
     hardwareWallets:
       "Dependence on Bitcoin-branded supply chains, vendor firmware updates, and specialized signing hardware",
     kycMultisig:
-      "Relies on retail hardware wallets underneath a custodial/coordinator UI",
+      "Relies on retail hardware wallets underneath a custodial or coordinator UI",
   },
   {
     dimension: "KYC & Customer Database Honeypot",
     sovereign:
-      "Zero KYC — two generic business laptops bought locally with zero Bitcoin footprint",
+      "Zero KYC. Two generic business laptops bought locally with zero Bitcoin footprint.",
     hardwareWallets:
       "Shipping address, email, phone, and IP captured in vendor CRM/e-commerce leaks",
     kycMultisig:
@@ -67,13 +67,13 @@ const COMPARISON_ROWS = [
     sovereign:
       "Zero Bitcoin-branded parcels ever delivered to your home or office",
     hardwareWallets:
-      "High — targeted branded packages and metal seed plates mailed to your home",
-    kycMultisig: "High — branded hardware shipments plus linked identity records",
+      "High: targeted branded packages and metal seed plates mailed to your home",
+    kycMultisig: "High: branded hardware shipments plus linked identity records",
   },
   {
     dimension: "Ongoing Vendor Fees & Lock-in",
     sovereign:
-      "$0 vendor fees — runs on standard Debian Linux & upstream Bitcoin Core on commodity hardware you own",
+      "$0 vendor fees. Runs on standard Debian Linux and upstream Bitcoin Core on commodity hardware you own.",
     hardwareWallets:
       "Forced firmware upgrades, discontinued models, or broken companion apps",
     kycMultisig:
@@ -107,7 +107,7 @@ const FAQS: ReadonlyArray<{
     question:
       "Do I need Linux command-line mastery to run and maintain this?",
     answer:
-      "No. You do not need to be a Linux sysadmin or developer. The dedicated Vault and Node environments pair Bitcoin Core's graphical interface with deterministic step-by-step checklists and guarded USB export tools. During implementation, we practice every signing, backup, and restore workflow together until daily operation and heir recovery feel straightforward.",
+      "No. You do not need to be a Linux sysadmin or developer. The dedicated Vault and Node environments pair Bitcoin Core's graphical interface with step-by-step checklists and guarded USB export tools. During implementation, we practice every signing, backup, and restore workflow together until daily operation and heir recovery feel straightforward.",
   },
   {
     question:
@@ -118,11 +118,11 @@ const FAQS: ReadonlyArray<{
   {
     question: "How does Anchored Value-for-Value work in practice?",
     answer:
-      "All benchmarks are stated clearly in USD and settled in Bitcoin (on-chain or Lightning) after we deliver real outcomes. For the 75-min Diagnostic, we complete the session and written roadmap first, then you send what it was worth to you (typically $250–$400 in BTC/sats). For Private 1-on-1 Vault Implementation, a $400 booking deposit (paid in BTC after our 15-minute Fit Call confirms scope, and credited toward your final Value-for-Value settlement) locks your schedule and architecture prep; you settle the remaining Value-for-Value amount (typically $2,500–$5,000+ total in BTC) only after your system is live and recovery-tested.",
+      "All benchmarks are stated in USD and settled in Bitcoin (on-chain or Lightning) after I deliver real outcomes. For the 75-min Diagnostic, we complete the session and written roadmap first, then you send what it was worth to you (typically $250–$400 in BTC/sats). For Private 1-on-1 Vault Implementation, a $400 booking deposit (paid in BTC after our 15-minute Fit Call confirms scope, and credited toward your final Value-for-Value settlement) locks your schedule and architecture prep. You settle the remaining Value-for-Value amount (typically $2,500–$5,000+ total in BTC) only after your system is live and recovery-tested.",
   },
   {
     question:
-      "What happens to my family if something happens to me — or if you are unavailable in the future?",
+      "What happens to my family if something happens to me, or if you are unavailable in the future?",
     answer:
       "Your setup never depends on me or btcpavao.com existing ten years from now. Session 3 verifies a full from-scratch recovery on clean commodity hardware and produces a plain-English, zero-secret Spouse / Heir Recovery Protocol stored safely apart from your backups. Any competent person following standard Debian/GnuPG + Bitcoin Core instructions can recover without calling a vendor or lawyer.",
   },
@@ -137,7 +137,7 @@ const FAQS: ReadonlyArray<{
         yields zero spending capability, and losing one location to fire or
         theft still leaves an off-site ciphertext copy + separated passphrase
         fully recoverable. When genuine multi-party spending authorization is
-        required, we deploy native Bitcoin Core descriptor multisig with zero
+        required, I help you deploy native Bitcoin Core descriptor multisig with zero
         KYC coordinators. Read{" "}
         <a
           href="/bitcoin-core/three-hardware-wallets-twenty-backups/"
@@ -160,7 +160,7 @@ const FAQS: ReadonlyArray<{
     question:
       "Can we review my existing hardware wallet or multisig setup before migrating?",
     answer:
-      "Yes—and we never rush or import old BIP39 seeds into a new Vault. Whether you start with a 75-minute Diagnostic or Session 1 of full implementation, we audit your current UTXOs, firmware/vendor exposure, and backup fragility first, then design a staged, privacy-preserving on-chain migration to clean Bitcoin Core custody.",
+      "Yes, and I never recommend rushing or importing old BIP39 seeds into a new Vault. Whether you start with a 75-minute Diagnostic or Session 1 of full implementation, we audit your current UTXOs, firmware/vendor exposure, and backup fragility first, then plan a staged, privacy-preserving on-chain move to clean Bitcoin Core custody.",
   },
 ]
 
@@ -344,7 +344,7 @@ export function WorkWithMePage() {
             />
             <img
               src="/software/illustrations/origin/two-computer-workbench.webp"
-              alt="Two dedicated Debian computers—online watch-only Node and offline RAM-only Vault—with a USB transfer drive between them."
+              alt="Two dedicated Debian computers (online watch-only Node and offline RAM-only Vault) with a USB transfer drive between them."
               width={1200}
               height={800}
               fetchPriority="high"
@@ -365,7 +365,7 @@ export function WorkWithMePage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
               Every guide, the free 12-milestone Bitcoin Core curriculum, Core
-              32.1 manual, and auditable Debian{" "}
+              32.1 manual, and open-source Debian{" "}
               <code className="font-mono text-[0.9em] text-foreground">
                 Vault
               </code>{" "}
@@ -379,10 +379,10 @@ export function WorkWithMePage() {
               need is already published here.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 font-semibold text-foreground sm:text-lg">
-              Clients engage me directly when securing meaningful Bitcoin where
-              execution certainty, clean-hardware recovery verification, UTXO
-              privacy, and spouse/heir readiness matter more than tinkering
-              alone.
+              Holders engage me directly when securing serious savings where
+              getting the setup right, proving clean-hardware recovery, UTXO
+              privacy, and spouse or heir readiness matter more than figuring it
+              out alone.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -499,8 +499,8 @@ export function WorkWithMePage() {
               </h3>
               <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
                 Migrating off closed-firmware hardware wallets, single-point
-                seed cards, or KYC multisig coordinators onto auditable generic
-                commodity hardware you verify yourself.
+                seed cards, or KYC multisig coordinators onto inspectable
+                generic hardware you verify yourself.
               </p>
             </article>
 
@@ -552,8 +552,8 @@ export function WorkWithMePage() {
                 id="environment-proof-heading"
                 className="mt-2 font-display text-2xl leading-tight font-bold tracking-[-0.04em] sm:text-3xl"
               >
-                Real Debian &amp; Bitcoin Core Interfaces—Zero Proprietary Black
-                Boxes.
+                Real Debian &amp; Bitcoin Core Interfaces. Zero Proprietary
+                Black Boxes.
               </h2>
             </div>
             <a
@@ -567,7 +567,20 @@ export function WorkWithMePage() {
 
           <div className="mt-7 grid gap-5 md:grid-cols-3">
             <figure className="flex flex-col rounded-[24px] border border-border/80 bg-card/90 p-3.5 shadow-soft sm:p-4">
-              <div className="overflow-hidden rounded-[14px] bg-background outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+              <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0b0d10] shadow-sm">
+                <div
+                  aria-hidden="true"
+                  className="flex items-center justify-between border-b border-white/10 bg-[#14181f] px-3 py-1.5"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-white/25" />
+                    <span className="size-2 rounded-full bg-white/25" />
+                    <span className="size-2 rounded-full bg-white/25" />
+                  </div>
+                  <span className="truncate font-mono text-[10px] text-white/60">
+                    vault@live-ram · Vault Home
+                  </span>
+                </div>
                 <ZoomableImage
                   src="/software/screenshots/vault/v0.9.0/home.webp"
                   fullSrc="/software/screenshots/vault/v0.9.0/home.webp"
@@ -576,7 +589,7 @@ export function WorkWithMePage() {
                   height={800}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
                 />
               </div>
               <figcaption className="mt-3.5 flex-1 px-1 pb-1">
@@ -591,49 +604,76 @@ export function WorkWithMePage() {
             </figure>
 
             <figure className="flex flex-col rounded-[24px] border border-border/80 bg-card/90 p-3.5 shadow-soft sm:p-4">
-              <div className="overflow-hidden rounded-[14px] bg-background outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+              <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0b0d10] shadow-sm">
+                <div
+                  aria-hidden="true"
+                  className="flex items-center justify-between border-b border-white/10 bg-[#14181f] px-3 py-1.5"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-white/25" />
+                    <span className="size-2 rounded-full bg-white/25" />
+                    <span className="size-2 rounded-full bg-white/25" />
+                  </div>
+                  <span className="truncate font-mono text-[10px] text-white/60">
+                    vault@live-ram · Two-Machine PSBT Guide
+                  </span>
+                </div>
                 <ZoomableImage
-                  src="/software/screenshots/curriculum/unsigned-signer.webp"
-                  fullSrc="/software/screenshots/curriculum/unsigned-signer.webp"
-                  alt="Bitcoin Core offline PSBT signer verifying recipient output, own-wallet change output, and exact satoshi fee before signing."
-                  width={585}
-                  height={327}
+                  src="/software/screenshots/vault/v0.9.0/guide.webp"
+                  fullSrc="/software/screenshots/vault/v0.9.0/guide.webp"
+                  alt="Vault v0.9.0 built-in Two-Machine Workflow Guide detailing public watch-only export to Node and offline PSBT signing."
+                  width={1280}
+                  height={800}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
                 />
               </div>
               <figcaption className="mt-3.5 flex-1 px-1 pb-1">
                 <p className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
-                  Air-Gapped PSBT Output &amp; Fee Verification
+                  Two-Machine Watch-Only &amp; PSBT Guide
                 </p>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Verify exact recipient payout, change returning to your own
-                  wallet, and total fee before signing offline.
+                  Built-in offline reference mapping public watch-only export to
+                  Node and air-gapped USB PSBT signing.
                 </p>
               </figcaption>
             </figure>
 
             <figure className="flex flex-col rounded-[24px] border border-border/80 bg-card/90 p-3.5 shadow-soft sm:p-4">
-              <div className="overflow-hidden rounded-[14px] bg-background outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+              <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0b0d10] shadow-sm">
+                <div
+                  aria-hidden="true"
+                  className="flex items-center justify-between border-b border-white/10 bg-[#14181f] px-3 py-1.5"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-white/25" />
+                    <span className="size-2 rounded-full bg-white/25" />
+                    <span className="size-2 rounded-full bg-white/25" />
+                  </div>
+                  <span className="truncate font-mono text-[10px] text-white/60">
+                    vault@live-ram · Create Encrypted Backup
+                  </span>
+                </div>
                 <ZoomableImage
-                  src="/software/screenshots/vault/v0.9.0/backup-restore.webp"
-                  fullSrc="/software/screenshots/vault/v0.9.0/backup-restore.webp"
-                  alt="Vault v0.9.0 Backup and Restore window offering Wallet Backup, Decrypt Backup, and Open Bitcoin Core."
+                  src="/software/screenshots/vault/v0.9.0/backup.webp"
+                  fullSrc="/software/screenshots/vault/v0.9.0/backup.webp"
+                  alt="Vault v0.9.0 Create Encrypted Backup dialog writing AES-256 OpenPGP wallet ciphertext directly to USB storage."
                   width={1280}
                   height={800}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
                 />
               </div>
               <figcaption className="mt-3.5 flex-1 px-1 pb-1">
                 <p className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
-                  Encrypted GPG Backup &amp; Clean-Hardware Restore
+                  AES-256 OpenPGP Wallet Backup
                 </p>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Dedicated OpenPGP encryption and clean-hardware restoration
-                  tools practiced end-to-end before funding.
+                  Dedicated GPG backup dialog writing encrypted{" "}
+                  <code className="font-mono">wallet.dat.gpg</code> ciphertext
+                  directly to external USB media.
                 </p>
               </figcaption>
             </figure>
@@ -916,13 +956,15 @@ export function WorkWithMePage() {
                     <strong className="text-foreground">
                       Optional Continuity Add-on:
                     </strong>{" "}
-                    <strong>Annual System Audit &amp; Heir Recovery Drill</strong>{" "}
-                    (benchmark:{" "}
+                    <strong className="text-foreground">
+                      Annual System Audit &amp; Heir Recovery Drill:
+                    </strong>{" "}
+                    benchmark{" "}
                     <strong className="text-foreground">
                       $1,500/year in BTC
                     </strong>{" "}
-                    — annual Core/Debian upgrade verification, backup health
-                    check, and live refresher drill with your spouse or heirs).
+                    for annual Core/Debian upgrade verification, backup health
+                    checks, and a live refresher drill with your spouse or heirs.
                   </p>
                 </div>
 
@@ -1013,8 +1055,8 @@ export function WorkWithMePage() {
                     typically send{" "}
                     <strong className="font-semibold text-foreground">
                       $250 – $400 (in BTC/sats)
-                    </strong>{" "}
-                    — though holders with complex setups often choose to send
+                    </strong>
+                    , though holders with complex setups often choose to send
                     more. If your current stack is smaller, send what feels
                     fair.&rdquo;
                   </blockquote>
@@ -1075,7 +1117,7 @@ export function WorkWithMePage() {
                     id={waitlistHeadingId}
                     className="mt-5 font-display text-2xl leading-[1.1] font-bold tracking-[-0.035em] sm:text-3xl"
                   >
-                    Live Cohort Bootcamp — Build &amp; Verify Your Sovereign
+                    Live Cohort Bootcamp: Build &amp; Verify Your Sovereign
                     Core Vault
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -1155,7 +1197,7 @@ export function WorkWithMePage() {
                         id={contactHelpId}
                         className="mt-1 text-xs leading-5 text-muted-foreground"
                       >
-                        Zero marketing newsletters—you are contacted strictly
+                        Zero marketing newsletters. You are contacted strictly
                         when the next 12-seat cohort opens.
                       </p>
                       <input
@@ -1231,7 +1273,7 @@ export function WorkWithMePage() {
                         htmlFor={noteInputId}
                         className="block text-sm font-semibold text-foreground"
                       >
-                        Current setup or main goal (optional — never share stack
+                        Current setup or main goal (optional; never share stack
                         sizes or sensitive details)
                       </label>
                       <textarea
@@ -1409,8 +1451,8 @@ export function WorkWithMePage() {
                     100% non-custodial
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-white/78">
-                    Pavao never holds keys, never acts as a multisig cosigner,
-                    and your recovery never depends on{" "}
+                    I never hold keys, never act as a multisig cosigner, and
+                    your recovery never depends on{" "}
                     <span className="font-semibold text-white">
                       btcpavao.com
                     </span>{" "}
@@ -1453,27 +1495,48 @@ export function WorkWithMePage() {
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
                   Most self-custody influencers earn affiliate commissions every
-                  time you buy a single-vendor signing gadget—so they have a
-                  direct financial incentive to steer you toward proprietary
-                  firmware and branded supply chains. Here, recommendations never
-                  carry referral kickbacks, vendor sponsorships, or recurring
-                  coordinator lock-in. You run pure open-source Debian and Bitcoin
-                  Core on generic commodity laptops bought locally, leaving zero
-                  conflict of interest between your security and my advice.
+                  time you buy a single-vendor signing gadget. That gives them a
+                  direct financial reason to keep you inside proprietary
+                  firmware, branded shipping trails, and companion ecosystems.
+                </p>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+                  Here, recommendations never carry referral kickbacks, vendor
+                  sponsorships, or recurring coordinator lock-in. You run
+                  open-source Debian and Bitcoin Core on generic laptops bought
+                  locally, leaving zero conflict of interest between your
+                  security and my advice.
                 </p>
               </div>
               <div className="mt-auto pt-6">
-                <div className="flex flex-wrap gap-2 border-t border-border/60 pt-5 font-mono text-xs font-semibold text-foreground">
-                  <span className="rounded-full border border-border/80 bg-background px-3 py-1">
-                    0% Hardware Affiliates
-                  </span>
-                  <span className="rounded-full border border-border/80 bg-background px-3 py-1">
-                    0% Vendor Sponsors
-                  </span>
-                  <span className="rounded-full border border-border/80 bg-background px-3 py-1">
-                    0% KYC Databases
-                  </span>
-                </div>
+                <dl
+                  aria-label="Zero conflict of interest disclosures"
+                  className="divide-y divide-border/65 rounded-2xl border border-border/75 bg-background/95 px-4 py-1 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="text-muted-foreground">
+                      Affiliate &amp; Referral Links
+                    </dt>
+                    <dd className="font-mono font-semibold text-foreground">
+                      None (0%)
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="text-muted-foreground">
+                      Paid Sponsors or Vendor Grants
+                    </dt>
+                    <dd className="font-mono font-semibold text-foreground">
+                      None (0%)
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="text-muted-foreground">
+                      Recommended Hardware
+                    </dt>
+                    <dd className="text-right font-mono font-semibold text-foreground">
+                      Generic Locally Sourced Laptops
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </article>
 
@@ -1494,7 +1557,7 @@ export function WorkWithMePage() {
                   />
                   <div>
                     <p className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
-                      About Pavao (btcpavao)
+                      Operator Background · btcpavao
                     </p>
                     <h2
                       id="about-pavao-heading"
@@ -1522,7 +1585,7 @@ export function WorkWithMePage() {
                     href={`${MEDIA_PATH}#ep-341`}
                     className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
                   >
-                    The Bitcoin Standard Podcast — Episode 341
+                    The Bitcoin Standard Podcast, Episode 341
                   </a>
                   .
                 </p>
