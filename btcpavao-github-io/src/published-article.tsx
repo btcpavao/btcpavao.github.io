@@ -12,7 +12,6 @@ import { articles, findPublishedArticle } from "./published-articles/data"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import {
-  ValueForValueCard,
   ValueForValueInlineNote,
   ValueForValueReaderBar,
 } from "@/components/value-for-value"
@@ -386,7 +385,6 @@ export function PublishedArticlePage({
               }}
             />
             <CustodyFragilityCheck className="mt-14" />
-            <ValueForValueCard className="mt-14" />
             <nav
               className="published-related"
               aria-label="More Bitcoin Core essays"

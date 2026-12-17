@@ -926,10 +926,10 @@ assert(
 )
 assert(
   supportThankYouRouteHtml.includes("Thank you for returning value.") &&
-    supportThankYouRouteHtml.includes("Book a free 15-min intro call") &&
-    supportThankYouRouteHtml.includes(
-      "https://cal.com/btcpavao/custody-diagnostic"
-    ) &&
+    supportThankYouRouteHtml.includes('href="/work-with-me/"') &&
+    supportThankYouRouteHtml.includes("/work-with-me/#diagnostic") &&
+    supportThankYouRouteHtml.includes("/work-with-me/#private-vault") &&
+    !supportThankYouRouteHtml.includes("Book a free 15-min intro call") &&
     supportThankYouRouteHtml.includes("mailto:pavao@hey.com") &&
     supportThankYouRouteHtml.includes("/value-for-value-visual.webp") &&
     supportThankYouRouteHtml.includes(
@@ -994,11 +994,10 @@ for (const [label, html] of [
   ["English entropy article", enBitcoinCoreArticleRouteHtml],
 ]) {
   assert(
-    html.includes("Did this save you time or headaches?") &&
-      html.includes("Support this work with sats") &&
-      html.includes("/value-for-value-visual-840.webp") &&
-      (html.match(/Did this save you time or headaches\?/g) ?? []).length === 1,
-    `${label} is missing the reusable Value for Value block or renders it more than once`
+    html.includes("Open · Zero sponsors") &&
+      html.includes("Return value") &&
+      !html.includes("Did this save you time or headaches?"),
+    `${label} is missing the mid-essay Value for Value inline note or still renders the redundant bottom card`
   )
 }
 assert(

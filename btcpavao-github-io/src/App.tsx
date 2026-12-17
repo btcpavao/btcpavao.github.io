@@ -34,7 +34,6 @@ import { Button } from "@/components/ui/button"
 import { contentRegistry, type ContentRegistryEntry } from "@/content-registry"
 import { EssayKeyTakeaways, EssayVisualBreak } from "@/essay-enhancements"
 import {
-  ValueForValueCard,
   ValueForValueInlineNote,
   ValueForValueReaderBar,
 } from "@/components/value-for-value"
@@ -175,7 +174,7 @@ function formatRegistryDate(entry: ContentRegistryEntry) {
 
 const practicalRoleLabels: Record<string, string> = {
   "en-core-curriculum": "Main course · 12 milestones",
-  "en-core-start": "15-min practice",
+  "en-core-start": "15–30 min practice",
   "en-core-wallet-guide": "Desktop reference",
   "en-core-debian-images": "Verified OS images",
   "en-core-debian-image-verification": "Audit & verification",
@@ -725,7 +724,7 @@ function BitcoinCoreSeriesPage() {
             title="Start with first principles"
           />
           <p className="mt-5 max-w-3xl text-base leading-8 text-pretty text-muted-foreground">
-            Start with the self-custody curriculum if you want the full mental model from threat modeling to offline Vault + online Node signing. Use the 15-minute exercise to test Bitcoin Core safely today, or jump straight to the Wallet Guide and verified Debian images.
+            Start with the self-custody curriculum if you want the full mental model from threat modeling to offline Vault + online Node signing. Use the 15–30 minute Quick Practice exercise to test Bitcoin Core safely today, or jump straight to the Wallet Guide and verified Debian images.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {practicalPosts.map((post) => (
@@ -848,13 +847,28 @@ function BitcoinCoreBackToTop() {
 
   useEffect(() => {
     function updateVisibility() {
-      setIsVisible(window.scrollY > 640)
+      const footerTop =
+        document.querySelector("footer")?.getBoundingClientRect().top ??
+        Number.POSITIVE_INFINITY
+      const nextStepsTop =
+        document
+          .querySelector('aside[aria-label="Next steps"]')
+          ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+      setIsVisible(
+        window.scrollY > 640 &&
+          footerTop >= window.innerHeight - 12 &&
+          nextStepsTop >= window.innerHeight - 24
+      )
     }
 
     updateVisibility()
     window.addEventListener("scroll", updateVisibility, { passive: true })
+    window.addEventListener("resize", updateVisibility, { passive: true })
 
-    return () => window.removeEventListener("scroll", updateVisibility)
+    return () => {
+      window.removeEventListener("scroll", updateVisibility)
+      window.removeEventListener("resize", updateVisibility)
+    }
   }, [])
 
   function scrollToTop() {
@@ -1003,6 +1017,9 @@ function BitcoinCoreArticlePage({
                 <p className="mt-6 max-w-xl text-xl leading-8 text-pretty text-muted-foreground sm:text-2xl sm:leading-9">
                   {bitcoinCoreArticle.subtitle}
                 </p>
+                <p className="mt-5 text-sm font-medium text-muted-foreground">
+                  By btcpavao
+                </p>
               </div>
             </div>
           </header>
@@ -1092,8 +1109,6 @@ function BitcoinCoreArticlePage({
               {!articleSource ? <p>Loading article…</p> : null}
             </div>
 
-            <CustodyFragilityCheck className="article-shell mt-14" />
-
             <ContextualNextSteps
               variant="custody-and-vault"
               className="article-shell mt-14"
@@ -1112,35 +1127,40 @@ function BitcoinCoreArticlePage({
               }}
             />
 
-            <ValueForValueCard className="article-shell mt-14" />
+            <CustodyFragilityCheck className="article-shell mt-14" />
 
-            <nav
-              aria-label="Related content"
-              className="article-shell mt-14 grid gap-3 sm:grid-cols-2"
-            >
-              <a
-                href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+            <section className="article-shell mt-14">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-foreground">
+                Keep reading
+              </h2>
+              <nav
+                aria-label="Keep reading"
+                className="mt-4 grid gap-3 sm:grid-cols-2"
               >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Series
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  All Bitcoin Core essays
-                </span>
-              </a>
-              <a
-                href={BIP39_WRONG_THING_ARTICLE_PATH}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
-              >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Next essay
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  {BIP39_WRONG_THING_ARTICLE_TITLE}
-                </span>
-              </a>
-            </nav>
+                <a
+                  href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Series
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    All Bitcoin Core essays
+                  </span>
+                </a>
+                <a
+                  href={BIP39_WRONG_THING_ARTICLE_PATH}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Next essay
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    {BIP39_WRONG_THING_ARTICLE_TITLE}
+                  </span>
+                </a>
+              </nav>
+            </section>
           </div>
         </article>
       </main>
@@ -1292,6 +1312,9 @@ function Bip39ArticlePage({
                 <p className="mt-7 max-w-2xl text-lg leading-8 text-pretty text-muted-foreground sm:text-2xl sm:leading-9">
                   {article.subtitle}
                 </p>
+                <p className="mt-5 text-sm font-medium text-muted-foreground">
+                  By btcpavao
+                </p>
               </div>
             </div>
           </header>
@@ -1387,8 +1410,6 @@ function Bip39ArticlePage({
               {!articleSource ? <p>Loading article…</p> : null}
             </div>
 
-            <CustodyFragilityCheck className="article-shell mt-14" />
-
             <ContextualNextSteps
               variant="custody-and-vault"
               className="article-shell mt-14"
@@ -1406,35 +1427,41 @@ function Bip39ArticlePage({
                 href: "/work-with-me/#cohort",
               }}
             />
-            <ValueForValueCard className="article-shell mt-14" />
 
-            <nav
-              aria-label="Related content"
-              className="article-shell mt-14 grid gap-3 sm:grid-cols-2"
-            >
-              <a
-                href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <section className="article-shell mt-14">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-foreground">
+                Keep reading
+              </h2>
+              <nav
+                aria-label="Keep reading"
+                className="mt-4 grid gap-3 sm:grid-cols-2"
               >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Series
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  All Bitcoin Core essays
-                </span>
-              </a>
-              <a
-                href={EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
-              >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Next essay
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  {EN_BITCOIN_CORE_ARTICLE_TITLE}
-                </span>
-              </a>
-            </nav>
+                <a
+                  href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Series
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    All Bitcoin Core essays
+                  </span>
+                </a>
+                <a
+                  href={EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Next essay
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    {EN_BITCOIN_CORE_ARTICLE_TITLE}
+                  </span>
+                </a>
+              </nav>
+            </section>
           </div>
         </article>
       </main>
@@ -1550,6 +1577,9 @@ function MultisigArticlePage() {
                 <h1 className="mt-8 max-w-[14ch] font-display text-5xl leading-[0.94] font-bold tracking-[-0.06em] text-balance text-foreground sm:text-7xl">
                   {article.title}
                 </h1>
+                <p className="mt-5 text-sm font-medium text-muted-foreground">
+                  By btcpavao
+                </p>
               </div>
             </div>
           </header>
@@ -1605,8 +1635,6 @@ function MultisigArticlePage() {
               })}
             </div>
 
-            <CustodyFragilityCheck className="article-shell mt-14" />
-
             <ContextualNextSteps
               variant="custody-and-vault"
               className="article-shell mt-14"
@@ -1624,35 +1652,41 @@ function MultisigArticlePage() {
                 href: "/work-with-me/#private-vault",
               }}
             />
-            <ValueForValueCard className="article-shell mt-14" />
 
-            <nav
-              aria-label="Related content"
-              className="article-shell mt-14 grid gap-3 sm:grid-cols-2"
-            >
-              <a
-                href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <section className="article-shell mt-14">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-foreground">
+                Keep reading
+              </h2>
+              <nav
+                aria-label="Keep reading"
+                className="mt-4 grid gap-3 sm:grid-cols-2"
               >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Series
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  All Bitcoin Core essays
-                </span>
-              </a>
-              <a
-                href={BIP39_WRONG_THING_ARTICLE_PATH}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
-              >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Related essay
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  BIP39 Made the Wrong Thing Human-Readable
-                </span>
-              </a>
-            </nav>
+                <a
+                  href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Series
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    All Bitcoin Core essays
+                  </span>
+                </a>
+                <a
+                  href={BIP39_WRONG_THING_ARTICLE_PATH}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Related essay
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    BIP39 Made the Wrong Thing Human-Readable
+                  </span>
+                </a>
+              </nav>
+            </section>
           </div>
         </article>
       </main>
@@ -1806,6 +1840,9 @@ function LongRoadArticlePage({
                 <p className="mt-7 max-w-xl text-xl leading-8 text-pretty text-muted-foreground sm:text-2xl sm:leading-9">
                   {article.subtitle}
                 </p>
+                <p className="mt-5 text-sm font-medium text-muted-foreground">
+                  By btcpavao
+                </p>
               </div>
             </div>
           </header>
@@ -1915,10 +1952,8 @@ function LongRoadArticlePage({
               {!articleSource ? <p>Loading article…</p> : null}
             </div>
 
-            <CustodyFragilityCheck className="article-shell mt-14" />
-
             <ContextualNextSteps
-              variant="bitcoin-standard"
+              variant="custody-and-vault"
               className="article-shell mt-14"
               selfGuidedHeading="Take the direct route back to Bitcoin Core."
               selfGuidedCopy="Work through the 12-milestone curriculum or test Vault and Node on generic laptops at your own pace. Every guide, image, and essay stays free."
@@ -1942,35 +1977,41 @@ function LongRoadArticlePage({
                 href: "/work-with-me/#private-vault",
               }}
             />
-            <ValueForValueCard className="article-shell mt-14" />
 
-            <nav
-              aria-label="Related content"
-              className="article-shell mt-14 grid gap-3 sm:grid-cols-2"
-            >
-              <a
-                href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <section className="article-shell mt-14">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-foreground">
+                Keep reading
+              </h2>
+              <nav
+                aria-label="Keep reading"
+                className="mt-4 grid gap-3 sm:grid-cols-2"
               >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Series
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  All Bitcoin Core essays
-                </span>
-              </a>
-              <a
-                href={EN_BITCOIN_CORE_CURRICULUM_PATH}
-                className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
-              >
-                <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                  Next step
-                </span>
-                <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
-                  Start the Self-Custody Curriculum
-                </span>
-              </a>
-            </nav>
+                <a
+                  href={`${EN_BITCOIN_CORE_SERIES_PATH}#essays`}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Series
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    All Bitcoin Core essays
+                  </span>
+                </a>
+                <a
+                  href={EN_BITCOIN_CORE_CURRICULUM_PATH}
+                  className={`glimmer-button surface-shadow-soft rounded-[24px] bg-card/82 p-5 hover:bg-card sm:p-6 ${liftHover}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+                    Next step
+                  </span>
+                  <span className="mt-3 block font-display text-xl font-bold tracking-[-0.04em] text-balance text-foreground">
+                    Start the Self-Custody Curriculum
+                  </span>
+                </a>
+              </nav>
+            </section>
           </div>
         </article>
       </main>

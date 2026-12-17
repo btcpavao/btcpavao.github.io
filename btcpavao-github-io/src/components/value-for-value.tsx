@@ -120,9 +120,14 @@ export function ValueForValueReaderBar({
         document
           .querySelector('[data-v4v-card="true"]')
           ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
+      const nextStepsTop =
+        document
+          .querySelector('aside[aria-label="Next steps"]')
+          ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
       const hideForBottom =
         footerTop < window.innerHeight - 12 ||
-        cardTop < window.innerHeight - 24
+        cardTop < window.innerHeight - 24 ||
+        nextStepsTop < window.innerHeight - 24
       setCardVisible(hideForBottom)
       if (hideForBottom) setOpen(false)
 

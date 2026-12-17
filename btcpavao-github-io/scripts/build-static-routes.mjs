@@ -366,7 +366,7 @@ const croatianBridges = [
     canonicalHref: "https://bitcoin-savjetovanje.com/",
     title: "Hrvatski sadržaj i savjetovanje sada žive na bitcoin-savjetovanje.com",
     intro:
-      "Stranica btcpavao.com danas je isključivo na engleskom jeziku za otvoreni Bitcoin Core tečaj, priručnik i reproducibilne Debian Vault i Node sustave. Svi hrvatski vodiči, Bitcoin standard edukacija i privatno 1-na-1 savjetovanje nalaze se na bitcoin-savjetovanje.com.",
+      "Stranica btcpavao.com danas je isključivo na engleskom jeziku za otvoreni Bitcoin Core tečaj, priručnik i otvorene i provjerljive Debian Vault i Node sustave. Svi hrvatski vodiči, Bitcoin standard edukacija i privatno 1-na-1 savjetovanje nalaze se na bitcoin-savjetovanje.com.",
   },
   {
     dir: "../dist/hr/bitcoin-core/",

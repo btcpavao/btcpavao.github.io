@@ -320,7 +320,7 @@ export const contentRegistry = [
     locale: "en",
     title: "Quick Bitcoin Core Practice | BTC Pavao",
     description:
-      "Have 30 minutes? Verify Bitcoin Core 32.1 (or Vault), create an empty practice wallet, and save an encrypted backup you can restore.",
+      "15–30 minutes for the empty-wallet exercise, plus download verification: create an empty Bitcoin Core 32.1 practice wallet and save an encrypted backup you can restore.",
     contentType: "tutorial",
     section: "core-practical",
     publishedAt: null,

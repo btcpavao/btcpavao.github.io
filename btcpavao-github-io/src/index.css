@@ -8444,6 +8444,12 @@ input:focus-visible + .curriculum-checkbox {
 .v4v-reader-bar--right { left: auto; right: 1rem; }
 @media (min-width: 640px) { .v4v-reader-bar--right { left: auto; right: 1.5rem; } }
 .v4v-reader-bar--visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+@media (max-width: 767.98px) {
+  .v4v-reader-bar,
+  .floating-top-button {
+    display: none !important;
+  }
+}
 .v4v-reader-pill { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .45rem .95rem; border: 1px solid color-mix(in oklab, var(--border) 88%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--background) 92%, transparent); color: var(--foreground); font-size: .85rem; font-weight: 600; box-shadow: 0 2px 6px rgba(33, 26, 20, 0.08), 0 14px 32px rgba(33, 26, 20, 0.14); backdrop-filter: blur(12px); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background-color .18s ease; }
 .v4v-reader-pill:hover { border-color: color-mix(in oklab, var(--primary) 45%, var(--border)); background: var(--card); }
 .v4v-reader-pill:active { transform: scale(0.96); }

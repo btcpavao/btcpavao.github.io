@@ -587,9 +587,9 @@ export function WorkWithMePage() {
                   alt="Offline Vault v0.9.0 live RAM desktop showing Bitcoin Core, encrypted backup, KeePassXC, and built-in guide."
                   width={1280}
                   height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
+                  loading="eager"
+                  decoding="sync"
+                  className="block aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
                 />
               </div>
               <figcaption className="mt-3.5 flex-1 px-1 pb-1">
@@ -624,9 +624,9 @@ export function WorkWithMePage() {
                   alt="Vault v0.9.0 built-in Two-Machine Workflow Guide detailing public watch-only export to Node and offline PSBT signing."
                   width={1280}
                   height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
+                  loading="eager"
+                  decoding="sync"
+                  className="block aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
                 />
               </div>
               <figcaption className="mt-3.5 flex-1 px-1 pb-1">
@@ -661,9 +661,9 @@ export function WorkWithMePage() {
                   alt="Vault v0.9.0 Create Encrypted Backup dialog writing AES-256 OpenPGP wallet ciphertext directly to USB storage."
                   width={1280}
                   height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
+                  loading="eager"
+                  decoding="sync"
+                  className="block aspect-[16/10] w-full bg-[#0b0d10] object-contain object-top"
                 />
               </div>
               <figcaption className="mt-3.5 flex-1 px-1 pb-1">
@@ -1148,13 +1148,17 @@ export function WorkWithMePage() {
                       name="source_page"
                       value={WORK_WITH_ME_PATH}
                     />
-                    {/* Anti-spam honeypot hidden offscreen via CSS */}
-                    <div aria-hidden="true" className="hp-field">
-                      <label htmlFor="cohort-hp-website">Website</label>
+                    {/* Anti-spam honeypot hidden offscreen and excluded from text */}
+                    <div
+                      aria-hidden="true"
+                      className="hp-field"
+                      style={{ display: "none" }}
+                    >
                       <input
                         id="cohort-hp-website"
                         type="text"
                         name="website_url"
+                        aria-label="Website"
                         tabIndex={-1}
                         autoComplete="off"
                         value={websiteUrl}

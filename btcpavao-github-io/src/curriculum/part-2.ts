@@ -1,6 +1,11 @@
 import { basicRpcLesson, productionLesson } from "./self-reliance"
 import type { PlayerLesson } from "../bitcoin-core-curriculum-player-en-data"
 
+const BINARY_SIGNATURE_WARNING =
+  "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass."
+const SIGNET_PRACTICE_WARNING =
+  "Use Signet test coins only. Never reuse these practice keys or passphrases for mainnet savings."
+
 export const part2Lessons: PlayerLesson[] = [
   {
     id: "real-device",
@@ -277,7 +282,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "command -v curl git gpg sha256sum tar",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "tools-install",
@@ -293,7 +298,7 @@ export const part2Lessons: PlayerLesson[] = [
           "sudo apt update\nsudo apt install ca-certificates curl git gnupg coreutils tar",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "platform",
@@ -306,7 +311,7 @@ export const part2Lessons: PlayerLesson[] = [
           "All three files belong to release 31.1 and the archive matches your operating system and processor.",
         help: "Debian calls this processor architecture amd64; the Core archive calls it x86_64. For Windows, macOS or another processor, use the matching official verification instructions. The Linux commands here do not apply unchanged.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "folder",
@@ -321,7 +326,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "pwd\nls",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "hash",
@@ -335,7 +340,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "sha256sum --ignore-missing --check SHA256SUMS",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "builder-repo",
@@ -350,7 +355,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "git clone https://github.com/bitcoin-core/guix.sigs",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "builder-import",
@@ -365,7 +370,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "gpg --import guix.sigs/builder-keys/*",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "fingerprints",
@@ -380,7 +385,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "gpg --fingerprint",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "signature",
@@ -395,7 +400,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "gpg --verify SHA256SUMS.asc SHA256SUMS",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
       {
         id: "extract",
@@ -409,7 +414,7 @@ export const part2Lessons: PlayerLesson[] = [
         command: "./bitcoin-qt -version",
         commandContext: "Linux system terminal · not the Core console",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          BINARY_SIGNATURE_WARNING,
       },
     ],
     prerequisites: ["debian-setup"],
@@ -708,7 +713,7 @@ export const part2Lessons: PlayerLesson[] = [
         expectedResult: "The selected wallet is signet-training-wallet.",
         help: "If the name already exists, return to that training wallet or use a fresh test data directory; never overwrite another wallet.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "receive-gui-v4",
@@ -1025,7 +1030,7 @@ export const part2Lessons: PlayerLesson[] = [
           "Core confirms encryption and the wallet displays its encrypted state.",
         help: "A forgotten password cannot be reset. If already encrypted, use the known test password; do not guess or change another wallet.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "backup",
@@ -1038,7 +1043,7 @@ export const part2Lessons: PlayerLesson[] = [
           "Core reports no backup error and the new file exists at the recorded location.",
         help: "Create the destination folder and check write access if saving fails. Copying the live wallet.dat by hand is not the backup procedure.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "record",
@@ -1051,7 +1056,7 @@ export const part2Lessons: PlayerLesson[] = [
           "You can locate the new backup and its password independently.",
         help: "A copy made before encryption does not cover the new keys. A copy on the same USB is not protection against losing that USB.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["generate-passphrase"],
@@ -1120,7 +1125,7 @@ export const part2Lessons: PlayerLesson[] = [
           "A faucet transaction appears in Core for your recorded address.",
         help: "Faucets may be unavailable or rate-limited. Wait or use another faucet for the same default Signet; do not switch networks to make an address work.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "confirmed",
@@ -1133,7 +1138,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The received amount has at least one confirmation and Core reports that this wallet can spend it.",
         help: "An unconfirmed receipt is different from a missing receipt. Check chain, synchronization and the exact address before requesting again.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "send",
@@ -1146,7 +1151,7 @@ export const part2Lessons: PlayerLesson[] = [
           "Core reports a transaction ID; the transaction pays the second address you recorded.",
         help: "If fee estimation is unavailable, wait for more network data or use a deliberately chosen Signet-only custom fee. Do not press Send without understanding the displayed total.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "change",
@@ -1159,7 +1164,7 @@ export const part2Lessons: PlayerLesson[] = [
           "You can identify the recipient, any change, the fee and a confirmation.",
         help: "Change is not another payment to a stranger. Use the wallet's ownership information rather than recognizing an address by sight.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["signet-encrypt-new-backup"],
@@ -1292,7 +1297,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The original test wallet is closed and you can locate the post-encryption backup independently.",
         help: "Do not move a directory whose identity you cannot prove. Never touch another wallet or the blockchain folders.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "restore",
@@ -1306,7 +1311,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The intended restored wallet recognizes the recorded address and displays its encryption state.",
         help: "If the name exists, use a fresh test data directory rather than overwrite it. If pruned blocks are missing, recover against a node with the required history or download and validate that history again.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "compare",
@@ -1319,7 +1324,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The restored wallet recognizes the recorded transaction and the amounts that should still be available to spend.",
         help: "Compare an address you recorded earlier, not just the next address each wallet generates. The wallets may be at different positions in their address sequences. A visible balance alone does not prove that you can sign.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["coin-control-fees"],
@@ -1384,7 +1389,7 @@ export const part2Lessons: PlayerLesson[] = [
           "The sending wallet is the restored wallet and you have a fresh destination you own.",
         help: "If the original wallet is selected, stop; a signature from it would not demonstrate recovery.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
       {
         id: "spend",
@@ -1397,7 +1402,7 @@ export const part2Lessons: PlayerLesson[] = [
           "A transaction signed by the restored wallet is confirmed. The original wallet was not needed.",
         help: "A wrong password, missing key or failed transaction means the recovery exercise is unfinished. Return to the backup and selected wallet before trying again.",
         warning:
-          "Do not extract or launch the binary until both SHA-256 and trusted builder OpenPGP signatures pass.",
+          SIGNET_PRACTICE_WARNING,
       },
     ],
     prerequisites: ["signet-restore"],

@@ -1,16 +1,15 @@
 import { useEffect } from "react"
-import { ArrowLeft, ArrowUpRight, CalendarDays, Mail } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, Briefcase, Mail } from "lucide-react"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
-import { EN_BITCOIN_CORE_SERIES_PATH, SUPPORT_THANK_YOU_PATH } from "@/routes"
 import {
-  BOOKING_URL,
-  CONTACT_EMAIL,
-  CONTACT_EMAIL_URL,
-  SITE_URL,
-} from "@/site-config"
+  EN_BITCOIN_CORE_SERIES_PATH,
+  SUPPORT_THANK_YOU_PATH,
+  WORK_WITH_ME_PATH,
+} from "@/routes"
+import { CONTACT_EMAIL, CONTACT_EMAIL_URL, SITE_URL } from "@/site-config"
 import { SOCIAL_CARD_IMAGES } from "@/social-card-images"
 
 const title = "Thank You | BTC Pavao"
@@ -109,23 +108,26 @@ export function SupportThankYouPage() {
               </h2>
               <div className="mt-7 max-w-2xl space-y-5 text-base leading-8 text-muted-foreground">
                 <p>
-                  If something you read here raised questions about your own
-                  Bitcoin setup, savings, self-custody, security, family
-                  planning, or practical Bitcoin standard, you&apos;re welcome
-                  to get in touch.
+                  Thank you for backing open Bitcoin Core education. Voluntary
+                  Value-for-Value patronage keeps every essay, the 12-milestone
+                  curriculum, the Core 32.1 manual, and the open-source Debian
+                  Vault and Node ISOs completely free without paywalls,
+                  sponsors, or hardware-wallet affiliate links.
                 </p>
                 <p>
-                  My one-to-one consulting works on the same Value for Value
-                  principle. There is no predetermined consulting fee. We have
-                  the conversation first, and afterward you decide what value,
-                  if any, you want to return based on how useful it was to you.
-                </p>
-                <p>
-                  The calendar opens a 15-minute introduction to discuss your
-                  question and whether a longer session would help. You can
-                  also send me an email. I try to answer every email and take every
-                  useful conversation I reasonably can, subject to the time I
-                  have available.
+                  If your contribution sparked a question about your own
+                  custody architecture, a migration off hardware wallets, or
+                  setting up an offline Vault and watch-only Node with a tested
+                  heir runbook, structured 1-on-1 advisory and guided
+                  implementation live on{" "}
+                  <a
+                    href={WORK_WITH_ME_PATH}
+                    className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    Work With Me
+                  </a>
+                  , settled in Bitcoin under clear Anchored Value-for-Value
+                  benchmarks.
                 </p>
               </div>
             </div>
@@ -136,16 +138,28 @@ export function SupportThankYouPage() {
             >
               <div className="flex items-start gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">
-                  <CalendarDays className="size-5" aria-hidden="true" />
+                  <Briefcase className="size-5" aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="font-display text-xl font-bold tracking-[-0.03em]">
-                    Start with a short introduction.
+                    Looking for 1-on-1 advisory or implementation?
                   </h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                    If we arrange a longer advisory conversation, there is no
-                    fixed consulting price. Afterward you decide what it was
-                    worth to you.
+                    Choose a focused{" "}
+                    <a
+                      href={`${WORK_WITH_ME_PATH}#diagnostic`}
+                      className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                    >
+                      75-Min Custody &amp; Bitcoin Standard Diagnostic
+                    </a>{" "}
+                    or full{" "}
+                    <a
+                      href={`${WORK_WITH_ME_PATH}#private-vault`}
+                      className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                    >
+                      Private 1-on-1 Sovereign Vault Implementation
+                    </a>{" "}
+                    settled in BTC.
                   </p>
                 </div>
               </div>
@@ -155,8 +169,8 @@ export function SupportThankYouPage() {
                 size="lg"
                 className="mt-7 min-h-12 w-full rounded-full px-6"
               >
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                  Book a free 15-min intro call
+                <a href={WORK_WITH_ME_PATH}>
+                  Explore Work With Me
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>

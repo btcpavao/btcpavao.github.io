@@ -148,7 +148,7 @@ export function BitcoinCoreStartPage() {
             className="mt-8"
             goal="Create an empty wallet and identify the files and passphrases you need to recover it."
             difficulty="Beginner"
-            estimatedTime={vault ? "30–45 minutes once the verified Vault boot USB is ready." : "30–45 minutes for the wallet exercise. Allow extra time for downloading and verifying Core."}
+            estimatedTime={vault ? "15–30 minutes for the empty-wallet exercise once the verified Vault boot USB is ready." : "15–30 minutes for the empty-wallet exercise, plus download verification."}
             realBitcoin="Use an unfunded, disposable practice wallet."
             softwareVersion={vault ? "Bitcoin Core 32.1 in Vault v0.9.0" : "Bitcoin Core 32.1"}
             operatingSystems={vault ? "Vault runs Debian 13 on supported amd64 (64-bit Intel or AMD) computers." : "macOS 14 or later (Intel or Apple silicon), Windows 10 version 1903 or later, or a maintained Linux distribution."}
