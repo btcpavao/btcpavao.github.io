@@ -15,17 +15,17 @@ import {
   ShieldAlert,
 } from "lucide-react"
 
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
 import { Button } from "@/components/ui/button"
+import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH,
-  START_HERE_PATH,
+  SUPPORT_PATH,
 } from "@/routes"
-
-const SITE_URL = "https://btcpavao.com"
 
 const downloadUrl = "https://bitcoincore.org/en/download/"
 const verifyVaultUrl = DEBIAN_IMAGES_PATH + "#verify-vault-download"
@@ -312,17 +312,23 @@ export function BitcoinCoreStartPage() {
             </div>
           </div>
         </section>
+
+        <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-20">
+          <ContextualNextSteps
+            variant="course-and-manuals"
+            selfGuidedPrimary={{
+              label: "Continue to Core 32.1 Wallet Manual →",
+              href: `${walletGuide}#step-8`,
+            }}
+            selfGuidedSecondary={{
+              label: "Support open work via Value for Value →",
+              href: SUPPORT_PATH,
+            }}
+          />
+        </section>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-xs text-muted-foreground">
-        <p>
-          Practical education and guidance. Not investment, legal, or tax
-          advice.
-        </p>
-        <p className="mt-2">
-          {SITE_URL.replace("https://", "")} · {START_HERE_PATH}
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

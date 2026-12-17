@@ -32,7 +32,7 @@ import {
   TuxTerminalSandbox,
   TuxTrustGateLab,
 } from "@/components/tux-linux-labs"
-import { BOOKING_URL } from "@/site-config"
+import { WORK_WITH_ME_PATH } from "@/routes"
 import {
   useEffect,
   useRef,
@@ -851,22 +851,25 @@ export function CurriculumLesson({
       ].includes(lesson.id) && (
         <aside
           className="course-advisory-bridge"
-          aria-label="1-on-1 architecture review option"
+          aria-label="Live cohort and 1-on-1 architecture review options"
         >
           <div className="course-advisory-bridge__copy">
-            <strong>Need a calm second opinion on your setup design?</strong>
+            <strong>
+              Want to deploy and recovery-test this live on two ThinkPads in a
+              12-person cohort?
+            </strong>
             <p>
-              Want a second pair of eyes on your architecture and recovery map
-              before committing real savings—without ever sharing keys,
-              passphrases, or balances?
+              Join the small-group Live Cohort Bootcamp waitlist—or book a
+              60–75 min 1-on-1 Custody Diagnostic for your architecture and
+              recovery map without ever sharing keys, passphrases, or balances.
             </p>
           </div>
           <a
-            {...articleLinkProps(BOOKING_URL)}
+            href={`${WORK_WITH_ME_PATH}#cohort`}
             className="course-advisory-bridge__link"
           >
-            Book a 15-minute introduction
-            <ExternalLink aria-hidden="true" />
+            Join Cohort Waitlist or Book 1-on-1 Diagnostic
+            <ArrowRight aria-hidden="true" />
           </a>
         </aside>
       )}

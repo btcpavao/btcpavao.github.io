@@ -83,25 +83,98 @@ function headExtras(entry) {
         }" />`
       : ""
 
+  const structuredData =
+    entry.path === "/work-with-me/"
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": `${SITE_URL}/#person`,
+              name: "BTC Pavao",
+              alternateName: "btcpavao",
+              image:
+                "https://btcpavao.com/social-cards/btcpavao-home-share-v3.71f48f2146bd.jpg",
+              jobTitle:
+                "Bitcoin Standard Advisor & Sovereign Bitcoin Core Educator",
+              url: `${SITE_URL}/`,
+              sameAs: [
+                "https://x.com/btcpavao",
+                "https://github.com/btcpavao",
+                "https://primal.net/btcpavao",
+              ],
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": `${SITE_URL}/work-with-me/#service`,
+              name: "BTC Pavao — Sovereign Bitcoin Core Self-Custody & Bitcoin Standard Advisory",
+              url: absolute(entry.path),
+              description: entry.description,
+              provider: { "@id": `${SITE_URL}/#person` },
+              areaServed: ["US", "CA", "GB", "EU", "AU", "Worldwide"],
+              currenciesAccepted: "BTC",
+              paymentAccepted: "Bitcoin (On-Chain & Lightning)",
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Sovereign Bitcoin Advisory & Implementation",
+                itemListElement: [
+                  {
+                    "@type": "Offer",
+                    name: "Private 1-on-1 Sovereign Vault, Node & Heir Recovery Implementation",
+                    description:
+                      "3-session guided deployment of two-machine Debian Vault + Node Bitcoin Core custody, AES-256 OpenPGP wallet backups (with optional second GPG layer) and KeePassXC-generated passphrases, clean-hardware disaster recovery drill, and Spouse/Heir Recovery Protocol.",
+                  },
+                  {
+                    "@type": "Offer",
+                    name: "1-on-1 Custody & Bitcoin Standard Diagnostic (75 Minutes)",
+                    description:
+                      "Independent custody audit, hardware-wallet exit strategy, UTXO privacy plan, or practical debt-free Bitcoin Standard roadmap delivered within 24 hours.",
+                  },
+                  {
+                    "@type": "Offer",
+                    name: "Live Cohort Bootcamp — Build & Verify Your Sovereign Core Vault",
+                    description:
+                      "Small-group 3–4 week live cohort strictly capped at 12 participants building and recovery-testing open-source Debian Vault & Node on generic hardware.",
+                  },
+                ],
+              },
+            },
+            {
+              "@type": "WebPage",
+              headline: entry.title,
+              description: entry.description,
+              url: absolute(entry.path),
+              inLanguage: "en-US",
+              ...(entry.updatedAt ? { dateModified: entry.updatedAt } : {}),
+              mainEntity: { "@id": `${SITE_URL}/work-with-me/#service` },
+            },
+          ],
+        }
+      : {
+          "@context": "https://schema.org",
+          "@type": entry.contentType === "article" ? "Article" : "WebPage",
+          headline: entry.title,
+          description: entry.description,
+          url: absolute(entry.path),
+          inLanguage: "en-US",
+          ...(entry.publishedAt ? { datePublished: entry.publishedAt } : {}),
+          ...(entry.updatedAt ? { dateModified: entry.updatedAt } : {}),
+          author: {
+            "@type": "Person",
+            name: "BTC Pavao",
+            image:
+              "https://btcpavao.com/social-cards/btcpavao-home-share-v3.71f48f2146bd.jpg",
+            jobTitle:
+              "Bitcoin Standard Advisor & Sovereign Bitcoin Core Educator",
+            url: `${SITE_URL}/`,
+          },
+        }
+
   return `
     <meta name="robots" content="${robots}" />
     ${alternateTags}
     <link rel="alternate" hreflang="x-default" href="${absolute(xDefault)}" />${dates}${articleSection}
-    <script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": entry.contentType === "article" ? "Article" : "WebPage",
-      headline: entry.title,
-      description: entry.description,
-      url: absolute(entry.path),
-      inLanguage: "en-US",
-      ...(entry.publishedAt ? { datePublished: entry.publishedAt } : {}),
-      ...(entry.updatedAt ? { dateModified: entry.updatedAt } : {}),
-      author: {
-        "@type": "Person",
-        name: "BTC Pavao",
-        url: `${SITE_URL}/`,
-      },
-    }).replaceAll("<", "\\u003c")}</script>`
+    <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>`
 }
 
 function renderRoot(html, path) {
@@ -192,6 +265,123 @@ for (const entry of getPublishedContent().filter(({ locale }) => locale === "en"
   const destination = absolute(entry.path)
   await mkdir(directory, { recursive: true })
   await writeFile(new URL("index.html", directory), `<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="${escapeHtml(destination)}"><title>Page moved | BTC Pavao</title><script>location.replace(${JSON.stringify(entry.path)} + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${escapeHtml(destination)}"></noscript></head><body><a href="${escapeHtml(destination)}">Continue to the page</a></body></html>`)
+}
+
+const legacyStaticRedirects = [
+  {
+    dir: "../dist/about",
+    flat: "../dist/about.html",
+    target: "/work-with-me/#about",
+    basePath: "/work-with-me/",
+    defaultHash: "#about",
+    label: "About Pavao — Work With Me",
+  },
+  {
+    dir: "../dist/contact",
+    flat: "../dist/contact.html",
+    target: "/work-with-me/",
+    basePath: "/work-with-me/",
+    defaultHash: "",
+    label: "Work With Me — Contact & Advisory",
+  },
+  {
+    dir: "../dist/core",
+    flat: "../dist/core.html",
+    target: "/bitcoin-core/",
+    basePath: "/bitcoin-core/",
+    defaultHash: "",
+    label: "Bitcoin Core Self-Custody Hub",
+  },
+  {
+    dir: "../dist/server",
+    flat: "../dist/server.html",
+    target: "/bitcoin-core/debian-images/",
+    basePath: "/bitcoin-core/debian-images/",
+    defaultHash: "",
+    label: "Bitcoin Core Vault & Node Debian Images",
+  },
+]
+
+for (const item of legacyStaticRedirects) {
+  const canonicalUrl = absolute(item.target)
+  const hashExpr = item.defaultHash
+    ? `(location.hash || ${JSON.stringify(item.defaultHash)})`
+    : "location.hash"
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeHtml(canonicalUrl)}"><meta http-equiv="refresh" content="0; url=${escapeHtml(item.target)}"><title>${escapeHtml(item.label)} | BTC Pavao</title><script>location.replace(${JSON.stringify(item.basePath)} + location.search + ${hashExpr})</script></head><body><p>Redirecting to <a href="${escapeHtml(item.target)}">${escapeHtml(item.label)}</a>.</p></body></html>`
+  const dirUrl = new URL(`${item.dir}/`, import.meta.url)
+  await mkdir(dirUrl, { recursive: true })
+  await writeFile(new URL("index.html", dirUrl), html)
+  await writeFile(new URL(item.flat, import.meta.url), html)
+}
+
+function croatianBridgeHtml({ canonicalHref, title, intro }) {
+  return `<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,follow" />
+  <link rel="canonical" href="${escapeHtml(canonicalHref)}" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fbf9f2; --fg: #2b241d; --muted: #5b5248; --card: #fffdf8; --border: #e5dfd3; --cta: #a85100; --cta-hover: #934900; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1e1915; --fg: #f3efe6; --muted: #b8b0a4; --card: #28221d; --border: rgba(255,255,255,0.12); }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.65; }
+    main { max-width: 44rem; margin: 4rem auto; padding: 0 1.25rem; }
+    article { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 2rem; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cta); margin: 0 0 0.75rem; }
+    h1 { font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 1rem; }
+    p { color: var(--muted); margin: 0 0 1.25rem; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.7rem 1.4rem; border-radius: 999px; background: var(--cta); color: #ffffff; text-decoration: none; font-weight: 600; }
+    .cta:hover { background: var(--cta-hover); }
+    ul { margin: 1.5rem 0 0; padding: 1.25rem 0 0 1.25rem; border-top: 1px solid var(--border); color: var(--muted); }
+    li { margin-bottom: 0.5rem; }
+    li a { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <p class="eyebrow">Hrvatski vodiči i savjetovanje</p>
+      <h1>${escapeHtml(title)}</h1>
+      <p>${escapeHtml(intro)}</p>
+      <p><a class="cta" href="https://bitcoin-savjetovanje.com/razgovor/">Zakaži 1-na-1 razgovor (bitcoin-savjetovanje.com) →</a></p>
+      <ul>
+        <li><a href="https://bitcoin-savjetovanje.com/">bitcoin-savjetovanje.com</a> — Hrvatsko Bitcoin savjetovanje, vodiči i analiza dugoročnog trenda</li>
+        <li><a href="/bitcoin-core/">btcpavao.com/bitcoin-core/</a> — Engleski tehnički portal (Bitcoin Core i Debian Vault/Node)</li>
+        <li><a href="/bitcoin-core/self-custody/">btcpavao.com/bitcoin-core/self-custody/</a> — Besplatni interaktivni tečaj samostalnog skrbništva</li>
+        <li><a href="/bitcoin-core/debian-images/">btcpavao.com/bitcoin-core/debian-images/</a> — Provjerljive Debian Vault i Node ISO slike</li>
+      </ul>
+    </article>
+  </main>
+</body>
+</html>`
+}
+
+const croatianBridges = [
+  {
+    dir: "../dist/hr/",
+    canonicalHref: "https://bitcoin-savjetovanje.com/",
+    title: "Hrvatski sadržaj i savjetovanje sada žive na bitcoin-savjetovanje.com",
+    intro:
+      "Stranica btcpavao.com danas je isključivo na engleskom jeziku za otvoreni Bitcoin Core tečaj, priručnik i reproducibilne Debian Vault i Node sustave. Svi hrvatski vodiči, Bitcoin standard edukacija i privatno 1-na-1 savjetovanje nalaze se na bitcoin-savjetovanje.com.",
+  },
+  {
+    dir: "../dist/hr/bitcoin-core/",
+    canonicalHref: "https://bitcoin-savjetovanje.com/razgovor/",
+    title: "Bitcoin Core vodiči na hrvatskom i 1-na-1 savjetovanje",
+    intro:
+      "Hrvatski Bitcoin Core tekstovi i 1-na-1 savjetovanje za samostalno skrbništvo preseljeni su na bitcoin-savjetovanje.com, dok su cjeloviti otvoreni tečaj od 18 cjelina i reproducibilne Debian Vault & Node slike trajno dostupni besplatno na engleskom jeziku ovdje na btcpavao.com.",
+  },
+]
+
+for (const bridge of croatianBridges) {
+  const dirUrl = new URL(bridge.dir, import.meta.url)
+  await mkdir(dirUrl, { recursive: true })
+  await writeFile(new URL("index.html", dirUrl), croatianBridgeHtml(bridge))
 }
 
 const notFound = contentRegistry.find((entry) => entry.id === "not-found")

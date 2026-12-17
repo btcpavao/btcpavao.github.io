@@ -1,4 +1,5 @@
 import { SectionIcon } from "@/components/section-icon"
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
 import { DebianImagesNotice } from "@/components/debian-images-notice"
 import { CurriculumSearch } from "@/components/curriculum-search"
 import {
@@ -146,6 +147,44 @@ export function CurriculumOverview({
             </p>
           </div>
         </section>
+        </div>
+        <div className="mx-auto mt-5 max-w-[1120px] px-4 sm:px-6">
+          <aside
+            aria-label="Course orientation"
+            className="grid gap-3 rounded-2xl border border-border/75 bg-card/85 px-4 py-3.5 text-sm shadow-[var(--shadow-border)] md:grid-cols-2 md:items-center md:gap-6"
+          >
+            <p className="leading-6 text-muted-foreground">
+              <strong className="font-semibold text-foreground">
+                Hands-on beginner?
+              </strong>{" "}
+              Want a 15-minute guided warm-up first? →{" "}
+              <a
+                href="/bitcoin-core/start-here/"
+                className="font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+              >
+                Start with Quick Bitcoin Core Practice
+              </a>
+            </p>
+            <p className="leading-6 text-muted-foreground md:border-l md:border-border/60 md:pl-6">
+              <strong className="font-semibold text-foreground">
+                Securing meaningful BTC?
+              </strong>{" "}
+              Deploy &amp; recovery-test the two-laptop Vault &amp; Node live →{" "}
+              <a
+                href="/work-with-me/#private-vault"
+                className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                Private 1-on-1 Implementation
+              </a>{" "}
+              ·{" "}
+              <a
+                href="/work-with-me/#cohort"
+                className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                12-Seat Cohort
+              </a>
+            </p>
+          </aside>
         </div>
         <div className="course-progress-dock">
           <aside
@@ -588,6 +627,14 @@ export function CurriculumOverview({
               lastReviewed="Source and hands-on review dates and scope are listed per lesson"
             />
           </details>
+          <ContextualNextSteps
+            variant="course-and-manuals"
+            className="my-10"
+            selfGuidedPrimary={{
+              label: "Open Core 32.1 Wallet Manual →",
+              href: "/bitcoin-core/wallet-setup-backup-recovery/",
+            }}
+          />
           <ValueForValueCard className="course-overview-v4v" />
           <p className="course-local-note">
             Never enter a password, recovery words, private key or wallet file on

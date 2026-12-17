@@ -1,38 +1,62 @@
 import { SiteBrandLink } from "@/components/site-brand"
-import { CONTACT_EMAIL_URL, SOCIAL_LINKS } from "@/site-config"
+import {
+  BITCOIN_CORE_WALLET_GUIDE_PATH,
+  DEBIAN_IMAGE_VERIFICATION_PATH,
+  EN_BITCOIN_CORE_CURRICULUM_PATH,
+  EN_BITCOIN_CORE_SERIES_PATH,
+  MEDIA_PATH,
+  RED_TEAM_PATH,
+  START_HERE_PATH,
+  SUPPORT_PATH,
+  WORK_WITH_ME_PATH,
+} from "@/routes"
+import {
+  AUTHOR_ROLE_TITLE,
+  CONTACT_EMAIL_URL,
+  PGP_VERIFICATION_GUIDE_PATH,
+  SOCIAL_LINKS,
+} from "@/site-config"
 
 const footerGroups = [
   {
-    label: "Learn Core",
+    label: "Course & Manuals",
     links: [
-      { label: "Self-custody curriculum", href: "/bitcoin-core/self-custody/" },
-      { label: "Quick Core practice", href: "/bitcoin-core/start-here/" },
-      { label: "Debian images · downloads", href: "/bitcoin-core/debian-images/" },
-      { label: "Wallet guide", href: "/bitcoin-core/wallet-setup-backup-recovery/" },
+      { label: "18-lesson curriculum", href: EN_BITCOIN_CORE_CURRICULUM_PATH },
+      { label: "Quick Core practice", href: START_HERE_PATH },
+      { label: "Core 32.1 wallet manual", href: BITCOIN_CORE_WALLET_GUIDE_PATH },
+      { label: "Red-Team blueprint", href: RED_TEAM_PATH },
     ],
   },
   {
-    label: "Bitcoin Standard",
+    label: "Vault, Node & Media",
     links: [
-      { label: "Advisory approach", href: "/#bitcoin-standard" },
-      { label: "Work with me", href: "/#work-with-me" },
+      { label: "Vault & Node Debian ISOs", href: "/bitcoin-core/debian-images/" },
+      { label: "PGP & build verification", href: DEBIAN_IMAGE_VERIFICATION_PATH },
+      { label: "Bitcoin Core essays", href: `${EN_BITCOIN_CORE_SERIES_PATH}#essays` },
+      { label: "Media & Episode 341", href: MEDIA_PATH },
     ],
   },
   {
-    label: "Writing",
+    label: "Work With Me",
     links: [
-      { label: "Bitcoin Core essays", href: "/bitcoin-core/#essays" },
-      { label: "Latest writing", href: "/#writing" },
+      { label: "Advisory overview", href: WORK_WITH_ME_PATH },
+      { label: "1-on-1 Vault implementation", href: `${WORK_WITH_ME_PATH}#private-vault` },
+      { label: "1-on-1 Custody diagnostic", href: `${WORK_WITH_ME_PATH}#diagnostic` },
+      { label: "Live Cohort waitlist", href: `${WORK_WITH_ME_PATH}#cohort` },
     ],
   },
   {
-    label: "Open work",
+    label: "Open-Source & Provenance",
     links: [
-      { label: "Value for Value", href: "/support/" },
+      { label: "Support open work (V4V)", href: SUPPORT_PATH },
+      { label: "PGP signing key", href: PGP_VERIFICATION_GUIDE_PATH },
       { label: "GitHub", href: "https://github.com/btcpavao", external: true },
-      { label: "PGP signing key", href: "/pgp.txt" },
       { label: "RSS feed", href: "/feed.xml" },
-      { label: "Report a correction", href: "https://github.com/btcpavao/btcpavao.github.io/issues/new", external: true },
+      {
+        label: "Report a correction",
+        href: "https://github.com/btcpavao/btcpavao.github.io/issues/new",
+        external: true,
+      },
     ],
   },
 ] as const
@@ -44,20 +68,29 @@ export function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.15fr_2fr]">
           <div>
             <SiteBrandLink />
-            <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
-              First-principles Bitcoin Core self-custody education and practical Bitcoin Standard advisory.
+            <p className="mt-3 max-w-sm text-sm font-medium leading-6 text-foreground">
+              {AUTHOR_ROLE_TITLE}
             </p>
-            <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">
-              This work follows Value for Value: use what helps, share it when useful,
-              and support the work with sats, attention or a thoughtful conversation.
+            <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
+              Open-source Bitcoin Core self-custody curriculum, auditable Debian
+              Vault &amp; Node systems, and private 1-on-1 implementation.
+            </p>
+            <p className="mt-4 max-w-md text-xs leading-6 text-muted-foreground">
+              100% open documentation—0% hardware-wallet affiliates, 0% sponsors,
+              0% KYC. Client advisory benchmarks in USD, settled in Bitcoin.
             </p>
           </div>
-          <nav aria-label="Footer navigation" className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+          <nav
+            aria-label="Footer navigation"
+            className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4"
+          >
             {footerGroups.map((group) => {
-              const headingId = `footer-${group.label.replaceAll(" ", "-")}`
+              const headingId = `footer-${group.label.replaceAll(/[^a-zA-Z0-9]+/g, "-")}`
               return (
                 <section key={group.label} aria-labelledby={headingId}>
-                  <h2 id={headingId} className="text-sm font-bold text-foreground">{group.label}</h2>
+                  <h2 id={headingId} className="text-sm font-bold text-foreground">
+                    {group.label}
+                  </h2>
                   <div className="mt-3 grid gap-1">
                     {group.links.map((link) => (
                       <a
@@ -77,12 +110,25 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-6 text-sm text-muted-foreground">
-          <span>© {new Date().getFullYear()} BTC Pavao</span>
+          <span>
+            © {new Date().getFullYear()} BTC Pavao · Educational and advisory
+            work, not investment, legal, or tax advice.
+          </span>
           <div className="flex flex-wrap items-center gap-5">
             {SOCIAL_LINKS.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">{link.label}</a>
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground"
+              >
+                {link.label}
+              </a>
             ))}
-            <a href={CONTACT_EMAIL_URL} className="hover:text-foreground">Email</a>
+            <a href={CONTACT_EMAIL_URL} className="hover:text-foreground">
+              Email
+            </a>
           </div>
         </div>
       </div>

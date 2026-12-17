@@ -3,7 +3,8 @@ import { ReadingProgress } from "@/components/reading-progress"
 import { EssaySectionHeading } from "@/components/essay-section-heading"
 import { articleLinkProps, formatArticleHtml } from "@/article-links"
 import { ArticleContents } from "@/components/article-contents"
-import { ConsultingInvitation } from "@/components/consulting-invitation"
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CustodyFragilityCheck } from "@/components/custody-fragility-check"
 import { EssayKeyTakeaways, EssayVisualBreak } from "@/essay-enhancements"
 import { ZoomableImage } from "@/components/zoomable-image"
 import { Fragment, useEffect, useState } from "react"
@@ -337,21 +338,21 @@ export function PublishedArticlePage({
                 </>
               )
             })()}
-            <aside className="article-next-step">
-              <h2>{cta.heading}</h2>
-              <p>{cta.copy}</p>
-              <a {...articleLinkProps(cta.primaryHref)}>
-                {cta.primaryLabel}
-              </a>
-              <a {...articleLinkProps(cta.secondaryHref)}>
-                {cta.secondaryLabel}
-              </a>
-            </aside>
-            <ConsultingInvitation
+            <ContextualNextSteps
+              variant="custody-and-vault"
               className="mt-14"
-              question={cta.consultingQuestion}
-              detail={cta.consultingDetail}
+              selfGuidedHeading={cta.heading}
+              selfGuidedCopy={cta.copy}
+              selfGuidedPrimary={{
+                label: cta.primaryLabel,
+                href: cta.primaryHref,
+              }}
+              selfGuidedSecondary={{
+                label: cta.secondaryLabel,
+                href: cta.secondaryHref,
+              }}
             />
+            <CustodyFragilityCheck className="mt-14" />
             <ValueForValueCard className="mt-14" />
             <nav
               className="published-related"

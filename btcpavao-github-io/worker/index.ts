@@ -1,3 +1,12 @@
+import {
+  createCohortWaitlistHandler,
+  type CohortWaitlistDependencies,
+} from "./cohort-waitlist"
+import {
+  createRedTeamHandler,
+  type RedTeamDependencies,
+  type RedTeamWorkerEnv,
+} from "./red-team"
 import { validateSubmission, type Submission } from "./validation"
 
 // Server-only constants; the restricted binding independently enforces them.
@@ -74,11 +83,22 @@ type Dependencies = {
   siteverify?: typeof fetch
   deliver?: (env: AskPavaoEnv, message: EmailMessageBuilder) => Promise<void>
   local?: boolean
+  redTeam?: RedTeamDependencies
+  cohortWaitlist?: CohortWaitlistDependencies
 }
 export function createAskPavaoHandler(dependencies: Dependencies = {}) {
+  const handleRedTeam = createRedTeamHandler({
+    local: dependencies.local,
+    ...dependencies.redTeam,
+  })
+  const handleCohortWaitlist = createCohortWaitlistHandler({
+    local: dependencies.local,
+    deliver: dependencies.deliver,
+    ...dependencies.cohortWaitlist,
+  })
   return async function handle(
     request: Request,
-    env: AskPavaoEnv
+    env: RedTeamWorkerEnv
   ): Promise<Response> {
     const url = new URL(request.url)
     if (url.hostname === "www.btcpavao.com") {
@@ -89,6 +109,97 @@ export function createAskPavaoHandler(dependencies: Dependencies = {}) {
     if (url.pathname === "/en" || url.pathname.startsWith("/en/")) {
       url.pathname = url.pathname.slice(3) || "/"
       return Response.redirect(url.href, 301)
+    }
+    if (
+      [
+        "/about",
+        "/about/",
+        "/about.html",
+        "/about/index.html",
+      ].includes(url.pathname)
+    ) {
+      return Response.redirect(
+        `${url.origin}/work-with-me/${url.search}${url.hash || "#about"}`,
+        301
+      )
+    }
+    if (
+      [
+        "/contact",
+        "/contact/",
+        "/contact.html",
+        "/contact/index.html",
+      ].includes(url.pathname)
+    ) {
+      return Response.redirect(
+        `${url.origin}/work-with-me/${url.search}${url.hash}`,
+        301
+      )
+    }
+    if (
+      ["/core", "/core/", "/core.html", "/core/index.html"].includes(
+        url.pathname
+      )
+    ) {
+      return Response.redirect(
+        `${url.origin}/bitcoin-core/${url.search}${url.hash}`,
+        301
+      )
+    }
+    if (
+      ["/server", "/server/", "/server.html", "/server/index.html"].includes(
+        url.pathname
+      )
+    ) {
+      return Response.redirect(
+        `${url.origin}/bitcoin-core/debian-images/${url.search}${url.hash}`,
+        301
+      )
+    }
+    if (url.pathname === "/hr") {
+      return Response.redirect(`${url.origin}/hr/${url.search}${url.hash}`, 301)
+    }
+    if (url.pathname === "/hr/bitcoin-core") {
+      return Response.redirect(
+        `${url.origin}/hr/bitcoin-core/${url.search}${url.hash}`,
+        301
+      )
+    }
+    if (
+      url.pathname === "/hr/ai-u-praksi" ||
+      url.pathname.startsWith("/hr/ai-u-praksi/")
+    ) {
+      return Response.redirect("https://aipavao.com/writing", 301)
+    }
+    if (
+      url.pathname === "/hr/podrska" ||
+      url.pathname.startsWith("/hr/podrska/")
+    ) {
+      return Response.redirect("https://bitcoin-savjetovanje.com/razgovor/", 301)
+    }
+    if (url.pathname.startsWith("/hr/bitcoin-core/")) {
+      if (
+        url.pathname !== "/hr/bitcoin-core/" &&
+        url.pathname !== "/hr/bitcoin-core/index.html"
+      ) {
+        return Response.redirect(
+          `${url.origin}/hr/bitcoin-core/${url.search}${url.hash}`,
+          301
+        )
+      }
+    } else if (url.pathname.startsWith("/hr/")) {
+      if (url.pathname !== "/hr/" && url.pathname !== "/hr/index.html") {
+        return Response.redirect(
+          `${url.origin}/hr/${url.search}${url.hash}`,
+          301
+        )
+      }
+    }
+    if (url.pathname === "/api/cohort-waitlist") {
+      return handleCohortWaitlist(request, env)
+    }
+    if (url.pathname.startsWith("/api/red-team")) {
+      return handleRedTeam(request, env)
     }
     if (!url.pathname.startsWith("/api/")) {
       if (env.ASSETS) return env.ASSETS.fetch(request)

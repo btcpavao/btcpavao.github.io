@@ -256,6 +256,14 @@ const supportPageSource = await readFile(
   new URL("../src/support.tsx", import.meta.url),
   "utf8"
 )
+const workWithMePageSource = await readFile(
+  new URL("../src/work-with-me.tsx", import.meta.url),
+  "utf8"
+)
+const mediaPageSource = await readFile(
+  new URL("../src/media.tsx", import.meta.url),
+  "utf8"
+)
 const cssSource = await readFile(
   new URL("../src/index.css", import.meta.url),
   "utf8"
@@ -364,6 +372,14 @@ const supportRouteHtml = await readFile(
   new URL("../dist/support/index.html", import.meta.url),
   "utf8"
 )
+const workWithMeRouteHtml = await readFile(
+  new URL("../dist/work-with-me/index.html", import.meta.url),
+  "utf8"
+)
+const mediaRouteHtml = await readFile(
+  new URL("../dist/media/index.html", import.meta.url),
+  "utf8"
+)
 const notFoundRouteHtml = await readFile(
   new URL("../dist/404.html", import.meta.url),
   "utf8"
@@ -378,7 +394,7 @@ const distHtmlDocuments = await Promise.all(
     html: await readFile(new URL(relativePath, distDirectoryUrl), "utf8"),
   }))
 )
-const sourceText = `${appSource}\n${homepageSource}\n${bitcoinCoreStartSource}\n${bitcoinCoreWalletGuideSource}\n${curriculumOverviewSource}\n${debianImageReviewSource}\n${supportPageSource}\n${bitcoinCoreEnglishArticleSource}\n${longRoadModuleSource}\n${bip39ArticleModuleSource}\n${valueForValueSource}\n${supportThankYouSource}`
+const sourceText = `${appSource}\n${homepageSource}\n${bitcoinCoreStartSource}\n${bitcoinCoreWalletGuideSource}\n${curriculumOverviewSource}\n${debianImageReviewSource}\n${supportPageSource}\n${workWithMePageSource}\n${mediaPageSource}\n${bitcoinCoreEnglishArticleSource}\n${longRoadModuleSource}\n${bip39ArticleModuleSource}\n${valueForValueSource}\n${supportThankYouSource}`
 
 const bitcoinCoreEnglishArticleHash = createHash("sha256")
   .update(bitcoinCoreEnglishArticleSource)
@@ -554,11 +570,35 @@ for (const [key, asset] of Object.entries(socialCardManifest.assets)) {
   )
 }
 
+const legacyRedirectTargets = new Map([
+  ["about/index.html", "/work-with-me/#about"],
+  ["about.html", "/work-with-me/#about"],
+  ["contact/index.html", "/work-with-me/"],
+  ["contact.html", "/work-with-me/"],
+  ["core/index.html", "/bitcoin-core/"],
+  ["core.html", "/bitcoin-core/"],
+  ["server/index.html", "/bitcoin-core/debian-images/"],
+  ["server.html", "/bitcoin-core/debian-images/"],
+])
+
 for (const { relativePath, html } of distHtmlDocuments) {
   if (relativePath.startsWith("en/")) {
     const target = "/" + relativePath.slice(3, -"index.html".length)
     assert(html.includes(`rel="canonical" href="${SITE_URL}${target}"`), `Wrong redirect: ${relativePath}`)
     assert(html.includes(`location.replace(${JSON.stringify(target)} + location.search + location.hash)`), `Lost bookmark context: ${relativePath}`)
+    continue
+  }
+  if (legacyRedirectTargets.has(relativePath)) {
+    const target = legacyRedirectTargets.get(relativePath)
+    assert(html.includes(`rel="canonical" href="${SITE_URL}${target}"`), `Wrong static redirect canonical: ${relativePath}`)
+    assert(html.includes(`http-equiv="refresh" content="0; url=${target}"`), `Missing meta refresh: ${relativePath}`)
+    assert(html.includes("location.replace("), `Missing JS redirect: ${relativePath}`)
+    continue
+  }
+  if (relativePath === "hr/index.html" || relativePath === "hr/bitcoin-core/index.html") {
+    assert(html.includes('<html lang="hr">'), `Wrong lang on Croatian bridge: ${relativePath}`)
+    assert(html.includes('content="noindex,follow"'), `Croatian bridge must remain noindex: ${relativePath}`)
+    assert(html.includes("https://bitcoin-savjetovanje.com/razgovor/"), `Missing Croatian advisory CTA: ${relativePath}`)
     continue
   }
   assertSocialMetadata(html, relativePath, allowedSocialCardImages)
@@ -662,17 +702,39 @@ for (const html of [indexHtml, distIndexHtml]) {
 
 const homeRegistryEntry = contentRegistry.find((item) => item.id === "home")
 assert(
-  distIndexHtml.includes("Own your Bitcoin without renting trust.") &&
+  distIndexHtml.includes(
+    "Sovereign Bitcoin Self-Custody Without Hardware Wallets, Proprietary Firmware, or Third-Party Custodians."
+  ) &&
     distIndexHtml.includes('src="/homepage-hero-v2.webp"') &&
     distIndexHtml.includes("/homepage-hero-v2-840.webp"),
   "Homepage was not prerendered"
 )
 assert(
-  distIndexHtml.includes("Start the Self-Custody Course") &&
-    distIndexHtml.includes("Book a free 15-min call") &&
+  distIndexHtml.includes("Work With Me (1-on-1 &amp; Vault Setup)") &&
+    distIndexHtml.includes("Start Free Bitcoin Core Course &amp; Guides") &&
+    distIndexHtml.includes('id="architecture-schematic"') &&
     !distIndexHtml.includes("Read the latest writing") &&
     !distIndexHtml.includes("Read latest writing"),
   "Homepage CTAs do not match the approved hierarchy"
+)
+assert(
+  workWithMeRouteHtml.includes('id="private-vault"') &&
+    workWithMeRouteHtml.includes('id="diagnostic"') &&
+    workWithMeRouteHtml.includes('id="cohort"') &&
+    workWithMeRouteHtml.includes('id="comparison"') &&
+    workWithMeRouteHtml.includes('id="opsec"') &&
+    workWithMeRouteHtml.includes('id="who-this-is-for"') &&
+    workWithMeRouteHtml.includes('id="about"') &&
+    workWithMeRouteHtml.includes('action="https://btcpavao.com/api/cohort-waitlist"') &&
+    workWithMeRouteHtml.includes('id="faq"') &&
+    workWithMeRouteHtml.includes('"ProfessionalService"'),
+  "/work-with-me/ route is missing required sections or structured data"
+)
+assert(
+  mediaRouteHtml.includes('id="ep-341"') &&
+    mediaRouteHtml.includes("Episode 341") &&
+    mediaRouteHtml.includes("https://www.youtube.com/watch?v=sR6u0yeec6w"),
+  "/media/ route is missing Episode 341 proof content"
 )
 assert(
   homeRegistryEntry &&
@@ -707,8 +769,9 @@ for (const entry of contentRegistry
   )
 }
 assert(
-  !(await exists("dist/hr")),
-  "Croatian dist/hr directory must not exist"
+  (await exists("dist/hr/index.html")) &&
+    (await exists("dist/hr/bitcoin-core/index.html")),
+  "Croatian bridge pages dist/hr/index.html and dist/hr/bitcoin-core/index.html must exist"
 )
 for (const [label, artifact] of [
   ["sitemap.xml", sitemapSource],
@@ -865,7 +928,7 @@ assert(
   supportThankYouRouteHtml.includes("Thank you for returning value.") &&
     supportThankYouRouteHtml.includes("Book a free 15-min intro call") &&
     supportThankYouRouteHtml.includes(
-      "https://cal.com/btcpavao/introductory-call"
+      "https://cal.com/btcpavao/custody-diagnostic"
     ) &&
     supportThankYouRouteHtml.includes("mailto:pavao@hey.com") &&
     supportThankYouRouteHtml.includes("/value-for-value-visual.webp") &&
@@ -1089,6 +1152,8 @@ assert(
   "The BIP39 article metadata is incomplete"
 )
 assertStructuredDataIsValid(distIndexHtml, "Homepage")
+assertStructuredDataIsValid(workWithMeRouteHtml, "Work With Me")
+assertStructuredDataIsValid(mediaRouteHtml, "Media")
 assertStructuredDataIsValid(
   enBitcoinCoreSeriesRouteHtml,
   "English Bitcoin Core series"

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowUpRight, CalendarDays, Check, Copy, X, Zap } from "lucide-react"
-import { BOOKING_URL } from "@/site-config"
+import { ArrowUpRight, Briefcase, Check, Copy, X, Zap } from "lucide-react"
+import { WORK_WITH_ME_PATH } from "@/routes"
 
 export const OPENNODE_CHECKOUT_URL =
   "https://checkout.opennode.com/p/5d3032e8-dc66-4e0f-9fbe-e523ea62dc05"
@@ -284,13 +284,11 @@ export function ValueForValueReaderBar({
               <span>{shareLabel}</span>
             </button>
             <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={WORK_WITH_ME_PATH}
               className="v4v-popover__secondary"
             >
-              <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
-              <span>Book a free 15-min call</span>
+              <Briefcase className="size-4 shrink-0" aria-hidden="true" />
+              <span>Work With Me (1-on-1 &amp; Cohort)</span>
               <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>

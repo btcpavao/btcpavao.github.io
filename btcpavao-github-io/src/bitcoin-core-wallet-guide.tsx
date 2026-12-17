@@ -31,18 +31,20 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { ConsultingInvitation } from "@/components/consulting-invitation"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import { ValueForValueCard } from "@/components/value-for-value"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
   EN_BITCOIN_CORE_SERIES_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
+  SUPPORT_PATH,
 } from "@/routes"
+import { SITE_URL } from "@/site-config"
 import { SOCIAL_CARD_IMAGES } from "@/social-card-images"
 
-const SITE_URL = "https://btcpavao.com"
 const STEP_STORAGE_KEY = "btcpavao-core-wallet-guide-steps-v2"
 const CHECKLIST_STORAGE_KEY = "btcpavao-core-wallet-guide-checklist-v2"
 const LEGACY_STEP_STORAGE_KEY = "btcpavao-core-wallet-guide-steps-v1"
@@ -1846,21 +1848,34 @@ export function BitcoinCoreWalletGuidePage() {
           <a className="mb-10 inline-flex min-h-12 items-center rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-primary-foreground" {...articleLinkProps(EN_BITCOIN_CORE_CURRICULUM_PATH)}>
             Continue with the self-custody curriculum
           </a>
-          <ConsultingInvitation
-            question="Want to prove your own backup and recovery plan?"
-            detail="Bring one question from this exercise: what to back up, where to keep passphrases, or how to check a restore before using real funds."
+          <ContextualNextSteps
+            variant="course-and-manuals"
             className="mb-10"
+            selfGuidedPrimary={{
+              label: "Continue with the 18-lesson curriculum →",
+              href: EN_BITCOIN_CORE_CURRICULUM_PATH,
+            }}
+            selfGuidedSecondary={{
+              label: "Support open work via Value for Value →",
+              href: SUPPORT_PATH,
+            }}
+            guidedEyebrow="Live Recovery Drill · Settled in BTC"
+            guidedHeading="Prove clean-hardware disaster recovery & spouse/heir readiness live."
+            guidedCopy="A backup you have only tested on the same machine is still an assumption. Execute a private 1-on-1 Sovereign Vault & Node deployment complete with a live clean-hardware disaster recovery drill and a plain-English, zero-secret Spouse / Heir Recovery Protocol."
+            guidedPrimary={{
+              label: "Private 1-on-1 Recovery Drill & Vault Setup",
+              href: "/work-with-me/#private-vault",
+            }}
+            guidedSecondary={{
+              label: "Or join the 12-seat Live Cohort Bootcamp Waitlist →",
+              href: "/work-with-me/#cohort",
+            }}
           />
           <ValueForValueCard language="en" />
         </div>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-xs leading-6 text-muted-foreground">
-        <p>Educational material, not investment, legal, or tax advice.</p>
-        <p>
-          {SITE_URL.replace("https://", "")} · {BITCOIN_CORE_WALLET_GUIDE_PATH}
-        </p>
-      </footer>
+      <SiteFooter />
 
       {gallery && <ImageViewer {...gallery} opener={lightboxOpener} onClose={() => setGallery(null)} />}
     </div>

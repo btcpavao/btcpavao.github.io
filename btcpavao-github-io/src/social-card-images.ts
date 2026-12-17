@@ -1,6 +1,8 @@
 export type SocialCardImageKey =
   | "homepage"
-    | "hardwareWalletsBackups"
+  | "workWithMe"
+  | "media"
+  | "hardwareWalletsBackups"
     | "xArticle0"
     | "xArticle1"
     | "xArticle2"

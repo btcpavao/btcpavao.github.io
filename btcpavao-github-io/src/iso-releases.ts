@@ -66,9 +66,11 @@ export const nodeBuild = {
   bytes: 1800142848,
   downloadSize: "1.80 GB",
   sha256: "57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58",
+  /* <!-- CONFIG: Node .asc OpenPGP manifest status — change "pending" to "signed" (and update nodeTag / sha256 if promoting to final v0.1.0) once SHA256SUMS.asc is published on GitHub Releases --> */
   signatureStatus: "pending" as "pending" | "signed",
   isoUrl: nodeAssets + nodeIsoName,
   manifestUrl: nodeAssets + "SHA256SUMS",
+  /* <!-- CONFIG: Final Node v0.1.0 detached OpenPGP manifest (.asc) asset URL --> */
   signatureUrl: nodeAssets + "SHA256SUMS.asc",
   releaseUrl: `${repo}/releases/tag/${nodeTag}`,
   sourceUrl: nodeAssets + `bitcoin-core-node-${nodeTag}-source.tar.gz`,

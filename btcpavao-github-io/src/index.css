@@ -344,6 +344,15 @@
     transform: translateY(0);
   }
 
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    pointer-events: none;
+  }
+
   [data-slot="button"] {
     min-height: 2.5rem;
     scale: 1 !important;

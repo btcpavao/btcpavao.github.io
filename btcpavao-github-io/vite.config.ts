@@ -54,6 +54,14 @@ export default defineConfig(() => {
           target: "http://127.0.0.1:8787",
           changeOrigin: false,
         },
+        "/api/red-team": {
+          target: "http://127.0.0.1:8787",
+          changeOrigin: false,
+        },
+        "/api/cohort-waitlist": {
+          target: "http://127.0.0.1:8787",
+          changeOrigin: false,
+        },
       },
     },
   }

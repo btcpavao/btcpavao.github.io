@@ -29,7 +29,7 @@ export function DebianImagesNotice({ compact = false }: { compact?: boolean }) {
           Vault {vaultBuild.tag} publishes source archives, SHA-256 checksums, and a signed
           OpenPGP manifest.{" "}
           {nodeBuild.signatureStatus === "pending"
-            ? `Node ${nodeBuild.tag} currently publishes its source archive and SHA-256 checksum list, with the OpenPGP .asc signature pending.`
+            ? `Node ${nodeBuild.tag} (Release Candidate) currently publishes its source archive, provenance records, and SHA-256 checksum manifest, with the detached OpenPGP .asc signature issued upon final v0.1.0 promotion.`
             : `Node ${nodeBuild.tag} publishes source archives and signed checksums.`}{" "}
           Before writing your USB, verify every signed checksum manifest with Pavao’s confirmed
           key, compare your ISO with its SHA-256 entry, and read the full verification status.

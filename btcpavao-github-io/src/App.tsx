@@ -25,7 +25,8 @@ import {
   renderBip39Inline,
   type Bip39ArticleBlock,
 } from "@/bip39-article"
-import { ConsultingInvitation } from "@/components/consulting-invitation"
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CustodyFragilityCheck } from "@/components/custody-fragility-check"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { TechnicalArticleInfo } from "@/components/technical-article-info"
@@ -58,15 +59,24 @@ import {
   EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH,
   EN_BITCOIN_CORE_SERIES_PATH,
   LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH,
+  MEDIA_PATH,
   MULTISIG_NOT_DOLLAR_AMOUNT_ARTICLE_PATH,
   normalizePath,
+  RED_TEAM_PATH,
   START_HERE_PATH,
+  WORK_WITH_ME_PATH,
 } from "@/routes"
 import { SITE_URL } from "@/site-config"
 import { SOCIAL_CARD_IMAGES } from "@/social-card-images"
 
 const Homepage = lazy(() =>
   import("@/homepage").then((module) => ({ default: module.Homepage }))
+)
+const WorkWithMePage = lazy(() =>
+  import("@/work-with-me").then((module) => ({ default: module.WorkWithMePage }))
+)
+const MediaPage = lazy(() =>
+  import("@/media").then((module) => ({ default: module.MediaPage }))
 )
 const NotFoundPage = lazy(() =>
   import("@/not-found").then((module) => ({ default: module.NotFoundPage }))
@@ -167,6 +177,9 @@ const practicalRoleLabels: Record<string, string> = {
   "en-core-curriculum": "Main course · 18 lessons",
   "en-core-start": "15-min practice",
   "en-core-wallet-guide": "Desktop reference",
+  "en-core-debian-images": "Verified OS images",
+  "en-core-debian-image-verification": "Audit & verification",
+  "en-core-red-team": "Hostile custody audit",
   "debian-images": "Verified OS images",
   "debian-image-verification": "Audit & verification",
 }
@@ -723,6 +736,30 @@ function BitcoinCoreSeriesPage() {
 
         <DebianImagesNotice />
 
+        <aside
+          aria-label="Custody red-team failure analysis"
+          className="mt-10 rounded-[26px] border border-border/75 bg-card/85 p-6 shadow-soft sm:p-7"
+        >
+          <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
+            Custody Red-Team &amp; Failure Modes
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-foreground">
+            Examine threat assumptions before trusting a setup
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
+            Run a zero-secret deterministic audit across fire/physical loss,
+            targeted supply chains, descriptor lockouts, passphrase bitrot, and
+            family continuity—and compare your current model directly against
+            Sovereign Vault &amp; Node.
+          </p>
+          <a
+            href={RED_TEAM_PATH}
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+          >
+            Open the Zero-Secret Custody Red-Team &amp; Continuity Analysis →
+          </a>
+        </aside>
+
         <section id="essays" className="mt-16 scroll-mt-24 border-t border-border/60 pt-16">
           <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">Essays</h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">
@@ -730,6 +767,8 @@ function BitcoinCoreSeriesPage() {
           </p>
           <EssayBrowser />
         </section>
+
+        <ContextualNextSteps variant="custody-and-vault" className="mt-16" />
       </main>
     </PageChrome>
   )
@@ -1053,9 +1092,10 @@ function BitcoinCoreArticlePage({
               {!articleSource ? <p>Loading article…</p> : null}
             </div>
 
-            <ConsultingInvitation
-              question="Want to test the assumptions behind your custody plan?"
-              detail="Bring a concrete question about Bitcoin Core, entropy, or your wallet process. We can identify what to verify before you entrust it with real funds."
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <ContextualNextSteps
+              variant="custody-and-vault"
               className="article-shell mt-14"
             />
 
@@ -1334,9 +1374,10 @@ function Bip39ArticlePage({
               {!articleSource ? <p>Loading article…</p> : null}
             </div>
 
-            <ConsultingInvitation
-              question="Would your backup actually restore your wallet?"
-              detail="Bring a question about backup artifacts, passphrase separation, or a recovery drill. We can work out which assumption you need to test next."
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <ContextualNextSteps
+              variant="custody-and-vault"
               className="article-shell mt-14"
             />
             <ValueForValueCard className="article-shell mt-14" />
@@ -1538,9 +1579,10 @@ function MultisigArticlePage() {
               })}
             </div>
 
-            <ConsultingInvitation
-              question="Does multisig solve a threat you actually face?"
-              detail="Bring your authorization and recovery requirements. We can examine whether one signer or a threshold policy fits the problem you are trying to solve."
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <ContextualNextSteps
+              variant="custody-and-vault"
               className="article-shell mt-14"
             />
             <ValueForValueCard className="article-shell mt-14" />
@@ -1834,10 +1876,19 @@ function LongRoadArticlePage({
               {!articleSource ? <p>Loading article…</p> : null}
             </div>
 
-            <ConsultingInvitation
-              question="Want a Bitcoin Core process you can explain and recover?"
-              detail="Bring the part of your current setup that feels fragile, from choosing a wallet workflow to testing recovery. We can define one useful next step."
+            <CustodyFragilityCheck className="article-shell mt-14" />
+
+            <ContextualNextSteps
+              variant="bitcoin-standard"
               className="article-shell mt-14"
+              selfGuidedPrimary={{
+                label: "Open the 18-lesson Bitcoin Core course →",
+                href: EN_BITCOIN_CORE_CURRICULUM_PATH,
+              }}
+              selfGuidedSecondary={{
+                label: "Download open-source Vault & Node ISOs →",
+                href: DEBIAN_IMAGES_PATH,
+              }}
             />
             <ValueForValueCard className="article-shell mt-14" />
 
@@ -1994,6 +2045,22 @@ export function App({
 
   if (currentPath === "/") {
     return <HomePage />
+  }
+
+  if (currentPath === WORK_WITH_ME_PATH) {
+    return (
+      <Suspense fallback={null}>
+        <WorkWithMePage />
+      </Suspense>
+    )
+  }
+
+  if (currentPath === MEDIA_PATH) {
+    return (
+      <Suspense fallback={null}>
+        <MediaPage />
+      </Suspense>
+    )
   }
 
   return (

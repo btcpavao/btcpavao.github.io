@@ -251,8 +251,8 @@ export function DebianImageVerification() {
       <h3 id="signed-manifest" className="learning-heading"><ShieldCheck className="section-pictogram" aria-hidden="true" /><span>How do I check the file I received?</span></h3>
       <p><a href={DEBIAN_IMAGES_PATH + "#verify-vault-download"}>Vault {vaultBuild.tag}</a> has a signed checksum list.
         {" "}<a href={DEBIAN_IMAGES_PATH + "#verify-node-download"}>Node {nodeBuild.tag}</a>
-        {nodeBuild.signatureStatus === "signed" ? " also has a signed checksum list." : " has a published checksum list; Pavao’s PGP signature is pending. Its checksum alone does not authenticate the publisher."}
-        {" "}Follow the steps for the release you downloaded. The signature explanation below applies once its signature is available.</p>
+        {nodeBuild.signatureStatus === "signed" ? " also has a signed checksum list." : " (Release Candidate) publishes its SHA-256 manifest and source provenance; its detached OpenPGP .asc signature will be issued upon final v0.1.0 promotion."}
+        {" "}Follow the steps for the release you downloaded. The signature explanation below applies once its final OpenPGP manifest is published.</p>
       <p>Imagine receiving a parcel with a packing list. First you check who signed the list. Then you
         check what arrived. Here the list is <code>SHA256SUMS</code>. Each entry pairs a filename with
         a <strong>SHA-256 checksum</strong>, a fingerprint calculated from every byte in that file.
@@ -297,7 +297,7 @@ export function DebianImageVerification() {
             <summary>Get the source folder for my assistant</summary>
             <p>For Vault, follow the <a href={DEBIAN_IMAGES_PATH + "#verify-vault-download"}>Vault verifier setup</a> and confirm the signing-key fingerprint. The first block opens the verified Vault source in a new folder.</p>
             <SourceFolder product="Vault" />
-            <p>For Node, use a fresh directory on Debian 13 with curl, tar and sha256sum. The block checks the archive against the exact hash published here and extracts its tracked files into <code>node-inspection</code>. Compare the archival revision in <a href={nodeBuild.sourceCommitUrl}>SOURCE-COMMIT.txt</a> with the <a href={nodeBuild.proofUrl}>source provenance</a>. {nodeBuild.signatureStatus === "pending" && "PGP signing is pending, so this hash check does not authenticate the publisher."}</p>
+            <p>For Node, use a fresh directory on Debian 13 with curl, tar and sha256sum. The block checks the archive against the exact hash published here and extracts its tracked files into <code>node-inspection</code>. Compare the archival revision in <a href={nodeBuild.sourceCommitUrl}>SOURCE-COMMIT.txt</a> with the <a href={nodeBuild.proofUrl}>source provenance</a>. {nodeBuild.signatureStatus === "pending" && "Under the Release Candidate policy, detached OpenPGP .asc signing occurs at final v0.1.0 promotion—use the published SHA-256 and provenance records for RC testing."}</p>
             <SourceFolder product="Node" />
             <VerificationShot shot={captures["node-revision"]} />
           </details>
@@ -378,7 +378,7 @@ export function DebianImageVerification() {
         caption="The two prints line up on the light box. For two ISO files, the equivalent check is a byte-for-byte comparison." />
       <div className="verification-targets">
         <p><strong>Vault {vaultBuild.tag}</strong>The current download has signed checksums, published source and <a href={vaultBuild.proofUrl}>local build and validation records</a>. A byte-identical independent rebuild has not yet been demonstrated. Follow the <a href={vaultBuild.instructionsUrl}>current instructions and documented limits</a>; older Vault rebuild results belong to their original releases.</p>
-        <p><strong>Node {nodeBuild.tag}</strong>The current download has a matching source archive and <a href={nodeBuild.proofUrl}>recorded build provenance</a>. An independent byte-identical rebuild has not yet been demonstrated. {nodeBuild.signatureStatus === "pending" && "Its PGP signature is also pending."} Read the <a href={nodeBuild.instructionsUrl}>current release instructions and limits</a>.</p>
+        <p><strong>Node {nodeBuild.tag}</strong>The current Release Candidate download has a matching source archive and <a href={nodeBuild.proofUrl}>recorded build provenance</a>. An independent byte-identical rebuild has not yet been demonstrated. {nodeBuild.signatureStatus === "pending" && "Detached OpenPGP .asc signing activates upon final v0.1.0 promotion."} Read the <a href={nodeBuild.instructionsUrl}>current release instructions and limits</a>.</p>
         <p><strong>Historical Node {nodeRc3Build.tag}</strong>The <a href={nodeRc3Build.proofUrl}>RC3 comparison job</a> matched two complete builds. Those results and the <a href={nodeRc3Build.releaseUrl}>signed RC3 files</a> remain evidence for that older ISO. The archived rebuild walkthrough below is pinned to RC3.</p>
       </div>
       <CurrentIsoComparison product="Vault" />
@@ -397,7 +397,7 @@ export function DebianImageVerification() {
       <HistoricalNodeRebuild />
       <h3 id="verification-results" className="learning-heading"><CircleCheckBig className="section-pictogram" aria-hidden="true" /><span>Read the result</span></h3>
       <p>
-        {nodeBuild.signatureStatus === "signed" ? <>In the Node {nodeBuild.tag} download check, <strong>Good signature</strong> authenticates the checksum list and <strong>OK</strong> confirms the downloaded ISO matches its signed entry.</> : <>For Node {nodeBuild.tag}, <strong>OK</strong> confirms that the downloaded ISO matches the published checksum. Its PGP signature is pending, so this check does not authenticate the publisher.</>} If you also built a separate candidate, the comparison above prints <strong>MATCH</strong> only when the two complete files are identical.
+        {nodeBuild.signatureStatus === "signed" ? <>In the Node {nodeBuild.tag} download check, <strong>Good signature</strong> authenticates the checksum list and <strong>OK</strong> confirms the downloaded ISO matches its signed entry.</> : <>For Release Candidate Node {nodeBuild.tag}, <strong>OK</strong> confirms that the downloaded ISO matches the published SHA-256 manifest. Detached OpenPGP <code>.asc</code> signing is scheduled for final <code>v0.1.0</code> promotion.</>} If you also built a separate candidate, the comparison above prints <strong>MATCH</strong> only when the two complete files are identical.
       </p>
       <VerificationShot shot={captures["node-iso"]} />
       <a href={nodeRc3Build.proofUrl}>Open the historical RC3 build record</a>

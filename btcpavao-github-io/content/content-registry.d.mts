@@ -16,20 +16,23 @@ export interface ContentRegistryEntry {
   status: ContentStatus
   socialCardKey:
     | "homepage"
+    | "workWithMe"
+    | "media"
     | "hardwareWalletsBackups"
     | "xArticle0"
     | "xArticle1"
     | "xArticle2"
     | "xArticle3"
     | "xArticle4"
-
     | "default"
     | "workflow"
     | "learning"
+    | "debianImages"
     | "bitcoinCore"
     | "longRoad"
     | "walletGuide"
     | "bip39"
+    | "multisig"
     | "support"
     | "startHere"
   heroImage: string | null

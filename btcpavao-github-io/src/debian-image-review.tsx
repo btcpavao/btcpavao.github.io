@@ -1,4 +1,6 @@
 import { useEffect } from "react"
+import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { PgpProvenanceCallout } from "@/components/pgp-provenance-callout"
 import { DebianImageVerification } from "./debian-image-verification"
 import { DEBIAN_IMAGES_PATH } from "./components/debian-images-notice"
 import { IsoReviewerBrief } from "./components/iso-reviewer-brief"
@@ -83,6 +85,7 @@ export function DebianImageReviewPage() {
         </div>
       </section>
       <main id="main-content" className="debian-images-page">
+        <PgpProvenanceCallout className="my-8" />
         <ProjectChanges />
         <IsoReviewerBrief />
         <DebianImageVerification />
@@ -90,6 +93,7 @@ export function DebianImageReviewPage() {
           <a href={DEBIAN_IMAGES_PATH + "#first-run"}>Try Vault with an empty wallet</a>
           <a href={DEBIAN_IMAGES_PATH + "#ask-pavao"}>Ask Pavao about the evidence</a>
         </nav>
+        <ContextualNextSteps variant="custody-and-vault" className="my-10" />
       </main>
       <SiteFooter />
     </div>

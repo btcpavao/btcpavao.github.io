@@ -21,8 +21,5 @@ export function LegacyVerificationLinks() {
     return () => window.removeEventListener("hashchange", followMovedSection)
   }, [])
 
-  return movedSections.map(id => (
-    <a id={id} key={id} className="hidden scroll-mt-24 target:inline-flex"
-      href={DEBIAN_IMAGE_VERIFICATION_PATH + "#" + id}>Continue to this section in the verification guide</a>
-  ))
+  return null
 }

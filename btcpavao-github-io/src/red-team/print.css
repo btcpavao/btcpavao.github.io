@@ -1,0 +1,58 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+  }
+
+  .home-header,
+  footer,
+  .red-team-no-print {
+    display: none !important;
+  }
+
+  .red-team-print-root {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .red-team-print-doc {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .red-team-print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .red-team-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .red-team-handwrite-box {
+    border: 1.5px dashed #222222 !important;
+    background: #ffffff !important;
+    min-height: 44px;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+  }
+}

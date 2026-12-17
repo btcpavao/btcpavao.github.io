@@ -2,8 +2,8 @@ import { nodeBuild, vaultBuild } from "@/iso-releases"
 import { useEffect, useRef, useState } from "react"
 import { CalendarDays, Mail, MessageCircle } from "lucide-react"
 import { CurriculumQuestionForm } from "@/components/curriculum-question-form"
-import { BITCOIN_CORE_WALLET_GUIDE_PATH, DEBIAN_IMAGE_VERIFICATION_PATH, EN_BITCOIN_CORE_CURRICULUM_PATH, START_HERE_PATH } from "@/routes"
-import { BOOKING_URL, CONTACT_EMAIL, CONTACT_EMAIL_URL } from "@/site-config"
+import { BITCOIN_CORE_WALLET_GUIDE_PATH, DEBIAN_IMAGE_VERIFICATION_PATH, EN_BITCOIN_CORE_CURRICULUM_PATH, START_HERE_PATH, WORK_WITH_ME_PATH } from "@/routes"
+import { CONTACT_EMAIL, CONTACT_EMAIL_URL } from "@/site-config"
 
 const imageLesson = (slug: string) => EN_BITCOIN_CORE_CURRICULUM_PATH + "?setup=vault-node#lesson/" + slug
 const standardLesson = (slug: string) => EN_BITCOIN_CORE_CURRICULUM_PATH + "#lesson/" + slug
@@ -195,8 +195,8 @@ export function IsoCustodyQuestions() {
             <p>For a personal reply, write to {CONTACT_EMAIL} or leave a reply address in the form.</p>
           </div>
           <div>
-            <a href={BOOKING_URL}><CalendarDays aria-hidden="true" /> Book a 15-minute introduction</a>
-            <p>Bring a question about your setup or invite the specialist reviewing it. If we arrange a longer session, you decide afterward what it was worth to you.</p>
+            <a href={WORK_WITH_ME_PATH}><CalendarDays aria-hidden="true" /> Explore Work With Me (1-on-1 &amp; Cohort)</a>
+            <p>Need structured 1-on-1 architecture review, guided Vault &amp; Node implementation, or a clean-hardware recovery drill? Compare advisory paths on Work With Me.</p>
           </div>
         </div>
       </section>

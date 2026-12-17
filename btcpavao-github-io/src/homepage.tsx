@@ -1,4 +1,6 @@
+import { CredibilityStrip } from "@/components/credibility-strip"
 import { DebianImagesNotice } from "@/components/debian-images-notice"
+import { SovereignCoreSchematic } from "@/components/sovereign-core-schematic"
 import { useEffect, useState, type ReactNode } from "react"
 import {
   ArrowRight,
@@ -16,51 +18,52 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ValueForValueCard } from "@/components/value-for-value"
 import { contentRegistry, findContentByPath } from "@/content-registry"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_SERIES_PATH,
   LONG_ROAD_BITCOIN_CORE_ARTICLE_PATH,
+  MEDIA_PATH,
   START_HERE_PATH,
+  WORK_WITH_ME_PATH,
 } from "@/routes"
-import { BOOKING_URL } from "@/site-config"
+import { AUTHOR_ROLE_TITLE } from "@/site-config"
 
 const PRACTICAL_BITCOIN_STANDARD_URL =
   "https://btcpavao.gitbook.io/practical-bitcoin-standard/"
 
 const pathTopics = [
   {
-    eyebrow: "Path one",
-    title: "Run your money on a Bitcoin standard",
+    eyebrow: "Path one · Advisory & Diagnostics",
+    title: "Run your life on a debt-free Bitcoin standard",
     description:
-      "Move beyond stacking sats as an isolated trade. Build coherent household or company rules for income, reserves, debt, and spending.",
+      "Align household cash flow, zero debt, and long-term custody under clear rules. Build coherent household or treasury discipline for zero-based cash flow and long-term conviction.",
     topics: [
-      "Cash flow, liquidity buffers, and treasury discipline",
-      "Debt structure, fiat exposure, and time preference",
+      "Zero-based budgeting, liquidity buffers, and treasury discipline",
+      "Debt elimination—Bitcoin and leverage do not mix",
+      "Block-normalized power-law conviction across market cycles",
       "Household financial rules couples actually follow",
-      "Practical Bitcoin processes for small companies",
-      "A steady transition toward independent custody",
+      "60–75 min private Diagnostic + 24-hour written roadmap",
     ],
-    cta: "Book a Bitcoin Standard call",
-    href: BOOKING_URL,
+    cta: "Book 1-on-1 Diagnostic Session",
+    href: `${WORK_WITH_ME_PATH}#diagnostic`,
     icon: RefreshCcw,
   },
   {
-    eyebrow: "Path two",
-    title: "Master Bitcoin Core—zero coding needed",
+    eyebrow: "Path two · Open Curriculum & Implementation",
+    title: "Master Bitcoin Core—or deploy 1-on-1",
     description:
-      "Stop treating self-custody like hardware-wallet roulette. Learn threat modeling, verified Debian Linux, disposable practice wallets, and recovery drills that hold up.",
+      "Replace single-vendor signing gadgets with auditable Debian and Bitcoin Core workflows. Learn verified Debian Linux, disposable practice wallets, and recovery drills—or implement Vault & Node together 1-on-1.",
     topics: [
       "Threat-model the failures you actually need to survive",
-      "Create, encrypt, back up, and restore a disposable wallet",
-      "Practice full recovery before touching real funds",
-      "Move signing offline with watch-only Node + Vault PSBTs",
-      "Add multisig only when your authorization problem earns it",
+      "Verify Debian Vault & Node ISOs via OpenPGP + SHA-256",
+      "Prove clean-hardware recovery before touching real funds",
+      "Air-gap signing with watch-only Node + live-RAM Vault PSBTs",
+      "Produce a plain-English Spouse / Heir Recovery Runbook",
     ],
-    cta: "Explore the Bitcoin Core hub",
-    href: EN_BITCOIN_CORE_SERIES_PATH,
+    cta: "Private 1-on-1 Vault Implementation",
+    href: `${WORK_WITH_ME_PATH}#private-vault`,
     icon: KeyRound,
   },
 ]
@@ -202,9 +205,13 @@ function SectionIntro({
   )
 }
 
-function setMeta(name: string, content: string) {
+function setMeta(
+  attribute: "name" | "property",
+  key: string,
+  content: string
+) {
   const element = document.head.querySelector<HTMLMetaElement>(
-    `meta[name="${name}"]`
+    `meta[${attribute}="${key}"]`
   )
   if (element) element.content = content
 }
@@ -217,9 +224,11 @@ export function Homepage() {
 
     document.documentElement.lang = "en"
     document.title = title
-    setMeta("description", description)
-    setMeta("twitter:title", title)
-    setMeta("twitter:description", description)
+    setMeta("name", "description", description)
+    setMeta("property", "og:title", title)
+    setMeta("property", "og:description", description)
+    setMeta("name", "twitter:title", title)
+    setMeta("name", "twitter:description", description)
 
     const handleScroll = () => setShowBackToTop(window.scrollY > 480)
 
@@ -272,30 +281,31 @@ export function Homepage() {
           />
 
           <div className="mx-auto flex min-h-[37rem] max-w-7xl items-center px-4 py-14 sm:min-h-[40rem] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-            <div className="home-hero-copy max-w-3xl">
+            <div className="home-hero-copy max-w-4xl">
               <Eyebrow>
-                Bitcoin Core self-custody · Bitcoin Standard advisory
+                {AUTHOR_ROLE_TITLE}
               </Eyebrow>
-              <h1 className="mt-5 max-w-[14ch] font-display text-5xl leading-[0.96] font-bold tracking-[-0.055em] text-balance sm:text-6xl lg:text-[4.75rem]">
-                Own your Bitcoin without renting trust.
+              <h1 className="mt-5 max-w-[20ch] font-display text-4xl leading-[0.98] font-bold tracking-[-0.05em] text-balance sm:text-6xl lg:text-[4.15rem]">
+                Sovereign Bitcoin Self-Custody Without Hardware Wallets,
+                Proprietary Firmware, or Third-Party Custodians.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">
-                First-principles Bitcoin Core self-custody education and practical
-                Bitcoin Standard advisory—built on boring Linux, verified
-                software, and backups you have actually restored.
-              </p>
-              <p className="mt-5 max-w-xl text-base leading-7 font-semibold text-foreground">
-                Fewer hidden assumptions. Fewer black boxes. Backups that hold
-                up ten years from now.
+                First-principles Bitcoin Core education, auditable Debian{" "}
+                <code className="font-mono text-[0.9em] text-foreground">Vault</code> &amp;{" "}
+                <code className="font-mono text-[0.9em] text-foreground">Node</code>{" "}
+                environments with published build recipes, source provenance,
+                and SHA-256 manifests on generic hardware, and private 1-on-1
+                implementation for holders who refuse closed-source chips and KYC
+                honeypots.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button
                   asChild
                   size="lg"
-                  className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center px-6"
+                  className="h-auto min-h-12 max-w-full whitespace-normal rounded-full px-6 py-3 text-center"
                 >
-                  <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
-                    Start the Self-Custody Course
+                  <a href={WORK_WITH_ME_PATH}>
+                    Work With Me (1-on-1 &amp; Vault Setup)
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
                 </Button>
@@ -303,25 +313,30 @@ export function Homepage() {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center bg-background/80 px-6 backdrop-blur-sm"
+                  className="h-auto min-h-12 max-w-full whitespace-normal rounded-full bg-background/85 px-6 py-3 text-center backdrop-blur-sm"
                 >
-                  <a
-                    href={BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Book a free 15-min call
+                  <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
+                    Start Free Bitcoin Core Course &amp; Guides
                   </a>
                 </Button>
               </div>
-              <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-                Start with a free 15-minute intro call to map out your question.
-                Longer sessions run on Value for Value: afterward, you decide
-                what it was worth.
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
+                The Red Hat model for sovereign Bitcoin: every essay,
+                18-lesson course, Core 32.1 manual, and Debian ISO is 100% free
+                and open forever. Private 1-on-1 advisory &amp; implementation
+                are denominated in USD and settled in BTC.
               </p>
             </div>
           </div>
         </section>
+
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+          <CredibilityStrip />
+        </div>
+
+        <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-16 lg:px-8">
+          <SovereignCoreSchematic compact />
+        </div>
 
         <section className="px-4 sm:px-6 lg:px-8">
           <div className="principles-panel mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-[36px] px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-14 lg:py-16">
@@ -429,8 +444,23 @@ export function Homepage() {
             })}
           </div>
           <p className="mt-7 max-w-3xl text-sm leading-7 text-muted-foreground">
-            Clear personal cash flow, low debt, and an emergency runway come before optimizing custody. Steady your balance sheet first, then make self-custody boring.{" "}
-            <a className="text-primary underline underline-offset-4" href={EN_BITCOIN_CORE_CURRICULUM_PATH}>Start with the threat model</a>.
+            Clear personal cash flow, zero debt, and an emergency runway come
+            before optimizing custody. Steady your balance sheet first, then
+            make self-custody boring.{" "}
+            <a
+              className="text-primary underline underline-offset-4"
+              href={EN_BITCOIN_CORE_CURRICULUM_PATH}
+            >
+              Start free with the threat model
+            </a>{" "}
+            or{" "}
+            <a
+              className="text-primary underline underline-offset-4"
+              href={WORK_WITH_ME_PATH}
+            >
+              compare private 1-on-1 options
+            </a>
+            .
           </p>
         </section>
 
@@ -599,8 +629,9 @@ export function Homepage() {
                 </h3>
                 <p className="mt-4 max-w-xl text-base leading-8 text-pretty text-muted-foreground">
                   Screenshot-by-screenshot reference for creating an encrypted
-                  Bitcoin Core wallet, building two-layer GPG backups, and
-                  verifying every recovery assumption.
+                  Bitcoin Core wallet, building AES-256 OpenPGP backups (with
+                  optional second layer), and verifying every recovery
+                  assumption.
                 </p>
                 <span className="mt-auto inline-flex min-h-11 items-center gap-2 pt-7 text-sm font-semibold group-hover:text-primary">
                   Open the wallet guide
@@ -769,10 +800,6 @@ export function Homepage() {
           </div>
         </section>
 
-        <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
-          <ValueForValueCard className="mx-auto max-w-7xl" />
-        </section>
-
         <section
           id="about"
           className="scroll-mt-24 border-y border-border/60 bg-card/48"
@@ -790,54 +817,66 @@ export function Homepage() {
               />
             </figure>
             <div className="max-w-4xl">
-              <Eyebrow>About Pavao</Eyebrow>
+              <Eyebrow>About Pavao · {AUTHOR_ROLE_TITLE}</Eyebrow>
               <h2 className="mt-4 max-w-[20ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] sm:text-5xl">
-                10,000+ hours turning Bitcoin theory into daily practice.
+                Six years operating on a Bitcoin standard and building verifiable
+                Bitcoin Core workflows.
               </h2>
               <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
                 <div className="space-y-5 text-base leading-8 text-muted-foreground">
                   <p>
-                    I’m Pavao—an independent Bitcoin educator, operator, and
-                    advisor. I help individuals, families, and small companies
-                    turn Bitcoin conviction into systems they actually
-                    understand, from household cash flow and debt discipline to
-                    verifiable Bitcoin Core self-custody.
+                    I’m Pavao—a <strong className="font-semibold text-foreground">{AUTHOR_ROLE_TITLE}</strong>. Living on a full Bitcoin standard since 2020 and working for six years alongside Dr. Saifedean Ammous (<span className="text-foreground">saifedean.com</span> / <em>The Bitcoin Standard Podcast</em>, featured guest on{" "}
+                    <a
+                      href={`${MEDIA_PATH}#ep-341`}
+                      className="font-semibold text-foreground underline decoration-primary/45 underline-offset-4 hover:text-primary"
+                    >
+                      Episode 341
+                    </a>
+                    ), I help serious holders, families, and treasuries eliminate hardware-wallet dependencies and KYC honeypots.
                   </p>
                   <p>
                     Every workflow here is built from the operator’s chair:
-                    study Bitcoin Core directly, build minimal Debian Vault and
-                    Node images around it, break setups on purpose, restore from
-                    scratch, and teach what survives in plain language.
+                    study Bitcoin Core directly, package minimal open-source
+                    Debian <code className="font-mono text-[0.9em] text-foreground">Vault</code> and{" "}
+                    <code className="font-mono text-[0.9em] text-foreground">Node</code> images around it, run
+                    clean-hardware recovery drills, and document every step so
+                    spouses and heirs can execute without vendor survival.
                   </p>
                 </div>
                 <ul className="space-y-3" aria-label="Operating principles">
                   <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
                     <h3 className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
-                      Zero conflicts of interest
+                      0% Affiliates · 0% Sponsors · 0% KYC
                     </h3>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                      Free of hardware-wallet affiliates, paid sponsorships, and
-                      fear-based upsells—so every recommendation stays
-                      independent.
+                      Zero hardware-wallet kickbacks, zero paid sponsors, and
+                      zero customer databases—so every custody architecture
+                      choice stays 100% independent.
                     </p>
                   </li>
                   <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
                     <h3 className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
-                      Tested before taught
+                      Clean-hardware recovery tested
                     </h3>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                      Every guide, Debian image, and recovery drill is verified
-                      end to end on ordinary hardware before it goes live.
+                      Every guide, Debian image, and client setup is verified
+                      end-to-end on generic off-the-shelf laptops before real
+                      BTC ever moves.
                     </p>
                   </li>
                   <li className="rounded-2xl bg-background p-5 shadow-[var(--shadow-border)] sm:p-6">
                     <h3 className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
-                      Value for Value
+                      Open core + private implementation
                     </h3>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                      Use all courses, tools, and essays openly. Book a free
-                      15-minute intro call whenever you want a second pair of
-                      eyes on your setup.
+                      All education and Debian ISOs stay free forever. Engage{" "}
+                      <a
+                        href={WORK_WITH_ME_PATH}
+                        className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                      >
+                        1-on-1 or in a 12-seat cohort
+                      </a>{" "}
+                      when execution certainty matters most.
                     </p>
                   </li>
                 </ul>
@@ -894,23 +933,25 @@ export function Homepage() {
           id="work-with-me"
           className="scroll-mt-24 px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"
         >
-          <div className="final-cta mx-auto grid grid-cols-1 max-w-7xl gap-10 overflow-hidden rounded-[36px] px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-14 lg:py-16">
+          <div className="final-cta mx-auto grid max-w-7xl grid-cols-1 gap-10 overflow-hidden rounded-[36px] px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-14 lg:py-16">
             <div className="max-w-3xl">
-              <p className="text-[11px] font-semibold text-white/62 uppercase">
-                The next step
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-white/62 uppercase">
+                The Red Hat Model for Sovereign Bitcoin
               </p>
-              <h2 className="mt-4 max-w-[17ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-white sm:text-5xl">
-                Take one concrete step today.
+              <h2 className="mt-4 max-w-[18ch] font-display text-3xl leading-[1.02] font-bold tracking-[-0.045em] text-white sm:text-5xl">
+                Build it yourself for free—or deploy it 1-on-1 with certainty.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/74 sm:text-lg">
-                You don’t need to overhaul your finances or cold storage in one
-                weekend. Spin up one disposable test wallet—or bring your real
-                setup question onto a quick call.
+                Every course lesson, Core 32.1 manual, and Debian ISO on this
+                site stays 100% open. When you are securing meaningful savings
+                and want live PGP verification, clean-hardware disaster recovery
+                drills, and a plain-English heir runbook, work with me directly.
               </p>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/72">
-                Start with a free 15-minute intro call to map out your question.
-                If we schedule a longer advisory session, it runs on Value for
-                Value: afterward, you decide what it was worth.
+                Choose private 1-on-1 Sovereign Vault implementation, a 60–75
+                minute Custody &amp; Bitcoin Standard Diagnostic, or the
+                12-seat Live Cohort Bootcamp. All engagements benchmarked in USD
+                and settled in Bitcoin.
               </p>
               <p className="mt-6 text-sm text-white/60">
                 Practical education and advisory. Not investment, legal, or tax
@@ -921,21 +962,20 @@ export function Homepage() {
               <Button
                 asChild
                 size="lg"
-                className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center bg-white px-6 text-[#0d3153] hover:bg-white/90"
+                className="h-auto min-h-12 max-w-full whitespace-normal rounded-full bg-white px-6 py-3 text-center text-[#0d3153] hover:bg-white/90"
               >
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                  Book a free 15-min intro call
+                <a href={WORK_WITH_ME_PATH}>
+                  Explore Work With Me
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="h-auto min-h-12 max-w-full whitespace-normal rounded-full py-3 text-center border-white/28 bg-white/8 px-6 text-white hover:bg-white/14 hover:text-white"
+                className="h-auto min-h-12 max-w-full whitespace-normal rounded-full border-white/28 bg-white/8 px-6 py-3 text-center text-white hover:bg-white/14 hover:text-white"
               >
-                <a href={START_HERE_PATH}>
-                  Try 15-min Core practice
-                </a>
+                <a href={START_HERE_PATH}>Try 15-min Free Core Practice</a>
               </Button>
             </div>
           </div>
