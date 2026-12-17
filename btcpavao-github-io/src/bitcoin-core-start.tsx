@@ -16,6 +16,7 @@ import {
 } from "lucide-react"
 
 import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
 import { Button } from "@/components/ui/button"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -24,6 +25,7 @@ import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   EN_BITCOIN_CORE_ENTROPY_ARTICLE_PATH,
+  START_HERE_PATH,
   SUPPORT_PATH,
 } from "@/routes"
 
@@ -90,6 +92,10 @@ export function BitcoinCoreStartPage() {
         Skip to lesson
       </a>
       <SiteHeader />
+      <CoreBreadcrumb
+        currentHref={START_HERE_PATH}
+        currentLabel="Quick Core Practice"
+      />
 
       <main id="lesson">
         <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">

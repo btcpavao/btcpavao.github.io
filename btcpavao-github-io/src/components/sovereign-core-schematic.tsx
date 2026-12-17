@@ -59,44 +59,54 @@ export function SovereignCoreSchematic({
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-border/80 bg-background/95 p-4">
-            <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary uppercase">
-              01 · Online Machine
-            </p>
-            <h3 className="mt-1.5 font-display text-base font-bold">
+          <div className="flex flex-col rounded-2xl border border-border/80 border-t-[3px] border-t-amber-500/85 bg-background/95 p-4 text-foreground shadow-[var(--shadow-border)]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary uppercase">
+                01 · Online Machine
+              </p>
+              <span className="inline-flex items-center rounded-full bg-amber-500/14 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-300">
+                Watch-Only · Online
+              </span>
+            </div>
+            <h3 className="mt-2 font-display text-base font-bold">
               Watch-Only Node
             </h3>
             <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
               Full chain validation + watch-only Core wallet (private keys disabled) constructing unsigned PSBTs. Zero keys online.
             </p>
           </div>
-          <div className="rounded-2xl border border-dashed border-primary/55 bg-primary/[0.05] p-4">
+          <div className="flex flex-col rounded-2xl border border-dashed border-primary/55 bg-primary/[0.05] p-4">
             <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary uppercase">
               02 · Physical Air Gap
             </p>
-            <h3 className="mt-1.5 font-display text-base font-bold">
+            <h3 className="mt-2 font-display text-base font-bold">
               USB PSBT Bridge
             </h3>
             <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
               Unsigned PSBT moves to Vault via USB; signed PSBT returns to Node. Explicit export checks prevent key leakage.
             </p>
           </div>
-          <div className="rounded-2xl border border-border/80 bg-[#0d3153] p-4 text-white">
-            <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#7cc9ff] uppercase">
-              03 · Offline Signer
-            </p>
-            <h3 className="mt-1.5 font-display text-base font-bold text-white">
+          <div className="flex flex-col rounded-2xl border border-border/80 border-t-[3px] border-t-sky-600/85 bg-background/95 p-4 text-foreground shadow-[var(--shadow-border)] dark:border-t-sky-400/85">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">
+                03 · Offline Signer
+              </p>
+              <span className="inline-flex items-center rounded-full bg-sky-600/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-900 dark:bg-sky-400/15 dark:text-sky-300">
+                Volatile RAM · Offline
+              </span>
+            </div>
+            <h3 className="mt-2 font-display text-base font-bold text-foreground">
               RAM-Only Vault
             </h3>
-            <p className="mt-1.5 text-xs leading-5 text-white/80">
+            <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
               Volatile RAM workspace (swap disabled) + AES-256 OpenPGP backups with KeePassXC passphrases.
             </p>
           </div>
-          <div className="rounded-2xl border border-border/80 bg-background/95 p-4">
-            <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary uppercase">
+          <div className="flex flex-col rounded-2xl border border-border/80 border-t-[3px] border-t-emerald-600/75 bg-background/95 p-4 text-foreground shadow-[var(--shadow-border)] dark:border-t-emerald-400/75">
+            <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-emerald-700 uppercase dark:text-emerald-300">
               04 · Continuity
             </p>
-            <h3 className="mt-1.5 font-display text-base font-bold">
+            <h3 className="mt-2 font-display text-base font-bold">
               Tested Heir Recovery
             </h3>
             <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
@@ -143,15 +153,15 @@ export function SovereignCoreSchematic({
       {/* Primary Two-Machine + Air-Gap Flow */}
       <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(11rem,0.68fr)_minmax(0,1fr)] lg:items-stretch">
         {/* Node 1: Online Watch-Only Node */}
-        <article className="flex flex-col justify-between rounded-[24px] border border-border/80 bg-background/95 p-5 sm:p-6">
+        <article className="flex flex-col rounded-[24px] border border-border/80 border-t-[3px] border-t-amber-500/85 bg-background/95 p-5 text-foreground shadow-[var(--shadow-border)] sm:p-6">
           <div>
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
                 01 · Online Machine
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 font-mono text-[11px] font-semibold text-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/14 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-300">
                 <Laptop className="size-3.5 text-primary" aria-hidden="true" />
-                Watch-Only
+                Watch-Only · Online
               </span>
             </div>
 
@@ -229,8 +239,10 @@ export function SovereignCoreSchematic({
             </ul>
           </div>
 
-          <div className="mt-5 rounded-xl border border-border/75 bg-card px-3.5 py-2.5 font-mono text-xs font-semibold text-foreground">
-            PRIVATE KEYS PRESENT: ZERO (0)
+          <div className="mt-auto pt-5">
+            <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3.5 py-2.5 font-mono text-xs font-semibold text-foreground">
+              PRIVATE KEYS PRESENT: ZERO (0)
+            </div>
           </div>
         </article>
 
@@ -299,25 +311,25 @@ export function SovereignCoreSchematic({
         </article>
 
         {/* Node 3: Offline RAM-Only Vault */}
-        <article className="flex flex-col justify-between rounded-[24px] border border-border/80 bg-[#0d3153] p-5 text-white sm:p-6">
+        <article className="flex flex-col rounded-[24px] border border-border/80 border-t-[3px] border-t-sky-600/85 bg-background/95 p-5 text-foreground shadow-[var(--shadow-border)] sm:p-6 dark:border-t-sky-400/85">
           <div>
             <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-xs font-bold tracking-[0.14em] text-[#7cc9ff] uppercase">
+              <span className="font-mono text-xs font-bold tracking-[0.14em] text-sky-700 uppercase dark:text-sky-300">
                 03 · Offline Signer
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-600/12 px-2.5 py-1 font-mono text-[11px] font-semibold text-sky-900 dark:bg-sky-400/15 dark:text-sky-300">
                 <ShieldCheck
-                  className="size-3.5 text-[#7cc9ff]"
+                  className="size-3.5 text-sky-700 dark:text-sky-300"
                   aria-hidden="true"
                 />
-                RAM-Only
+                Volatile RAM · Offline
               </span>
             </div>
 
             <div className="mt-4 flex items-center gap-3.5">
               <svg
                 viewBox="0 0 56 44"
-                className="h-11 w-14 shrink-0 text-white"
+                className="h-11 w-14 shrink-0 text-foreground"
                 aria-hidden="true"
               >
                 <rect
@@ -344,31 +356,33 @@ export function SovereignCoreSchematic({
                   height="10"
                   rx="2"
                   fill="none"
-                  stroke="#7cc9ff"
+                  stroke="currentColor"
+                  className="text-sky-600 dark:text-sky-400"
                   strokeWidth="2"
                 />
                 <path
                   d="M25 16v-3a3 3 0 0 1 6 0v3"
                   fill="none"
-                  stroke="#7cc9ff"
+                  stroke="currentColor"
+                  className="text-sky-600 dark:text-sky-400"
                   strokeWidth="2"
                 />
               </svg>
               <div>
-                <h3 className="font-display text-lg leading-tight font-bold tracking-[-0.025em] text-white sm:text-xl">
+                <h3 className="font-display text-lg leading-tight font-bold tracking-[-0.025em] text-foreground sm:text-xl">
                   Offline RAM-Only Vault
                 </h3>
-                <p className="mt-0.5 font-mono text-xs text-white/70">
+                <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                   Live RAM Boot · No Network
                 </p>
               </div>
             </div>
 
-            <ul className="mt-5 space-y-2.5 text-sm leading-6 text-white/82">
+            <ul className="mt-5 space-y-2.5 text-sm leading-6 text-muted-foreground">
               <li className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-[#7cc9ff]"
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400"
                 />
                 <span>
                   Second generic business laptop booted into live RAM-only
@@ -378,7 +392,7 @@ export function SovereignCoreSchematic({
               <li className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-[#7cc9ff]"
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400"
                 />
                 <span>
                   Runs the private wallet workspace in volatile RAM with swap
@@ -389,7 +403,7 @@ export function SovereignCoreSchematic({
               <li className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-[#7cc9ff]"
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400"
                 />
                 <span>
                   AES-256 OpenPGP-encrypted wallet backup exported to external
@@ -400,8 +414,10 @@ export function SovereignCoreSchematic({
             </ul>
           </div>
 
-          <div className="mt-5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 font-mono text-xs font-semibold text-white">
-            VOLATILE RAM WORKSPACE · SWAP DISABLED
+          <div className="mt-auto pt-5">
+            <div className="rounded-xl border border-sky-600/25 bg-sky-600/[0.06] px-3.5 py-2.5 font-mono text-xs font-semibold text-foreground dark:border-sky-400/25 dark:bg-sky-400/[0.08]">
+              VOLATILE RAM WORKSPACE · SWAP DISABLED
+            </div>
           </div>
         </article>
       </div>

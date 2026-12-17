@@ -8892,6 +8892,7 @@ input:focus-visible + .curriculum-checkbox {
 }
 
 .course-track-card__cta {
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -11391,5 +11392,58 @@ button:hover svg.lucide-arrow-up {
   .course-scenario-drill__feedback,
   .course-lesson__completion.is-just-completed {
     animation: none !important;
+  }
+}
+
+.core-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.core-breadcrumb__list > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.core-breadcrumb__list > li + li::before {
+  content: "/" / "";
+  color: var(--muted-foreground);
+  opacity: 0.65;
+}
+
+.core-breadcrumb__list a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.core-breadcrumb__list a:hover,
+.core-breadcrumb__list a:focus-visible {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.core-breadcrumb__list a[aria-current="page"] {
+  font-weight: 650;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  .core-breadcrumb__list a[aria-current="page"] {
+    text-decoration: underline;
   }
 }

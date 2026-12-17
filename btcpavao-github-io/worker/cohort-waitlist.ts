@@ -317,7 +317,7 @@ export function createCohortWaitlistHandler(
       return jsonReply(400, {
         ok: false,
         code: "invalid_payload",
-        message: "Please provide a valid contact handle (3–180 characters).",
+        message: "Please enter a valid email address or Signal handle.",
       })
     }
 

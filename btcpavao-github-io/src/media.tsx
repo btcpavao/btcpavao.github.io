@@ -1,8 +1,7 @@
-import { useEffect } from "react"
-import { ArrowRight, ArrowUpRight, Mic, PlayCircle } from "lucide-react"
+import { useEffect, useState } from "react"
+import { ArrowRight, ArrowUpRight, Mic, Play, PlayCircle, ShieldCheck } from "lucide-react"
 
 import { ContextualNextSteps } from "@/components/contextual-next-steps"
-import { CredibilityStrip } from "@/components/credibility-strip"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
@@ -113,6 +112,8 @@ function setCanonical(href: string) {
 }
 
 export function MediaPage() {
+  const [videoLoaded, setVideoLoaded] = useState(false)
+
   useEffect(() => {
     const entry = findContentByPath(MEDIA_PATH)
     if (!entry) return
@@ -221,6 +222,63 @@ export function MediaPage() {
               makes sense, and protecting long-term stacks from custody and
               leverage mistakes.
             </p>
+
+            <div className="mt-7 overflow-hidden rounded-[24px] border border-border/80 bg-[#09213a] shadow-soft">
+              <div className="relative aspect-video w-full">
+                {videoLoaded ? (
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/sR6u0yeec6w?autoplay=1&rel=0"
+                    title="The Bitcoin Standard Podcast — Episode 341: Bitcoin Custody with Ben Westgate & BTC Pavao"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setVideoLoaded(true)}
+                    aria-label="Load and play The Bitcoin Standard Podcast Episode 341 video from youtube-nocookie.com"
+                    className="group relative flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-8"
+                  >
+                    <img
+                      src="/homepage-hero-v2.webp"
+                      alt=""
+                      width={1774}
+                      height={887}
+                      decoding="async"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09213a] via-[#09213a]/60 to-[#09213a]/75"
+                    />
+                    <div className="relative flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-white">
+                        <ShieldCheck className="size-3.5 text-[#7cc9ff]" aria-hidden="true" />
+                        Privacy-First Embed · Zero Google Cookies Until Clicked
+                      </span>
+                      <span className="font-mono text-xs text-white/75">
+                        youtube-nocookie.com
+                      </span>
+                    </div>
+                    <div className="relative flex flex-col items-center justify-center gap-3 py-4 text-center">
+                      <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-white/15 transition-[background-color,box-shadow] duration-200 group-hover:bg-[var(--primary-button-hover)] group-hover:ring-white/30 sm:size-20">
+                        <Play className="ml-0.5 size-7 fill-current sm:size-8" aria-hidden="true" />
+                      </span>
+                      <span className="font-display text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
+                        Play Episode 341 Video
+                      </span>
+                    </div>
+                    <p className="relative text-xs leading-5 text-white/78 sm:text-sm">
+                      Click to stream Episode 341 via{" "}
+                      <code className="font-mono text-white">youtube-nocookie.com</code>{" "}
+                      — zero external requests made on initial page load.
+                    </p>
+                  </button>
+                )}
+              </div>
+            </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button
@@ -350,7 +408,6 @@ export function MediaPage() {
         </section>
 
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <CredibilityStrip onMediaPage className="mb-10" />
           <ContextualNextSteps variant="custody-and-vault" />
         </div>
       </main>

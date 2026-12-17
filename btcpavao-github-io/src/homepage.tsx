@@ -68,7 +68,8 @@ const pathTopics = [
   },
 ]
 
-const custodySteps = ["Understand", "Test", "Recover", "Separate", "Review"]
+const custodyPracticeIntro =
+  "Self-custody is a skill you test, not trivia you memorize: every habit here starts on disposable wallets and valueless test coins until clean-hardware restore drills feel routine."
 
 const coreStages = [
   {
@@ -385,11 +386,11 @@ export function Homepage() {
                       ? "bitcoin-standard-advisory"
                       : "bitcoin-core-path"
                   }
-                  className={`home-path-card scroll-mt-24 overflow-hidden rounded-[32px] py-0 shadow-[var(--shadow-border)] ${
+                  className={`home-path-card flex h-full flex-col scroll-mt-24 overflow-hidden rounded-[32px] py-0 shadow-[var(--shadow-border)] ${
                     index === 1 ? "home-path-card--core" : ""
                   }`}
                 >
-                  <CardContent className="flex h-full flex-col p-6 sm:p-9">
+                  <CardContent className="flex h-full flex-1 flex-col p-6 sm:p-9">
                     <div className="flex items-center justify-between gap-4">
                       <span className="grid size-12 place-items-center rounded-full bg-primary/12 text-primary">
                         <Icon className="size-5" aria-hidden="true" />
@@ -419,26 +420,28 @@ export function Homepage() {
                         </li>
                       ))}
                     </ul>
-                    <Button
-                      asChild
-                      variant={index === 1 ? "default" : "outline"}
-                      className="mt-8 h-auto min-h-11 max-w-full w-fit whitespace-normal rounded-full px-5 py-3 text-center"
-                    >
-                      <a
-                        href={path.href}
-                        target={
-                          path.href.startsWith("http") ? "_blank" : undefined
-                        }
-                        rel={
-                          path.href.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
+                    <div className="mt-auto pt-8">
+                      <Button
+                        asChild
+                        variant={index === 1 ? "default" : "outline"}
+                        className="h-auto min-h-11 max-w-full w-fit whitespace-normal rounded-full px-5 py-3 text-center"
                       >
-                        {path.cta}
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </a>
-                    </Button>
+                        <a
+                          href={path.href}
+                          target={
+                            path.href.startsWith("http") ? "_blank" : undefined
+                          }
+                          rel={
+                            path.href.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                        >
+                          {path.cta}
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </a>
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               )
@@ -465,112 +468,76 @@ export function Homepage() {
           </p>
         </section>
 
-        <section className="border-y border-border/60 bg-card/54">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-            <SectionIntro
-              eyebrow="How we practice"
-              title="Self-custody is a skill you test, not trivia you memorize."
-              copy="Any custody setup that fails when a laptop dies, a passphrase changes, or an heir opens your notes isn't finished yet."
-            />
-            <div className="mt-8 grid gap-5 text-base leading-8 text-muted-foreground lg:grid-cols-2 lg:gap-12">
-              <p>
-                Skip trying to design a final vault on day one. Every serious
-                habit here is built on disposable practice wallets and
-                valueless test coins until restore drills feel routine.
-              </p>
-              <p>
-                Once you can create, encrypt, delete, and cleanly restore one
-                wallet on demand, adding offline signing or shared policies stops
-                feeling intimidating—it becomes ordinary engineering.
-              </p>
-            </div>
-
-            <ol className="custody-progression mt-12 grid gap-3 sm:grid-cols-5">
-              {custodySteps.map((step, index) => (
-                <li
-                  key={step}
-                  className="relative flex min-h-20 items-center gap-3 rounded-2xl bg-background px-4 py-4 shadow-[var(--shadow-border)] sm:flex-col sm:items-start sm:justify-center"
-                >
-                  <span className="text-xs font-bold text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-display text-base font-bold">
-                    {step}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         <section
           id="bitcoin-core"
-          className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+          className="scroll-mt-24 border-t border-border/60 bg-card/36"
         >
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20">
-            <div>
-              <SectionIntro
-                eyebrow="The 6-stage curriculum"
-                title="One path from threat model to offline signing."
-                copy="Twelve core milestones across nineteen structured chapters move in strict sequence: understand threats first, verify your OS second, prove single-wallet recovery repeatedly, and only then separate online coordination from offline signing."
-              />
-              <figure className="mt-10 rounded-[32px] bg-card p-2 shadow-[var(--shadow-border)]">
-                <picture>
-                  <source
-                    srcSet="/bitcoin-core-entropija-09-840.webp 840w, /bitcoin-core-entropija-09.webp 1672w"
-                    sizes="(max-width: 1023px) calc(100vw - 3rem), 34vw"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/bitcoin-core-entropija-09.webp"
-                    alt="A blue-and-gold branching key structure grows from one glowing root in Adriatic limestone."
-                    width="1672"
-                    height="2090"
-                    decoding="async"
-                    className="aspect-[4/5] w-full rounded-[24px] object-cover"
-                  />
-                </picture>
-              </figure>
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20">
+              <div>
+                <SectionIntro
+                  eyebrow="The 6-stage curriculum"
+                  title="One path from threat model to offline signing."
+                  copy={`${custodyPracticeIntro} Twelve core milestones across nineteen structured chapters move in strict sequence—from threat modeling and OS verification to air-gapped PSBT signing.`}
+                />
+                <figure className="mt-10 rounded-[32px] bg-card p-2 shadow-[var(--shadow-border)]">
+                  <picture>
+                    <source
+                      srcSet="/bitcoin-core-entropija-09-840.webp 840w, /bitcoin-core-entropija-09.webp 1672w"
+                      sizes="(max-width: 1023px) calc(100vw - 3rem), 34vw"
+                      type="image/webp"
+                    />
+                    <img
+                      src="/bitcoin-core-entropija-09.webp"
+                      alt="A blue-and-gold branching key structure grows from one glowing root in Adriatic limestone."
+                      width="1672"
+                      height="2090"
+                      decoding="async"
+                      className="aspect-[4/5] w-full rounded-[24px] object-cover"
+                    />
+                  </picture>
+                </figure>
+              </div>
+
+              <ol className="divide-y divide-border/70 border-y border-border/70">
+                {coreStages.map((stage, index) => (
+                  <li
+                    key={stage.title}
+                    className="grid gap-3 py-6 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-6 sm:py-8"
+                  >
+                    <span className="font-display text-sm font-bold text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl font-bold tracking-[-0.03em] sm:text-2xl">
+                        {stage.title}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+                        {stage.copy}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <ol className="divide-y divide-border/70 border-y border-border/70">
-              {coreStages.map((stage, index) => (
-                <li
-                  key={stage.title}
-                  className="grid gap-3 py-6 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-6 sm:py-8"
-                >
-                  <span className="font-display text-sm font-bold text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl font-bold tracking-[-0.03em] sm:text-2xl">
-                      {stage.title}
-                    </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                      {stage.copy}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-3 lg:pl-[calc(41%+5rem)]">
-            <Button asChild className="min-h-11 rounded-full px-5">
-              <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
-                Open the self-custody curriculum
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="min-h-11 rounded-full px-5"
-            >
-              <a href={EN_BITCOIN_CORE_SERIES_PATH}>
-                Browse all Core resources
-              </a>
-            </Button>
+            <div className="mt-10 flex flex-wrap gap-3 lg:pl-[calc(41%+5rem)]">
+              <Button asChild className="min-h-11 rounded-full px-5">
+                <a href={EN_BITCOIN_CORE_CURRICULUM_PATH}>
+                  Open the self-custody curriculum
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="min-h-11 rounded-full px-5"
+              >
+                <a href={EN_BITCOIN_CORE_SERIES_PATH}>
+                  Browse all Core resources
+                </a>
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -588,7 +555,7 @@ export function Homepage() {
             <div className="mt-10 grid gap-5 lg:grid-cols-2">
               <a
                 href={START_HERE_PATH}
-                className="group flex min-h-[20rem] flex-col rounded-[32px] bg-background p-6 shadow-[var(--shadow-border)] transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-[var(--shadow-border-hover)] active:translate-y-0 active:scale-[0.96] sm:p-9"
+                className="group flex h-full min-h-[20rem] flex-col rounded-[32px] bg-background p-6 shadow-[var(--shadow-border)] transition-[background-color,box-shadow] duration-200 hover:bg-card hover:shadow-[var(--shadow-border-hover)] active:scale-[0.96] sm:p-9"
               >
                 <div className="flex items-center justify-between gap-4">
                   <span className="grid size-12 place-items-center rounded-full bg-primary/12 text-primary">
@@ -614,7 +581,7 @@ export function Homepage() {
 
               <a
                 href={BITCOIN_CORE_WALLET_GUIDE_PATH}
-                className="group flex min-h-[20rem] flex-col rounded-[32px] bg-background p-6 shadow-[var(--shadow-border)] transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-[var(--shadow-border-hover)] active:translate-y-0 active:scale-[0.96] sm:p-9"
+                className="group flex h-full min-h-[20rem] flex-col rounded-[32px] bg-background p-6 shadow-[var(--shadow-border)] transition-[background-color,box-shadow] duration-200 hover:bg-card hover:shadow-[var(--shadow-border-hover)] active:scale-[0.96] sm:p-9"
               >
                 <div className="flex items-center justify-between gap-4">
                   <span className="grid size-12 place-items-center rounded-full bg-primary/12 text-primary">

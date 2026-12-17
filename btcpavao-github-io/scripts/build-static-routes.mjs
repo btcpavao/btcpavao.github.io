@@ -101,7 +101,6 @@ function headExtras(entry) {
               sameAs: [
                 "https://x.com/btcpavao",
                 "https://github.com/btcpavao",
-                "https://primal.net/btcpavao",
               ],
             },
             {

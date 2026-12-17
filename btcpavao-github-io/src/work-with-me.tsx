@@ -20,6 +20,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { SovereignCoreSchematic } from "@/components/sovereign-core-schematic"
 import { Button } from "@/components/ui/button"
+import { ZoomableImage } from "@/components/zoomable-image"
 import { findContentByPath } from "@/content-registry"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
@@ -35,7 +36,6 @@ import {
   COHORT_WAITLIST_FORM_ACTION,
   DIAGNOSTIC_BOOKING_URL,
   FIT_CALL_BOOKING_URL,
-  NOSTR_PROFILE_URL,
   PGP_FINGERPRINT,
   PGP_PUBLIC_KEY_PATH,
   PGP_VERIFICATION_GUIDE_PATH,
@@ -241,10 +241,10 @@ export function WorkWithMePage() {
   function validateContact(value: string) {
     const trimmed = value.trim()
     if (!trimmed) {
-      return "Enter an email address, Nostr npub, or Signal handle."
+      return "Please enter a valid email address or Signal handle."
     }
     if (trimmed.length < 3) {
-      return "Please enter a complete email address, npub, or Signal handle."
+      return "Please enter a valid email address or Signal handle."
     }
     if (trimmed.length > 180) {
       return "Contact handle must be 180 characters or fewer."
@@ -324,7 +324,7 @@ export function WorkWithMePage() {
     }
   }
 
-  const staticFallbackMailto = `mailto:${COHORT_WAITLIST_EMAIL}?subject=${encodeURIComponent("Sovereign Core Live Cohort Waitlist")}&body=${encodeURIComponent("Please notify me when seats open for the next 12-person Sovereign Core Cohort.\n\nPreferred contact (Email / Nostr npub / Signal): \nSetup goal (no secrets or balances): ")}`
+  const staticFallbackMailto = `mailto:${COHORT_WAITLIST_EMAIL}?subject=${encodeURIComponent("Sovereign Core Live Cohort Waitlist")}&body=${encodeURIComponent("Please notify me when seats open for the next 12-person Sovereign Core Cohort.\n\nPreferred contact (Email or Signal): \nSetup goal (no secrets or balances): ")}`
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -422,6 +422,51 @@ export function WorkWithMePage() {
           </div>
         </section>
 
+        {/* Subtle In-Page Jump Strip */}
+        <nav
+          aria-label="On this page"
+          className="border-b border-border/60 bg-card/65"
+        >
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 px-4 py-2.5 sm:gap-2 sm:px-6 lg:px-8">
+            <a
+              href="#who-this-is-for"
+              className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              Who It&apos;s For
+            </a>
+            <a
+              href="#architecture-schematic"
+              className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              Architecture
+            </a>
+            <a
+              href="#comparison"
+              className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              Compare
+            </a>
+            <a
+              href="#engagements"
+              className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              3 Ways to Work
+            </a>
+            <a
+              href="#opsec"
+              className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              OpSec
+            </a>
+            <a
+              href="#faq"
+              className="inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+            >
+              FAQ
+            </a>
+          </div>
+        </nav>
+
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <CredibilityStrip onWorkWithMePage />
         </div>
@@ -489,9 +534,111 @@ export function WorkWithMePage() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-8">
           <SovereignCoreSchematic onWorkWithMePage />
         </div>
+
+        {/* Visual Proof Strip: Inside the Sovereign Core Environment */}
+        <section
+          aria-labelledby="environment-proof-heading"
+          className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"
+        >
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-primary uppercase">
+                Inside the Sovereign Core Environment
+              </p>
+              <h2
+                id="environment-proof-heading"
+                className="mt-2 font-display text-2xl leading-tight font-bold tracking-[-0.04em] sm:text-3xl"
+              >
+                Real Debian &amp; Bitcoin Core Interfaces—Zero Proprietary Black
+                Boxes.
+              </h2>
+            </div>
+            <a
+              href={RED_TEAM_PATH}
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+            >
+              Preview free printable Family Continuity sample
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="mt-7 grid gap-5 md:grid-cols-3">
+            <figure className="flex flex-col rounded-[24px] border border-border/80 bg-card/90 p-3.5 shadow-soft sm:p-4">
+              <div className="overflow-hidden rounded-[14px] bg-background outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                <ZoomableImage
+                  src="/software/screenshots/vault/v0.9.0/home.webp"
+                  fullSrc="/software/screenshots/vault/v0.9.0/home.webp"
+                  alt="Offline Vault v0.9.0 live RAM desktop showing Bitcoin Core, encrypted backup, KeePassXC, and built-in guide."
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3.5 flex-1 px-1 pb-1">
+                <p className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
+                  Offline Vault Desktop (v0.9.0 Live RAM)
+                </p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  Isolated volatile-memory Debian session with Bitcoin Core
+                  32.1, GPG backup tools, and KeePassXC offline.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="flex flex-col rounded-[24px] border border-border/80 bg-card/90 p-3.5 shadow-soft sm:p-4">
+              <div className="overflow-hidden rounded-[14px] bg-background outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                <ZoomableImage
+                  src="/software/screenshots/curriculum/unsigned-signer.webp"
+                  fullSrc="/software/screenshots/curriculum/unsigned-signer.webp"
+                  alt="Bitcoin Core offline PSBT signer verifying recipient output, own-wallet change output, and exact satoshi fee before signing."
+                  width={585}
+                  height={327}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3.5 flex-1 px-1 pb-1">
+                <p className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
+                  Air-Gapped PSBT Output &amp; Fee Verification
+                </p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  Verify exact recipient payout, change returning to your own
+                  wallet, and total fee before signing offline.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="flex flex-col rounded-[24px] border border-border/80 bg-card/90 p-3.5 shadow-soft sm:p-4">
+              <div className="overflow-hidden rounded-[14px] bg-background outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                <ZoomableImage
+                  src="/software/screenshots/vault/v0.9.0/backup-restore.webp"
+                  fullSrc="/software/screenshots/vault/v0.9.0/backup-restore.webp"
+                  alt="Vault v0.9.0 Backup and Restore window offering Wallet Backup, Decrypt Backup, and Open Bitcoin Core."
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3.5 flex-1 px-1 pb-1">
+                <p className="font-display text-base font-bold tracking-[-0.02em] text-foreground">
+                  Encrypted GPG Backup &amp; Clean-Hardware Restore
+                </p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  Dedicated OpenPGP encryption and clean-hardware restoration
+                  tools practiced end-to-end before funding.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
         {/* Section 2: Architectural Comparison Table */}
         <section
@@ -625,7 +772,31 @@ export function WorkWithMePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-8">
+          <ol
+            aria-label="Engagement process"
+            className="mt-8 grid gap-3 sm:grid-cols-3"
+          >
+            <li className="rounded-2xl border border-border/80 bg-card/85 p-4 shadow-[var(--shadow-border)] sm:p-5">
+              <p className="font-mono text-xs font-bold text-primary">01</p>
+              <p className="mt-1.5 text-sm leading-6 font-semibold text-foreground">
+                Book on Cal.com or via PGP Email
+              </p>
+            </li>
+            <li className="rounded-2xl border border-border/80 bg-card/85 p-4 shadow-[var(--shadow-border)] sm:p-5">
+              <p className="font-mono text-xs font-bold text-primary">02</p>
+              <p className="mt-1.5 text-sm leading-6 font-semibold text-foreground">
+                Execute Live on Test / Air-Gapped Hardware (Zero Keys Shared)
+              </p>
+            </li>
+            <li className="rounded-2xl border border-border/80 bg-card/85 p-4 shadow-[var(--shadow-border)] sm:p-5">
+              <p className="font-mono text-xs font-bold text-primary">03</p>
+              <p className="mt-1.5 text-sm leading-6 font-semibold text-foreground">
+                Settle Value-for-Value in Bitcoin (On-Chain or Lightning)
+              </p>
+            </li>
+          </ol>
+
+          <div className="mt-10 grid gap-8">
             {/* Engagement 1: Flagship 1-on-1 Implementation */}
             <article
               id="private-vault"
@@ -775,34 +946,32 @@ export function WorkWithMePage() {
                     implementation clients.
                   </p>
                   <p className="text-center text-xs leading-5 text-muted-foreground">
-                    Prefer not to use Cal.com? Request times pseudonymously via{" "}
-                    <a
-                      href={NOSTR_PROFILE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
-                    >
-                      Nostr DM
-                    </a>{" "}
-                    or{" "}
+                    Prefer not to use Cal.com? Request times directly via{" "}
                     <a
                       href={`mailto:${COHORT_WAITLIST_EMAIL}`}
                       className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
                     >
                       PGP-encrypted email
                     </a>{" "}
-                    (<code className="font-mono">5788 96D0</code>).
+                    (
+                    <a
+                      href={PGP_VERIFICATION_GUIDE_PATH}
+                      className="font-mono font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                    >
+                      key 5788 96D0
+                    </a>
+                    ).
                   </p>
                 </div>
               </div>
             </article>
 
             {/* Engagements 2 & 3 Side-by-Side */}
-            <div className="grid gap-8 lg:grid-cols-2">
+            <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
               {/* Engagement 2: Diagnostic */}
               <article
                 id="diagnostic"
-                className="flex scroll-mt-24 flex-col justify-between rounded-[32px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-8"
+                className="flex h-full scroll-mt-24 flex-col rounded-[32px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -851,7 +1020,7 @@ export function WorkWithMePage() {
                   </blockquote>
                 </div>
 
-                <div className="mt-7 space-y-2.5">
+                <div className="mt-auto space-y-2.5 pt-7">
                   <Button
                     asChild
                     size="lg"
@@ -867,23 +1036,21 @@ export function WorkWithMePage() {
                     </a>
                   </Button>
                   <p className="text-center text-xs leading-5 text-muted-foreground">
-                    Prefer not to use Cal.com? Request times pseudonymously via{" "}
-                    <a
-                      href={NOSTR_PROFILE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
-                    >
-                      Nostr DM
-                    </a>{" "}
-                    or{" "}
+                    Prefer not to use Cal.com? Request times directly via{" "}
                     <a
                       href={`mailto:${COHORT_WAITLIST_EMAIL}`}
                       className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
                     >
                       PGP-encrypted email
                     </a>{" "}
-                    (<code className="font-mono">5788 96D0</code>).
+                    (
+                    <a
+                      href={PGP_VERIFICATION_GUIDE_PATH}
+                      className="font-mono font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                    >
+                      key 5788 96D0
+                    </a>
+                    ).
                   </p>
                 </div>
               </article>
@@ -891,7 +1058,7 @@ export function WorkWithMePage() {
               {/* Engagement 3: Live Cohort Bootcamp Waitlist */}
               <article
                 id="cohort"
-                className="flex scroll-mt-24 flex-col justify-between rounded-[32px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-8"
+                className="flex h-full scroll-mt-24 flex-col rounded-[32px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -923,15 +1090,17 @@ export function WorkWithMePage() {
                     setup live over 3–4 weeks alongside a small peer group
                     (strictly capped at 12 participants).
                   </p>
+                </div>
 
-                  <form
-                    aria-labelledby={waitlistHeadingId}
-                    action={COHORT_WAITLIST_FORM_ACTION || "/api/cohort-waitlist"}
-                    method="POST"
-                    onSubmit={handleWaitlistSubmit}
-                    noValidate
-                    className="mt-6 space-y-4 rounded-[24px] border border-border/80 bg-background/95 p-5"
-                  >
+                <form
+                  aria-labelledby={waitlistHeadingId}
+                  action={COHORT_WAITLIST_FORM_ACTION || "/api/cohort-waitlist"}
+                  method="POST"
+                  onSubmit={handleWaitlistSubmit}
+                  noValidate
+                  className="mt-6 flex flex-1 flex-col"
+                >
+                  <div className="space-y-4 rounded-[24px] border border-border/80 bg-background/95 p-5">
                     <input
                       type="hidden"
                       name="source_page"
@@ -977,8 +1146,7 @@ export function WorkWithMePage() {
                         htmlFor={contactInputId}
                         className="block text-sm font-semibold text-foreground"
                       >
-                        Email, Nostr <code className="font-mono">npub</code>, or
-                        Signal handle{" "}
+                        Email address or Signal handle{" "}
                         <span className="text-primary" aria-hidden="true">
                           *
                         </span>
@@ -1017,7 +1185,7 @@ export function WorkWithMePage() {
                             setContactError(validateContact(contactHandle))
                           }
                         }}
-                        placeholder="you@domain.com, npub1..., or Signal handle"
+                        placeholder="you@domain.com or Signal handle"
                         className="mt-2 block min-h-12 w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[invalid=true]:border-destructive"
                       />
                       {contactError ? (
@@ -1086,7 +1254,9 @@ export function WorkWithMePage() {
                         {serverError}
                       </p>
                     ) : null}
+                  </div>
 
+                  <div className="mt-auto space-y-2.5 pt-7">
                     <Button
                       type="submit"
                       size="lg"
@@ -1108,8 +1278,8 @@ export function WorkWithMePage() {
                         Write directly to {COHORT_WAITLIST_EMAIL}
                       </a>
                     </p>
-                  </form>
-                </div>
+                  </div>
+                </form>
               </article>
             </div>
           </div>
@@ -1188,8 +1358,9 @@ export function WorkWithMePage() {
                     Cameras optional &amp; encrypted channels supported
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-white/78">
-                    Audio-only calls are welcome. PGP-encrypted email and Signal
-                    are available on request, alongside direct Nostr contact.
+                    Audio-only calls are welcome. PGP-encrypted email is
+                    supported directly, and Signal is available upon PGP or
+                    email request.
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                     <a
@@ -1203,14 +1374,6 @@ export function WorkWithMePage() {
                       className="inline-flex min-h-9 items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20"
                     >
                       Fingerprint guide
-                    </a>
-                    <a
-                      href={NOSTR_PROFILE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 font-semibold text-white hover:bg-white/20"
-                    >
-                      Nostr
                     </a>
                     {SIGNAL_CONTACT_HANDLE ? (
                       <span className="inline-flex min-h-9 items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-white">
@@ -1273,112 +1436,163 @@ export function WorkWithMePage() {
           </div>
         </section>
 
-        {/* Section 5: Zero Hardware Wallet Affiliate Manifesto */}
-        <section
-          id="no-affiliates"
-          className="mx-auto max-w-5xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
-        >
-          <div className="rounded-[28px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-10">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
-              <Slash className="size-3.5" aria-hidden="true" />
-              Zero Conflict of Interest
-            </p>
-            <h2 className="mt-3 font-display text-2xl leading-tight font-bold tracking-[-0.04em] sm:text-4xl">
-              Why You Will Never See a Hardware Wallet Affiliate Link Here
-            </h2>
-            <p className="mt-4 text-base leading-8 text-muted-foreground sm:text-lg">
-              Most self-custody influencers earn affiliate commissions every
-              time you buy a single-vendor signing gadget—so they have a direct
-              financial incentive to steer you toward proprietary firmware and
-              branded supply chains. Here, recommendations never carry referral
-              kickbacks, vendor sponsorships, or recurring coordinator lock-in.
-              You run pure open-source Debian and Bitcoin Core on generic
-              commodity laptops bought locally, leaving zero conflict of
-              interest between your security and my advice.
-            </p>
-          </div>
-        </section>
+        {/* Section 5 & #about: Unified 2-Column Alignment */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
+            <article
+              id="no-affiliates"
+              className="flex scroll-mt-24 flex-col justify-between rounded-[28px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-8 lg:p-10"
+            >
+              <div>
+                <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
+                  <Slash className="size-3.5" aria-hidden="true" />
+                  Zero Conflict of Interest
+                </p>
+                <h2 className="mt-3 font-display text-2xl leading-tight font-bold tracking-[-0.04em] sm:text-3xl">
+                  Why You Will Never See a Hardware Wallet Affiliate Link Here
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
+                  Most self-custody influencers earn affiliate commissions every
+                  time you buy a single-vendor signing gadget—so they have a
+                  direct financial incentive to steer you toward proprietary
+                  firmware and branded supply chains. Here, recommendations never
+                  carry referral kickbacks, vendor sponsorships, or recurring
+                  coordinator lock-in. You run pure open-source Debian and Bitcoin
+                  Core on generic commodity laptops bought locally, leaving zero
+                  conflict of interest between your security and my advice.
+                </p>
+              </div>
+              <div className="mt-auto pt-6">
+                <div className="flex flex-wrap gap-2 border-t border-border/60 pt-5 font-mono text-xs font-semibold text-foreground">
+                  <span className="rounded-full border border-border/80 bg-background px-3 py-1">
+                    0% Hardware Affiliates
+                  </span>
+                  <span className="rounded-full border border-border/80 bg-background px-3 py-1">
+                    0% Vendor Sponsors
+                  </span>
+                  <span className="rounded-full border border-border/80 bg-background px-3 py-1">
+                    0% KYC Databases
+                  </span>
+                </div>
+              </div>
+            </article>
 
-        {/* High-Authority #about Section */}
-        <section
-          id="about"
-          aria-labelledby="about-pavao-heading"
-          className="mx-auto max-w-5xl scroll-mt-24 px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"
-        >
-          <div className="grid gap-6 rounded-[28px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-8">
-            <img
-              src="/pavao-profile.webp"
-              alt="Pavao (btcpavao), Bitcoin Standard Advisor and Sovereign Bitcoin Core Educator"
-              width={96}
-              height={96}
-              decoding="async"
-              className="size-20 rounded-2xl border border-border/80 object-cover sm:size-24"
-            />
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
-                About Pavao (btcpavao)
-              </p>
-              <h2
-                id="about-pavao-heading"
-                className="mt-2 font-display text-2xl leading-tight font-bold tracking-[-0.04em] sm:text-3xl"
-              >
-                {AUTHOR_ROLE_TITLE}
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                Based in Croatia, I have been in Bitcoin since 2018 and on a
-                100% debt-free Bitcoin Standard since 2020 (backed by eight years
-                of zero-based YNAB cash-flow discipline). For six years I
-                worked closely with Dr. Saifedean Ammous across{" "}
-                <span className="font-semibold text-foreground">saifedean.com</span>{" "}
-                and <span className="font-semibold text-foreground">TheSaifHouse.com</span>,
-                and discussed first-principles Bitcoin Core custody alongside
-                Dr. Ammous and Ben Westgate on{" "}
-                <a
-                  href={`${MEDIA_PATH}#ep-341`}
-                  className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
-                >
-                  The Bitcoin Standard Podcast — Episode 341
-                </a>
-                .
-              </p>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                I publish the free{" "}
-                <a
-                  href={EN_BITCOIN_CORE_CURRICULUM_PATH}
-                  className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
-                >
-                  Bitcoin Core Self-Custody Curriculum
-                </a>
-                , the{" "}
-                <a
-                  href={BITCOIN_CORE_WALLET_GUIDE_PATH}
-                  className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
-                >
-                  Core 32.1 Wallet Manual
-                </a>
-                , and the open-source Debian{" "}
-                <a
-                  href={DEBIAN_IMAGES_PATH}
-                  className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
-                >
-                  Vault &amp; Node ISO systems
-                </a>
-                {" "}(0% hardware-wallet affiliates; release signing PGP
-                fingerprint{" "}
-                <code className="font-mono text-xs text-foreground">
-                  {PGP_FINGERPRINT}
-                </code>
-                ). Looking for Croatian-language Bitcoin counseling?{" "}
-                <a
-                  href="https://bitcoin-savjetovanje.com/razgovor/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-primary underline underline-offset-4 hover:text-foreground"
-                >
-                  Visit bitcoin-savjetovanje.com ↗
-                </a>
-              </p>
-            </div>
+            <article
+              id="about"
+              aria-labelledby="about-pavao-heading"
+              className="flex scroll-mt-24 flex-col justify-between rounded-[28px] border border-border/80 bg-card/90 p-6 shadow-soft sm:p-8 lg:p-10"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+                  <img
+                    src="/pavao-profile.webp"
+                    alt="Pavao (btcpavao), Bitcoin Standard Advisor and Sovereign Bitcoin Core Educator"
+                    width={96}
+                    height={96}
+                    decoding="async"
+                    className="size-20 shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                  />
+                  <div>
+                    <p className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
+                      About Pavao (btcpavao)
+                    </p>
+                    <h2
+                      id="about-pavao-heading"
+                      className="mt-1.5 font-display text-xl leading-tight font-bold tracking-[-0.035em] sm:text-2xl"
+                    >
+                      {AUTHOR_ROLE_TITLE}
+                    </h2>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
+                  Based in Croatia, I have been in Bitcoin since 2018 and on a
+                  100% debt-free Bitcoin Standard since 2020 (backed by eight
+                  years of zero-based YNAB cash-flow discipline). For six years I
+                  worked closely with Dr. Saifedean Ammous across{" "}
+                  <span className="font-semibold text-foreground">
+                    saifedean.com
+                  </span>{" "}
+                  and{" "}
+                  <span className="font-semibold text-foreground">
+                    TheSaifHouse.com
+                  </span>
+                  , and discussed first-principles Bitcoin Core custody
+                  alongside Dr. Ammous and Ben Westgate on{" "}
+                  <a
+                    href={`${MEDIA_PATH}#ep-341`}
+                    className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    The Bitcoin Standard Podcast — Episode 341
+                  </a>
+                  .
+                </p>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+                  I publish the free{" "}
+                  <a
+                    href={EN_BITCOIN_CORE_CURRICULUM_PATH}
+                    className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    Bitcoin Core Self-Custody Curriculum
+                  </a>
+                  , the{" "}
+                  <a
+                    href={BITCOIN_CORE_WALLET_GUIDE_PATH}
+                    className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    Core 32.1 Wallet Manual
+                  </a>
+                  , and the open-source Debian{" "}
+                  <a
+                    href={DEBIAN_IMAGES_PATH}
+                    className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+                  >
+                    Vault &amp; Node ISO systems
+                  </a>
+                  . Croatian-language advisory?{" "}
+                  <a
+                    href="https://bitcoin-savjetovanje.com/razgovor/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-primary underline underline-offset-4 hover:text-foreground"
+                  >
+                    Visit bitcoin-savjetovanje.com ↗
+                  </a>
+                </p>
+              </div>
+
+              <div className="mt-auto pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/75 bg-background/95 p-3.5">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                      Release Signing OpenPGP Fingerprint
+                    </p>
+                    <code className="mt-1 block break-all font-mono text-xs text-foreground">
+                      {PGP_FINGERPRINT}
+                    </code>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={copyFingerprint}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                    >
+                      {copiedFingerprint ? (
+                        <Check className="size-3.5 text-primary" aria-hidden="true" />
+                      ) : (
+                        <Copy className="size-3.5" aria-hidden="true" />
+                      )}
+                      {copiedFingerprint ? "Copied" : "Copy PGP"}
+                    </button>
+                    <a
+                      href={PGP_PUBLIC_KEY_PATH}
+                      className="inline-flex min-h-10 items-center rounded-full border border-border bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground hover:bg-muted"
+                    >
+                      .asc
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -1387,35 +1601,42 @@ export function WorkWithMePage() {
           id="faq"
           className="scroll-mt-24 border-t border-border/60 bg-card/45"
         >
-          <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-            <div className="max-w-3xl">
-              <p className="text-[11px] font-bold tracking-[0.2em] text-primary uppercase">
-                Frequently Asked Questions
-              </p>
-              <h2 className="mt-3 font-display text-3xl leading-[1.04] font-bold tracking-[-0.045em] sm:text-4xl">
-                Technical &amp; Engagement FAQ
-              </h2>
-            </div>
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:items-start lg:gap-12">
+              <div>
+                <p className="text-[11px] font-bold tracking-[0.2em] text-primary uppercase">
+                  Frequently Asked Questions
+                </p>
+                <h2 className="mt-3 font-display text-3xl leading-[1.04] font-bold tracking-[-0.045em] sm:text-4xl">
+                  Technical &amp; Engagement FAQ
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
+                  Straight answers on Linux skill requirements, generic commodity
+                  hardware, Anchored Value-for-Value settlement, and heir
+                  independence.
+                </p>
+              </div>
 
-            <div className="mt-8 space-y-3">
-              {FAQS.map((item, index) => (
-                <details
-                  key={item.question}
-                  open={index === 0}
-                  className="group rounded-[24px] border border-border/75 bg-card p-5 shadow-[var(--shadow-border)] sm:p-6"
-                >
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-lg leading-snug font-bold tracking-[-0.025em] text-foreground">
-                    <span>{item.question}</span>
-                    <ShieldCheck
-                      className="size-4 shrink-0 text-primary transition-transform group-open:rotate-12"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="mt-3 border-t border-border/60 pt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                    {item.answer}
-                  </p>
-                </details>
-              ))}
+              <div className="space-y-3">
+                {FAQS.map((item, index) => (
+                  <details
+                    key={item.question}
+                    open={index === 0}
+                    className="group rounded-[24px] border border-border/75 bg-card p-5 shadow-[var(--shadow-border)] sm:p-6"
+                  >
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-lg leading-snug font-bold tracking-[-0.025em] text-foreground">
+                      <span>{item.question}</span>
+                      <ShieldCheck
+                        className="size-4 shrink-0 text-primary transition-transform group-open:rotate-12"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <p className="mt-3 border-t border-border/60 pt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+                      {item.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>

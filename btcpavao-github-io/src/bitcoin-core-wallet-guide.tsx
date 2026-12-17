@@ -17,7 +17,6 @@ import {
   type ReactNode,
 } from "react"
 import {
-  ArrowLeft,
   Brain,
   Check,
   CheckCircle2,
@@ -32,13 +31,13 @@ import {
 } from "lucide-react"
 
 import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { TutorialMetadata } from "@/components/tutorial-metadata"
 import { ValueForValueCard } from "@/components/value-for-value"
 import {
   BITCOIN_CORE_WALLET_GUIDE_PATH,
-  EN_BITCOIN_CORE_SERIES_PATH,
   EN_BITCOIN_CORE_CURRICULUM_PATH,
   SUPPORT_PATH,
 } from "@/routes"
@@ -1559,19 +1558,11 @@ export function BitcoinCoreWalletGuidePage() {
       </a>
 
       <SiteHeader />
-      <div className="border-b border-border/60 bg-background/92">
-        <div className="mx-auto flex min-h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-          <HeaderProgress completed={completedCount} total={steps.length} />
-          <a
-            href={EN_BITCOIN_CORE_SERIES_PATH}
-            aria-label="Back to Bitcoin Core guides"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-muted-foreground transition-[color,background-color,transform] duration-200 hover:bg-card hover:text-foreground active:scale-[0.96] sm:px-4"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Bitcoin Core</span>
-          </a>
-        </div>
-      </div>
+      <CoreBreadcrumb
+        currentHref={BITCOIN_CORE_WALLET_GUIDE_PATH}
+        currentLabel="Core 32.1 Wallet Manual"
+        rightSlot={<HeaderProgress completed={completedCount} total={steps.length} />}
+      />
 
       <main id="guide">
         <section className="page-hero-bleed relative isolate overflow-hidden border-b border-border/60">

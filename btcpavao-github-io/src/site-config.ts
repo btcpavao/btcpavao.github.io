@@ -25,7 +25,6 @@ export const PGP_VERIFICATION_GUIDE_PATH = "/pgp.txt"
 /* <!-- CONFIG: Optional public Signal handle or signal.me link (leave empty "" to keep Signal private until booking/PGP email) --> */
 export const SIGNAL_CONTACT_HANDLE = ""
 
-export const NOSTR_PROFILE_URL = "https://primal.net/btcpavao"
 export const PODCAST_EP341_YOUTUBE_URL =
   "https://www.youtube.com/watch?v=sR6u0yeec6w"
 export const PODCAST_EP341_SAIFEDEAN_URL =

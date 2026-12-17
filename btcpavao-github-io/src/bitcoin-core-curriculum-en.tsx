@@ -51,13 +51,13 @@ import {
   type CurriculumCodeBlock,
   type PlayerLesson,
 } from "@/bitcoin-core-curriculum-player-en-data"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
 import { ReadingProgress } from "@/components/reading-progress"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ValueForValueReaderBar } from "@/components/value-for-value"
 import {
   EN_BITCOIN_CORE_CURRICULUM_PATH,
-  EN_BITCOIN_CORE_SERIES_PATH,
 } from "@/routes"
 
 const SITE_URL = "https://btcpavao.com"
@@ -804,58 +804,57 @@ export function BitcoinCoreCurriculumEnPage() {
       <SiteHeader />
       {activeEntry && activeLesson ? <ReadingProgress /> : null}
 
-      <div className="curriculum-header curriculum-header--course">
-        <div>
-          {activeEntry && (
-            <button
-              type="button"
-              className="course-sidebar-toggle"
-              aria-expanded={sidebarOpen}
-              aria-controls="course-desktop-outline"
-              onClick={() => setSidebarOpen((open) => !open)}
-            >
-              {sidebarOpen ? (
-                <PanelLeftClose aria-hidden="true" />
-              ) : (
-                <PanelLeftOpen aria-hidden="true" />
-              )}
-              <span>{sidebarOpen ? "Hide steps" : "Show steps"}</span>
-            </button>
-          )}
-          <button
-            type="button"
-            className="course-header-title"
-            onClick={() => showOverview(false)}
-          >
-            Bitcoin self-custody
-          </button>
-          <div className="curriculum-header__actions">
-            {activeLesson && (
+      <CoreBreadcrumb
+        currentHref={EN_BITCOIN_CORE_CURRICULUM_PATH}
+        currentLabel="Self-Custody Curriculum"
+        activeChildLabel={
+          activeEntry ? `Lesson ${activeEntry.lessonNumber}` : undefined
+        }
+        onCurrentClick={
+          activeEntry
+            ? (event) => {
+                event.preventDefault()
+                showOverview(false)
+              }
+            : undefined
+        }
+        rightSlot={
+          activeEntry ? (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                className="course-search-shortcut"
-                onClick={() => {
-                  showOverview(true)
-                  window.setTimeout(
-                    () => document.getElementById("curriculum-search")?.focus(),
-                    0
-                  )
-                }}
+                className="course-sidebar-toggle"
+                aria-expanded={sidebarOpen}
+                aria-controls="course-desktop-outline"
+                onClick={() => setSidebarOpen((open) => !open)}
               >
-                <Search aria-hidden="true" />
-                <span>Search curriculum</span>
+                {sidebarOpen ? (
+                  <PanelLeftClose aria-hidden="true" />
+                ) : (
+                  <PanelLeftOpen aria-hidden="true" />
+                )}
+                <span>{sidebarOpen ? "Hide steps" : "Show steps"}</span>
               </button>
-            )}
-            <a
-              href={EN_BITCOIN_CORE_SERIES_PATH}
-              className="curriculum-back-link"
-            >
-              <ArrowLeft aria-hidden="true" />
-              <span>All Bitcoin Core articles</span>
-            </a>
-          </div>
-        </div>
-      </div>
+              {activeLesson && (
+                <button
+                  type="button"
+                  className="course-search-shortcut"
+                  onClick={() => {
+                    showOverview(true)
+                    window.setTimeout(
+                      () => document.getElementById("curriculum-search")?.focus(),
+                      0
+                    )
+                  }}
+                >
+                  <Search aria-hidden="true" />
+                  <span>Search curriculum</span>
+                </button>
+              )}
+            </div>
+          ) : undefined
+        }
+      />
 
       <main id="curriculum-content">
         {syncNotice && (

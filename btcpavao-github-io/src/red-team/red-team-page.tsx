@@ -10,12 +10,13 @@ import {
   Sparkles,
 } from "lucide-react"
 
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
 import { FRAGILITY_PRESET_STORAGE_KEY } from "@/components/custody-fragility-check"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
 import { OPENNODE_CHECKOUT_URL } from "@/components/value-for-value"
-import { WORK_WITH_ME_PATH } from "@/routes"
+import { RED_TEAM_PATH, WORK_WITH_ME_PATH } from "@/routes"
 import { evaluateCustodyArchitecture } from "./failure-engine"
 import { PrintDocuments } from "./print-documents"
 import { scanForSensitiveData } from "./privacy-guard"
@@ -224,6 +225,11 @@ export function RedTeamPage() {
         Skip to content
       </a>
       <SiteHeader />
+      <CoreBreadcrumb
+        currentHref={RED_TEAM_PATH}
+        currentLabel="Custody Red-Team Blueprint"
+        className="red-team-no-print"
+      />
 
       <main id="red-team-main" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <section className="red-team-no-print rounded-[2rem] border border-border/75 bg-card/85 p-6 shadow-soft sm:p-10">

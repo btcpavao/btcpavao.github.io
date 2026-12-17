@@ -61,7 +61,7 @@ export function CredibilityStrip({
             <a
               key={item.title}
               href={item.href}
-              className="group flex flex-col rounded-[28px] border border-border/70 bg-card/88 p-6 shadow-soft transition-[background-color,border-color,box-shadow] duration-200 hover:border-border hover:bg-card sm:p-7"
+              className="group flex h-full flex-col rounded-[28px] border border-border/70 bg-card/88 p-6 shadow-soft transition-[background-color,border-color,box-shadow] duration-200 hover:border-border hover:bg-card sm:p-7"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[11px] font-bold tracking-[0.16em] text-primary uppercase">
@@ -74,10 +74,10 @@ export function CredibilityStrip({
               <h3 className="mt-4 font-display text-lg leading-snug font-bold tracking-[-0.025em] text-foreground group-hover:text-primary">
                 {item.title}
               </h3>
-              <p className="mt-2.5 flex-1 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
                 {item.copy}
               </p>
-              <span className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-foreground group-hover:text-primary">
+              <span className="mt-auto inline-flex min-h-10 items-center gap-1.5 pt-5 text-sm font-semibold text-foreground group-hover:text-primary">
                 {item.cta}
                 <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
               </span>

@@ -509,7 +509,7 @@ try {
             "CF-Connecting-IP": "198.51.100.78",
           },
           body: new URLSearchParams({
-            contact: "npub1example9999999999",
+            contact: "@signal_holder.01",
             interest: "cohort",
             notes: "Migrating from hardware wallet",
             source_page: "/work-with-me/",

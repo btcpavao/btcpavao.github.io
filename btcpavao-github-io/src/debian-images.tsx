@@ -14,6 +14,7 @@ import { useEffect } from "react"
 import { captures } from "./curriculum/practice-captures"
 import { ZoomableImage } from "./components/zoomable-image"
 import { ContextualNextSteps } from "@/components/contextual-next-steps"
+import { CoreBreadcrumb } from "@/components/core-breadcrumb"
 import { PgpProvenanceCallout } from "@/components/pgp-provenance-callout"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -245,6 +246,10 @@ export function DebianImagesPage() {
         Skip to content
       </a>
       <SiteHeader />
+      <CoreBreadcrumb
+        currentHref="/bitcoin-core/debian-images/"
+        currentLabel="Vault & Node Debian ISOs"
+      />
       <main id="main-content" className="debian-images-page iso-landing">
         <IsoLandingHero />
         <LegacyVerificationLinks />
