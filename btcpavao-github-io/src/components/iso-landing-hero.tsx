@@ -58,7 +58,7 @@ export function IsoLandingHero() {
           </div>
           <figcaption>
             <span>Desktop screenshots</span>
-            <a href={vaultDesktop.fullSrc} aria-label="Open the Vault v0.9.0 Home screenshot">Vault {vaultBuild.tag} <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={vaultDesktop.fullSrc} aria-label="Open the Vault v0.9.0 Home screenshot">Vault v0.9.0 <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={nodeDesktop.fullSrc} aria-label="Open the Node RC4 Home screenshot">Node RC4 <ArrowUpRight size={14} aria-hidden="true" /></a>
           </figcaption>
         </figure>

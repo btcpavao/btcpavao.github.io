@@ -1,6 +1,6 @@
 const vaultRepo = "https://github.com/btcpavao/bitcoin-core-vault-releases"
-const vaultTag = "v0.9.0"
-const vaultRevision = "58f873fa727054f262b2f99bf742aff251cc5672"
+const vaultTag = "v1.0.0"
+const vaultRevision = "17b54ad60a8b141596bc31ae240de4c065c74a8a"
 const vaultIsoName = `bitcoin-core-vault-${vaultTag}-amd64.iso`
 const vaultAssets = `${vaultRepo}/releases/download/${vaultTag}/`
 
@@ -8,7 +8,7 @@ export const vaultBuild = {
   tag: vaultTag,
   repo: vaultRepo,
   revision: vaultRevision,
-  sha256: "615067c09f573a4476c7039adc90e58f75a46bdf20a028fd3c58f3e300c832fe",
+  sha256: "ecb9a9a75902061b5a689740f152b4dbab2da684eca7ddf6200737aaf1dcf137",
   isoName: vaultIsoName,
   isoUrl: vaultAssets + vaultIsoName,
   releaseUrl: `${vaultRepo}/releases/tag/${vaultTag}`,
