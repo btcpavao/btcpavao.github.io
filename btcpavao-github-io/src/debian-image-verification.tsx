@@ -92,7 +92,7 @@ function CurrentIsoComparison({ product }: { product: Product }) {
         Keep your own candidate in a separate file.</p>
       {product === "Vault"
         ? <p>The <a href={release.instructionsUrl}>Vault build guide</a> lists the Debian 13 prerequisites and the command that produces <code>live-image-amd64.hybrid.iso</code>. Use that output as your candidate.</p>
-        : <p>The <a href={nodeBuild.recipeUrl}>{nodeBuild.tag} recipe archive</a> records how the publisher assembled the image. Some inputs were local to that build. If you have produced your own candidate for this release, use its ISO here.</p>}
+        : <p>The <a href={nodeBuild.recipeUrl}>{nodeBuild.tag} release notes</a> and <a href={nodeBuild.buildInfoUrl}>BUILD-INFO.json</a> record how the publisher built the image cleanly from Debian 13. If you have produced your own candidate for this release, use its ISO here.</p>}
       <p>In Bash on Debian, run the block below. At the prompt, type the full path to your candidate, without quotation marks.</p>
       <Commands title={`Compare with ${product} ${release.tag}`} lines={[
         "(",
@@ -237,13 +237,14 @@ export function DebianImageVerification() {
       <BuildLinks product="Vault" />
       <h3 className="learning-heading"><Network className="section-pictogram" aria-hidden="true" /><span>What Node adds to the online computer</span></h3>
       <p>
-        Node adds a desktop, network and storage settings, blockchain backup and restore, and its
-        watch-only wallet workflow. {nodeBuild.tag} uses one RAM-only Private Workspace for temporary files, including PSBTs.
+        Node adds a desktop with selectable Light and Dark themes, default LUKS2 disk encryption,
+        network and storage settings, unified backup and restore, and its watch-only wallet workflow.
+        {" "}{nodeBuild.tag} uses one RAM-only Private Workspace for temporary files, including PSBTs.
         Its source archive records revision <code>{nodeBuild.revision}</code>. The
-        {" "}<a href={nodeBuild.proofUrl}>source provenance</a> describes how the accepted ISO was assembled,
-        including the build inputs and changes present during that build. Review the
-        {" "}<a href={nodeBuild.sourceUrl}>matching source archive</a> and
-        {" "}<a href={nodeBuild.recipeUrl}>recorded recipe</a> together.
+        {" "}<a href={nodeBuild.proofUrl}>source provenance</a> and
+        {" "}<a href={nodeBuild.buildInfoUrl}>BUILD-INFO.json</a> describe how the ISO was built cleanly from Debian 13.
+        Review the <a href={nodeBuild.sourceUrl}>matching source archive</a> and
+        {" "}<a href={nodeBuild.instructionsUrl}>release notes</a> together.
         Some vendor firmware is available only in compiled form; see the release’s build records.
       </p>
       <BuildLinks product="Node" />

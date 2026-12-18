@@ -52,7 +52,7 @@ export const nodeRc4Build = {
   sha256: "b25093180bb9b8f57adf2163634be3473fbc0f5163e9fcb05008651f2e0f6da7",
 } as const
 
-const nodeTag = "v0.1.0-rc.5"
+const nodeTag = "v1.0.0"
 const nodeReleaseRevision = nodeTag
 const nodeAssets = `${repo}/releases/download/${nodeTag}/`
 const nodeIsoName = `bitcoin-core-node-${nodeTag}-core32.1-amd64.iso`
@@ -60,21 +60,21 @@ const nodeIsoName = `bitcoin-core-node-${nodeTag}-core32.1-amd64.iso`
 export const nodeBuild = {
   tag: nodeTag,
   repo,
-  revision: "f6d66307bbe46a95886168f6e1c636d3fcbb1d97",
+  revision: "af298f99be2b2a63178dab05a23d678e0920104b",
   releaseRevision: nodeReleaseRevision,
   isoName: nodeIsoName,
-  bytes: 1800142848,
-  downloadSize: "1.80 GB",
-  sha256: "57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58",
+  bytes: 1810169856,
+  downloadSize: "1.81 GB",
+  sha256: "b5e28200f0f14baa0f46e1f5aa1b2517d069f6f22fedb04cba496089eca946b1",
   signatureStatus: "pending" as "pending" | "signed",
   isoUrl: nodeAssets + nodeIsoName,
   manifestUrl: nodeAssets + "SHA256SUMS",
   signatureUrl: nodeAssets + "SHA256SUMS.asc",
   releaseUrl: `${repo}/releases/tag/${nodeTag}`,
   sourceUrl: nodeAssets + `bitcoin-core-node-${nodeTag}-source.tar.gz`,
-  sourceSha256: "18e6226a76a4d52f5a0b0c5468023fbfced6c300479fbb7aadeff0a6a08bc721",
+  sourceSha256: "0c1dfcef2681965380699a74ab10eaf58c85459dd50d4710df69c55dd5e582cc",
   sourceCommitUrl: nodeAssets + "SOURCE-COMMIT.txt",
-  recipeUrl: nodeAssets + `bitcoin-core-node-${nodeTag}-recipe-and-validation.tar.gz`,
+  recipeUrl: `${repo}/blob/${nodeReleaseRevision}/docs/RELEASE-${nodeTag}.md`,
   instructionsUrl: `${repo}/blob/${nodeReleaseRevision}/docs/RELEASE-${nodeTag}.md`,
   proofUrl: nodeAssets + "SOURCE-PROVENANCE.json",
   buildInfoUrl: nodeAssets + "BUILD-INFO.json",

@@ -40,7 +40,7 @@ export function IsoLandingHero() {
                 <a className="iso-hero-path__guide" href="#node-setup">
                   Set up the online Node <ArrowRight size={16} aria-hidden="true" />
                 </a>
-                <p>Test release · Install to disk erases the selected disk. Advanced partitioning can use a prepared partition.</p>
+                <p>{nodeBuild.tag} · LUKS2 disk encryption by default. Install to disk or use a prepared partition.</p>
               </div>
               <a className="iso-hero-path__download" href={nodeBuild.isoUrl} aria-label="Download Node ISO">
                 <ArrowDownToLine size={15} aria-hidden="true" /> Node ISO

@@ -14,30 +14,26 @@ python3 check_release.py vault v0.9.0 --iso "$HOME/Downloads/bitcoin-core-vault-
 
 The version-specific Vault rebuild and 162-file `--inspect` walkthrough below is retained for **the archived v0.8.0 ISO**. The existing `inspect_payload.py` mapping stops at v0.8.0 and must not be presented as a full v0.9.0 source-to-ISO check. Use the new release's source and published validation records when reviewing v0.9.0. The Node RC3 commands and evidence below likewise describe the archived RC3 ISO.
 
-## Current Node release: v0.1.0-rc.5
+## Current Node release: v1.0.0
 
-The current Node test release is [v0.1.0-rc.5](https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v0.1.0-rc.5):
+The current Node release is [v1.0.0](https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v1.0.0):
 
-- Filename: `bitcoin-core-node-v0.1.0-rc.5-core32.1-amd64.iso`
-- Size: 1,800,142,848 bytes (1.80 GB).
-- SHA-256: `57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58`.
-- PGP publication status: **pending**. The [checksum list](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SHA256SUMS) lets you compare the published files with your downloads. A matching checksum alone does not authenticate the publisher. Signature links and verification instructions will be enabled after Pavao signs and publishes the files.
-- Matching tracked-source archive: [bitcoin-core-node-v0.1.0-rc.5-source.tar.gz](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/bitcoin-core-node-v0.1.0-rc.5-source.tar.gz), with prefix `bitcoin-core-node-v0.1.0-rc.5-source/`, archival commit `f6d66307bbe46a95886168f6e1c636d3fcbb1d97` and archive SHA-256 `18e6226a76a4d52f5a0b0c5468023fbfced6c300479fbb7aadeff0a6a08bc721`. Read [SOURCE-COMMIT.txt](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SOURCE-COMMIT.txt) and the source provenance for its archival identity.
-- [SOURCE-PROVENANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/SOURCE-PROVENANCE.json), [BUILD-INFO.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/BUILD-INFO.json), [ACCEPTANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/ACCEPTANCE.json) and [TEST-SCOPE-LIMITS.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/TEST-SCOPE-LIMITS.json) record the derivation and verification scope. The [recipe and validation archive](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v0.1.0-rc.5/bitcoin-core-node-v0.1.0-rc.5-recipe-and-validation.tar.gz) supplies the corresponding records and build inputs.
+- Filename: `bitcoin-core-node-v1.0.0-core32.1-amd64.iso`
+- Size: 1,810,169,856 bytes (1.81 GB).
+- SHA-256: `b5e28200f0f14baa0f46e1f5aa1b2517d069f6f22fedb04cba496089eca946b1`.
+- PGP publication status: **pending**. The [checksum list](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SHA256SUMS) lets you compare the published files with your downloads. A matching checksum alone does not authenticate the publisher. Signature links and verification instructions will be enabled after Pavao signs and publishes the files.
+- Matching tracked-source archive: [bitcoin-core-node-v1.0.0-source.tar.gz](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/bitcoin-core-node-v1.0.0-source.tar.gz), with prefix `bitcoin-core-node-v1.0.0/`, commit `af298f99be2b2a63178dab05a23d678e0920104b` and archive SHA-256 `0c1dfcef2681965380699a74ab10eaf58c85459dd50d4710df69c55dd5e582cc`. Read [SOURCE-COMMIT.txt](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SOURCE-COMMIT.txt) and [SOURCE-PROVENANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SOURCE-PROVENANCE.json).
+- [BUILD-INFO.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/BUILD-INFO.json), [ACCEPTANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/ACCEPTANCE.json) and [TEST-SCOPE-LIMITS.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/TEST-SCOPE-LIMITS.json) record the clean Debian 13 (Trixie) debootstrap and `dpkg-buildpackage` Calamares `3.3.14-1+corenode8luks2` build (Build 11) and verification scope.
 
-RC5 publishes the exact bytes of the approved local `v0.1.0-rc.4-focusfix-test.1` ISO under the new release filename. The embedded build identity remains `20261129T163418Z-focusfix-test1`; the image was not rebuilt or relabelled internally for publication. Read the provenance for its actual build base, changes and source archival history. A fresh byte-identical independent rebuild of this ISO has not been demonstrated. RC3's two matching GitHub builds and its 247-file source mapping apply to that older release.
+`v1.0.0` enables **LUKS2 full-disk encryption by default** (`argon2id`, `aes-xts-plain64` 512-bit) with single Plymouth unlock, Settings **Disk Encryption** passphrase management, and a redesigned unencrypted Disk Encryption risk screen when opting out. It also introduces unified **Dark and Light themes** across the desktop and installer, a **card-first Node Guide UX**, unified Node backup/restore workflows, security guardrails, and an MIT License with scope-of-grant preamble for original Node-specific code.
 
-This release fixes keyboard focus after editing a partition in **Advanced partitioning**. The edited partition remains selected, and the tested Space-key sequence no longer opens the whole-disk erase prompt. **Install to disk** still erases the selected physical disk. Advanced partitioning can install into a prepared Node partition while retaining the other partitions; it does not resize or move them.
+The host unit test suite (755 tests) passed on final commit `af298f99be2b2a63178dab05a23d678e0920104b`, and Build 11 ISO ownership, boot-path and hardware-package checks passed. Five full QEMU/KVM installation and runtime scenarios passed on Build 7 (`f137a92`) and were not re-run on Build 11. Physical T2 Macs, real APFS/macOS preservation, partition resize/move, Secure Boot and an independent byte-identical rebuild are outside the demonstrated test scope.
 
-A complete installation in a generic UEFI virtual machine on the ThinkCentre formatted only the selected Node root, preserved a separate ext4 data partition byte for byte, retained the existing EFI file and filesystem identity, and booted the installed system without the ISO. This does not establish physical T2 Mac compatibility or preservation of a real APFS/macOS installation. See the published acceptance and test limits before extending those results to other hardware.
-
-The Node uses one RAM-only **Private Workspace**, including PSBT files. Blockchain data, Core-managed wallets and saved Node settings remain persistent. Use **Settings → Network Connections** for Wi-Fi and **Settings → Backup and Restore** for supported backups.
-
-Follow the [current Node download check and signature status](https://btcpavao.com/en/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. While the signature is pending, this Debian command checks that the downloaded RC5 ISO matches the hash published here:
+Follow the [current Node download check and signature status](https://btcpavao.com/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. While the signature is pending, this Debian command checks that the downloaded v1.0.0 ISO matches the hash published here:
 
 ```bash
 cd "$HOME/Downloads" &&
-  echo '57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58  bitcoin-core-node-v0.1.0-rc.5-core32.1-amd64.iso' | sha256sum --check -
+  echo 'b5e28200f0f14baa0f46e1f5aa1b2517d069f6f22fedb04cba496089eca946b1  bitcoin-core-node-v1.0.0-core32.1-amd64.iso' | sha256sum --check -
 ```
 
 ## Historical signed-release and rebuild walkthrough

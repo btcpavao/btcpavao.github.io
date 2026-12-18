@@ -165,7 +165,7 @@ function ReleaseDownloads() {
         <article id="node-release" className="iso-release-row" aria-labelledby="node-download-heading">
           <div>
             <h3 id="node-download-heading">Bitcoin Core Node</h3>
-            <p>Test release candidate · <code>{nodeBuild.tag}</code> · Debian 13 · {nodeBuild.signatureStatus === "signed" ? "PGP signed" : "PGP signature pending"}</p>
+            <p>{nodeBuild.signatureStatus === "signed" ? "Signed release" : "Release"} · <code>{nodeBuild.tag}</code> · Debian 13 · {nodeBuild.signatureStatus === "signed" ? "PGP signed" : "PGP signature pending"}</p>
           </div>
           <a className="iso-file" href={nodeBuild.isoUrl}><ArrowDownToLine aria-hidden="true" /> Download Node ISO <small>{nodeBuild.downloadSize}</small></a>
           <a className="iso-check" href="#verify-node-download">Verify Node <ArrowRight aria-hidden="true" /></a>
@@ -431,22 +431,22 @@ export function DebianImagesPage() {
               constructing PSBTs and broadcasting signed transactions.
             </p>
             <p>
-              The release candidate provides a dedicated installed Node without
-              a general-purpose browser or email client. Its networking serves
-              Bitcoin validation and deliberate software maintenance. Private
-              signing keys belong on a separate offline signer.
+              Node {nodeBuild.tag} provides a dedicated installed Bitcoin Core system without
+              a general-purpose browser or email client. Full-disk LUKS2 encryption is enabled
+              by default in the installer, with unified Dark and Light themes across the
+              desktop and installer, a redesigned Disk Encryption risk screen when opting out,
+              and a card-first Node Guide. Private signing keys belong on a separate offline signer.
             </p>
             <p>
               Blockchain data, watch-only wallets and Node configuration persist
               after reboot. Private Workspace is the RAM-only workspace for
               temporary files, including PSBTs. Backup and Restore can export a blockchain copy, public
-              wallets and selected portable configuration to removable media.
+              wallets, portable configuration, and unified Node bundles to removable media.
             </p>
             <p>
-              This Node build includes the updated practical guide for the
+              This Node build includes the updated card-first Node Guide for the
               watch-only wallet, PSBT signing and recovery workflow. Backups
-              in all four Backup and Restore categories finish after writing
-              and flushing, without a separate USB read-back pass. Restore
+              finish after writing and flushing, without a separate USB read-back pass. Restore
               checks remain enabled; periodically test a saved backup yourself.
             </p>
             <ProductScreenshots product="node" />
@@ -454,7 +454,7 @@ export function DebianImagesPage() {
               ids={["debian", "core", "keepassxc", "gnupg", "thunar", "mousepad"]}
               label="Online node software — official projects"
             />
-            <p className="debian-detail">This test release targets compatible 64-bit Intel and AMD computers. Apple Silicon is unsupported. See the release notes for Secure Boot, T2 Macs and Wi-Fi compatibility.</p>
+            <p className="debian-detail">This release targets compatible 64-bit Intel and AMD computers. Apple Silicon is unsupported. See the release notes for Secure Boot, T2 Macs and Wi-Fi compatibility.</p>
             <a href={lesson("online-node-and-offline-signer")}>
               Understand the two-machine architecture →
             </a>

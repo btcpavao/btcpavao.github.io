@@ -14,14 +14,14 @@ function NodeInstallation() {
   const target = captures["node-disk"]
   return (
     <details className="signed-download-check">
-      <summary>Install the Node test image on a spare disk</summary>
+      <summary>Install Bitcoin Core Node on a spare disk</summary>
       <div className="signed-download-check__body" id="install-node">
         <p><strong>Install to disk erases the selected physical disk.</strong> Advanced partitioning can install into a prepared partition while keeping the others. The partition selected for Node is formatted, and an existing EFI partition is reused without formatting. Review lists the planned changes before they are written.</p>
         <p>Use a spare 64-bit Intel or AMD computer for testing. Back up existing data and disconnect backup drives before installation. The installer does not resize or move existing partitions.</p>
         <ol>
           <li><p>On Debian, use GNOME Disks to write <code>{nodeBuild.isoName}</code> to a USB stick you can erase. Check the USB model and capacity before confirming. Wait for writing to finish, then safely eject it.</p><EtcherUsbSteps /></li>
-          <li>Start the spare computer from that USB. Choose your keyboard and match the destination disk’s model and capacity. Choose <strong>Install to disk</strong> for a whole-disk installation, or <strong>Advanced partitioning</strong> to select the prepared Node partition. Check the disk, formatted partition and preserved partitions in Review before confirming.</li>
-          <li>When installation finishes, remove the USB and restart. At the Node desktop, connect an Ethernet cable or open <strong>Settings → Network Connections</strong> to join Wi-Fi. Open <strong>Node Guide</strong> for the watch-only wallet and synchronization steps.</li>
+          <li>Start the spare computer from that USB. Choose your keyboard and match the destination disk’s model and capacity. Choose <strong>Install to disk</strong> for a whole-disk installation, or <strong>Advanced partitioning</strong> to select the prepared Node partition. Full-disk LUKS2 encryption is enabled by default (opting out displays an explicit risk warning). Check the disk, encryption, formatted partition and preserved partitions in Review before confirming.</li>
+          <li>When installation finishes, remove the USB and restart. At the Node desktop, connect an Ethernet cable or open <strong>Settings → Network Connections</strong> to join Wi-Fi; Settings also provides Light and Dark themes and Disk Encryption passphrase management. Open <strong>Node Guide</strong> for the watch-only wallet and synchronization steps.</li>
         </ol>
         <figure className="verification-shot">
           <ZoomableImage src={target.src} fullSrc={target.fullSrc} alt={target.alt} width={target.width} height={target.height} loading="lazy" decoding="async" />
@@ -39,7 +39,7 @@ function PendingNodeDownloadCheck() {
       <details className="signed-download-check">
         <summary>Check the Node ISO · PGP signature pending</summary>
         <div className="signed-download-check__body" id="verify-node-download">
-          <p><strong>Pavao’s PGP signature for {nodeBuild.tag} is pending.</strong> The ISO and checksum list are available for testing. A matching SHA-256 confirms that your copy matches the file identified here; it does not authenticate the publisher.</p>
+          <p><strong>Pavao’s PGP signature for {nodeBuild.tag} is pending.</strong> The ISO and checksum list are published. A matching SHA-256 confirms that your copy matches the file identified here; it does not authenticate the publisher.</p>
           <p>Expected SHA-256 for <code>{nodeBuild.isoName}</code>:</p>
           <code className="break-all">{nodeBuild.sha256}</code>
           <details className="signed-download-check">

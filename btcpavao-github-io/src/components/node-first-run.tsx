@@ -10,7 +10,7 @@ export function NodeFirstRun() {
   const backup = captures["node-backup"]
   return (
     <section id="node-setup" className="vault-first-run" aria-labelledby="node-setup-heading">
-      <h3 id="node-setup-heading" className="text-xl font-semibold">What you need for the Node test release</h3>
+      <h3 id="node-setup-heading" className="text-xl font-semibold">What you need for Bitcoin Core Node</h3>
       <ul className="my-3 max-w-prose list-disc space-y-1 pl-5 leading-7">
         <li>A spare <strong>64-bit Intel or AMD computer</strong> with Ethernet or compatible Wi-Fi.</li>
         <li>A <strong>USB stick you can erase</strong> to prepare the installer on a Windows, macOS or Debian computer.</li>
