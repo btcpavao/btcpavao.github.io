@@ -21,7 +21,7 @@ The current Node release is [v1.0.0](https://github.com/btcpavao/bitcoin-core-no
 - Filename: `bitcoin-core-node-v1.0.0-core32.1-amd64.iso`
 - Size: 1,810,169,856 bytes (1.81 GB).
 - SHA-256: `b5e28200f0f14baa0f46e1f5aa1b2517d069f6f22fedb04cba496089eca946b1`.
-- PGP publication status: **pending**. The [checksum list](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SHA256SUMS) lets you compare the published files with your downloads. A matching checksum alone does not authenticate the publisher. Signature links and verification instructions will be enabled after Pavao signs and publishes the files.
+- PGP publication status: **signed and verified**. Confirm the publisher fingerprint (`787A 2AAF B0D1 19CA 0522 B2A5 B9C9 9AF8 5788 96D0`) independently, then verify [SHA256SUMS](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SHA256SUMS) with [SHA256SUMS.asc](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SHA256SUMS.asc) and [btcpavao-pgp.asc](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/btcpavao-pgp.asc) (or verify the ISO directly with [bitcoin-core-node-v1.0.0-core32.1-amd64.iso.asc](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/bitcoin-core-node-v1.0.0-core32.1-amd64.iso.asc)).
 - Matching tracked-source archive: [bitcoin-core-node-v1.0.0-source.tar.gz](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/bitcoin-core-node-v1.0.0-source.tar.gz), with prefix `bitcoin-core-node-v1.0.0/`, commit `af298f99be2b2a63178dab05a23d678e0920104b` and archive SHA-256 `0c1dfcef2681965380699a74ab10eaf58c85459dd50d4710df69c55dd5e582cc`. Read [SOURCE-COMMIT.txt](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SOURCE-COMMIT.txt) and [SOURCE-PROVENANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/SOURCE-PROVENANCE.json).
 - [BUILD-INFO.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/BUILD-INFO.json), [ACCEPTANCE.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/ACCEPTANCE.json) and [TEST-SCOPE-LIMITS.json](https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.0/TEST-SCOPE-LIMITS.json) record the clean Debian 13 (Trixie) debootstrap and `dpkg-buildpackage` Calamares `3.3.14-1+corenode8luks2` build (Build 11) and verification scope.
 
@@ -29,11 +29,14 @@ The current Node release is [v1.0.0](https://github.com/btcpavao/bitcoin-core-no
 
 The host unit test suite (755 tests) passed on final commit `af298f99be2b2a63178dab05a23d678e0920104b`, and Build 11 ISO ownership, boot-path and hardware-package checks passed. Five full QEMU/KVM installation and runtime scenarios passed on Build 7 (`f137a92`) and were not re-run on Build 11. Physical T2 Macs, real APFS/macOS preservation, partition resize/move, Secure Boot and an independent byte-identical rebuild are outside the demonstrated test scope.
 
-Follow the [current Node download check and signature status](https://btcpavao.com/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. While the signature is pending, this Debian command checks that the downloaded v1.0.0 ISO matches the hash published here:
+Follow the [current Node download check](https://btcpavao.com/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. On Debian 13, after confirming the publisher fingerprint independently, verify the signed manifest and downloaded ISO:
 
 ```bash
 cd "$HOME/Downloads" &&
-  echo 'b5e28200f0f14baa0f46e1f5aa1b2517d069f6f22fedb04cba496089eca946b1  bitcoin-core-node-v1.0.0-core32.1-amd64.iso' | sha256sum --check -
+  gpg --import btcpavao-pgp.asc &&
+  gpg --fingerprint 787A2AAFB0D119CA0522B2A5B9C99AF8578896D0 &&
+  gpg --verify SHA256SUMS.asc SHA256SUMS &&
+  sha256sum --check --ignore-missing SHA256SUMS
 ```
 
 ## Historical signed-release and rebuild walkthrough

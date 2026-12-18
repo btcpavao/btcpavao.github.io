@@ -66,7 +66,7 @@ export const nodeBuild = {
   bytes: 1810169856,
   downloadSize: "1.81 GB",
   sha256: "b5e28200f0f14baa0f46e1f5aa1b2517d069f6f22fedb04cba496089eca946b1",
-  signatureStatus: "pending" as "pending" | "signed",
+  signatureStatus: "signed" as "pending" | "signed",
   isoUrl: nodeAssets + nodeIsoName,
   manifestUrl: nodeAssets + "SHA256SUMS",
   signatureUrl: nodeAssets + "SHA256SUMS.asc",
