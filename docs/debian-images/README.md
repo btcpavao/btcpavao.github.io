@@ -29,7 +29,12 @@ The current Node release is [v1.0.0](https://github.com/btcpavao/bitcoin-core-no
 
 The host unit test suite (755 tests) passed on final commit `af298f99be2b2a63178dab05a23d678e0920104b`, and Build 11 ISO ownership, boot-path and hardware-package checks passed. Five full QEMU/KVM installation and runtime scenarios passed on Build 7 (`f137a92`) and were not re-run on Build 11. Physical T2 Macs, real APFS/macOS preservation, partition resize/move, Secure Boot and an independent byte-identical rebuild are outside the demonstrated test scope.
 
-Follow the [current Node download check](https://btcpavao.com/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. On Debian 13, after confirming the publisher fingerprint independently, verify the signed manifest and downloaded ISO:
+Follow the [current Node download check](https://btcpavao.com/bitcoin-core/debian-images/#verify-node-download) for Debian, macOS or Windows. After confirming the publisher fingerprint independently, you can verify the signed Node `v1.0.0` release directly with `check_release.py` or manually with GnuPG and `sha256sum`:
+
+```bash
+python3 check_release.py node v1.0.0
+python3 check_release.py node v1.0.0 --iso "$HOME/Downloads/bitcoin-core-node-v1.0.0-core32.1-amd64.iso"
+```
 
 ```bash
 cd "$HOME/Downloads" &&

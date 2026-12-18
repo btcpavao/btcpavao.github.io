@@ -118,13 +118,15 @@ const productScreenshots = {
   },
   node: {
     name: "Bitcoin Core Node",
-    version: "v0.1.0-rc.4",
+    version: nodeBuild.tag,
     images: [
-      { shot: captures["node-home"], title: "Your online workspace", description: "A dedicated home for Bitcoin Core, Private Workspace and the tools around them." },
-      { shot: captures["node-settings"], title: "Settings in one place", description: "Open Network Connections, Backup and Restore, and the available device settings." },
-      { shot: captures["node-guide"], title: "A guide beside your node", description: "Read the built-in guide while setting up the watch-only wallet and transfer workflow." },
+      { shot: captures["node-home"], title: "Your online workspace", description: "A dedicated home for Bitcoin Core, Wallets, Private Workspace and the tools around them." },
+      { shot: captures["node-home-light"], title: "Dark and Light appearance", description: "Switch between the default Dark desktop and the Warm Stone Light theme in Settings → Display Settings." },
+      { shot: captures["node-guide"], title: "Card-first Node Guide", description: "Search numbered chapters, physical security boundaries and step-by-step Node + Vault workflows." },
+      { shot: captures["node-settings"], title: "Settings in one place", description: "Open Display Settings, unified Backup and Restore, Network Connections, Tor/WireGuard privacy and Disk Encryption." },
+      { shot: captures["node-disk-encryption"], title: "LUKS2 disk encryption", description: "Full-disk encryption is enabled by default at installation, with live status and unlock-password rotation in Settings." },
     ],
-    note: "Node RC4 interface shown in a disposable offline test VM. The synchronization examples report that VM’s observed state.",
+    note: `Captured from the published Node ${nodeBuild.tag} image in a disposable offline test VM. Synchronization screens report that VM’s observed offline state.`,
   },
 }
 
@@ -432,22 +434,26 @@ export function DebianImagesPage() {
             </p>
             <p>
               Node {nodeBuild.tag} provides a dedicated installed Bitcoin Core system without
-              a general-purpose browser or email client. Full-disk LUKS2 encryption is enabled
-              by default in the installer, with unified Dark and Light themes across the
-              desktop and installer, a redesigned Disk Encryption risk screen when opting out,
-              and a card-first Node Guide. Private signing keys belong on a separate offline signer.
+              a general-purpose browser or email client. Full-disk LUKS2 encryption (Argon2id) is enabled
+              by default at installation with a single boot unlock password and unlock-password rotation
+              in <strong>Settings → Disk Encryption</strong>; opting out shows an explicit physical-access
+              risk warning. Both the desktop and installer share selectable Dark and Warm Stone Light themes,
+              and Home displays a prominent warning banner if a private-key wallet is ever loaded on Node.
+              Private signing keys belong on a separate offline signer.
             </p>
             <p>
               Blockchain data, watch-only wallets and Node configuration persist
               after reboot. Private Workspace is the RAM-only workspace for
-              temporary files, including PSBTs. Backup and Restore can export a blockchain copy, public
-              wallets, portable configuration, and unified Node bundles to removable media.
+              temporary files, including PSBTs. Unified <strong>Backup and Restore</strong> can save
+              either a single encrypted <strong>Node setup only</strong> file (<code>.gpg</code> with
+              network, Core settings and watch-only wallets) or a <strong>Full Node</strong> folder
+              also containing downloaded blocks and chainstate.
             </p>
             <p>
-              This Node build includes the updated card-first Node Guide for the
-              watch-only wallet, PSBT signing and recovery workflow. Backups
-              finish after writing and flushing, without a separate USB read-back pass. Restore
-              checks remain enabled; periodically test a saved backup yourself.
+              This Node release includes the searchable card-first <strong>Node Guide</strong> for the
+              watch-only wallet, PSBT signing and recovery workflow. Backup exports
+              finish after writing and flushing without a separate USB read-back pass; Restore
+              previews and authenticates backup integrity before applying changes.
             </p>
             <ProductScreenshots product="node" />
             <SoftwareRow

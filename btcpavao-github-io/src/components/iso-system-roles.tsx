@@ -1,6 +1,7 @@
 import { ArrowUpRight, LockKeyhole, Network } from "lucide-react"
 import { ZoomableImage } from "./zoomable-image"
 import { captures } from "../curriculum/practice-captures"
+import { nodeBuild, vaultBuild } from "../iso-releases"
 import "./iso-system-roles.css"
 
 export function IsoSystemRoles() {
@@ -28,7 +29,7 @@ export function IsoSystemRoles() {
           <figure>
             <ZoomableImage src={vaultHome.src} fullSrc={vaultHome.fullSrc} alt={vaultHome.alt}
               width={vaultHome.width} height={vaultHome.height} loading="lazy" decoding="async" />
-            <figcaption>Vault Home in v0.9.0. Open Bitcoin Core to sign or Wallet Backup to save an encrypted copy.</figcaption>
+            <figcaption>Vault Home in {vaultBuild.tag}. Open Bitcoin Core to sign or Wallet Backup to save an encrypted copy.</figcaption>
           </figure>
           <dl>
             <div>
@@ -58,20 +59,16 @@ export function IsoSystemRoles() {
           <figure>
             <ZoomableImage src={nodeHome.src} fullSrc={nodeHome.fullSrc} alt={nodeHome.alt}
               width={nodeHome.width} height={nodeHome.height} loading="lazy" decoding="async" />
-            <figcaption>Node Home in RC4. Open Bitcoin Core to work with the watch-only wallet and broadcast signed payments.</figcaption>
+            <figcaption>Node Home in {nodeBuild.tag}. Open Bitcoin Core to work with the watch-only wallet and broadcast signed payments.</figcaption>
           </figure>
           <dl>
             <div>
               <dt>Move a node to another computer</dt>
-              <dd>Export the blocks and chainstate from your own synced Node. Restore that copy
-                on the new Node and it downloads what arrived since the backup. A pruned backup
-                contains the blocks you retained. You can also move watch-only wallets,
-                Core preferences and portable Node settings.</dd>
+              <dd>In Settings → Backup and Restore, save a single encrypted setup file (Wi-Fi, WireGuard/Tor, Core settings and watch-only wallets) or a Full Node bundle that also includes your downloaded blocks and chainstate for faster recovery.</dd>
             </div>
             <div>
-              <dt>Keep transfer files temporary</dt>
-              <dd>Private Workspace holds temporary files, including PSBTs, in RAM. Files saved there
-                disappear at shutdown. The blockchain, watch-only wallet and settings remain on disk.</dd>
+              <dt>Protect stored history and temporary files</dt>
+              <dd>Full-disk LUKS2 encryption protects persistent blockchain data, watch-only history and network secrets at rest. Private Workspace holds temporary files, including PSBTs, in RAM so they disappear at shutdown.</dd>
             </div>
           </dl>
           <a className="iso-role-action" href="#node-setup">Set up the online Node <ArrowUpRight aria-hidden="true" /></a>

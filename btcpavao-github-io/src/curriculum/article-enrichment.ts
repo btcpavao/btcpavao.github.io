@@ -66,7 +66,7 @@ export const articleEnrichment: Record<string, Addition> = {
   },
   "1.5": {
     image:
-      "Bitcoin Core Vault v0.9.0 handles offline wallet work and GPG backups. Node v0.1.0-rc.4 runs the online node. Each release publishes its build records and the scope of its verification. The downloads guide shows each current release’s signature status and the available checks for its ISO and checksum list.",
+      "Bitcoin Core Vault v0.9.0 handles offline wallet work and GPG backups. Node v1.0.0 runs the online node with default LUKS2 disk encryption, selectable Light and Dark themes, a card-first guide and unified backup/restore. Each release publishes its build records and the scope of its verification. The downloads guide shows each current release’s signature status and the available checks for its ISO and checksum list.",
     reading: ["simpler"],
   },
   "software-continuity": {
@@ -83,7 +83,7 @@ export const articleEnrichment: Record<string, Addition> = {
   },
   "debian-setup": {
     image:
-      "The Debian 13 images give you an offline Vault with a private RAM session and a dedicated online Node that retains its blockchain and watch-only wallet. The download page links each ISO to its checksum list, signature status and build records for that release. You can also install stock Debian and Bitcoin Core directly using the steps below.",
+      "The Debian 13 images give you an offline Vault with a private RAM session and a dedicated online Node with default LUKS2 full-disk encryption that retains its blockchain and watch-only wallet. The download page links each ISO to its checksum list, signature status and build records for that release. You can also install stock Debian and Bitcoin Core directly using the steps below.",
   },
   "generate-passphrase": {
     image:

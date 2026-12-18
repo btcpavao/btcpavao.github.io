@@ -209,13 +209,13 @@ const captureData = {
     "caption": "Run these three commands on Vault before creating the signing wallet. It can sign a Signet payment with networking disabled."
   },
   "node-revision": {
-    "src": "/software/screenshots/verification/current-20261126/node-rc4-source-detail.webp",
-    "fullSrc": "/software/screenshots/verification/current-20261126/node-rc4-source.webp",
-    "width": 791,
-    "height": 171,
-    "context": "Node v0.1.0-rc.4 · signed release records in a Debian terminal",
-    "alt": "The terminal verifies the signature on the RC4 checksum list, reports SOURCE-COMMIT.txt: OK, and prints source revision 8eae47cb3c2c67c7365dcfcc25af44cd5048baf3.",
-    "caption": "After checking the signature and the checksum of SOURCE-COMMIT.txt, read the full revision recorded in that file. It identifies the source used for RC4."
+    "src": "/software/screenshots/verification/current-20261218/node-v1-source-detail.webp",
+    "fullSrc": "/software/screenshots/verification/current-20261218/node-v1-source.webp",
+    "width": 1200,
+    "height": 310,
+    "context": "Node v1.0.0 · signed release records in a Debian terminal",
+    "alt": "The terminal verifies the signature on the Node v1.0.0 checksum list, reports SOURCE-COMMIT.txt: OK, and prints source revision af298f99be2b2a63178dab05a23d678e0920104b.",
+    "caption": "After checking the signature and the checksum of SOURCE-COMMIT.txt, read the full revision recorded in that file. It identifies the source used for Node v1.0.0."
   },
   "vault-malware-warning": {
     "src": "/software/screenshots/vault/v0.9.0/encryption-malware-warning-detail.webp",
@@ -344,31 +344,40 @@ const captureData = {
     "caption": "Choose Start Bitcoin Core Vault (Live RAM). This is the BIOS menu from the published v0.9.0 image."
   },
   "node-home": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/home.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/home.webp",
+    "src": "/software/screenshots/node/v1.0.0/home.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/home.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected",
-    "alt": "Node Home shows Bitcoin Core, Wallets, Private Workspace, Encrypt Files, Decrypt Files and utility tools.",
+    "context": "Node v1.0.0 · demonstration VM · network disconnected",
+    "alt": "Node v1.0.0 Home shows Bitcoin Core, Wallets, Private Workspace, Encrypt Files, Decrypt Files, KeePassXC, Files, Editor, Terminal and Node Guide in the default Dark theme.",
     "caption": "Open Bitcoin Core from Home. Private Workspace holds temporary files in RAM."
   },
-  "node-settings": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/settings.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/settings.webp",
+  "node-home-light": {
+    "src": "/software/screenshots/node/v1.0.0/home-light.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/home-light.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected",
-    "alt": "Node Settings shows Backup and Restore, Network Connections, Bitcoin Core Status and device controls.",
-    "caption": "Open Settings → Backup and Restore for backups, or Bitcoin Core Status to inspect validation and peers."
+    "context": "Node v1.0.0 · demonstration VM · Warm Stone Light appearance · network disconnected",
+    "alt": "Node v1.0.0 Home rendered in the selectable Warm Stone Light theme across all ten application cards and footer controls.",
+    "caption": "Switch between Dark (default) and Warm Stone Light themes in Settings → Display Settings."
+  },
+  "node-settings": {
+    "src": "/software/screenshots/node/v1.0.0/settings.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/settings.webp",
+    "width": 1280,
+    "height": 800,
+    "context": "Node v1.0.0 · demonstration VM · network disconnected",
+    "alt": "Node v1.0.0 Settings shows eleven cards including Display Settings, Backup and Restore, Network Connections, Bitcoin Core Network and Privacy, Bitcoin Core Status and Disk Encryption.",
+    "caption": "Open Settings → Display Settings for Light/Dark appearance, Backup and Restore for backups, Disk Encryption for LUKS2 status, or Bitcoin Core Status to inspect validation and peers."
   },
   "node-guide": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/guide.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/guide.webp",
+    "src": "/software/screenshots/node/v1.0.0/guide.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/guide.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected",
-    "alt": "Node Guide opens Start here: Node and Vault with steps to pair the public wallet, prepare a payment, sign offline and broadcast online.",
-    "caption": "Keep Node Guide beside the wallet while learning the pairing and payment workflow."
+    "context": "Node v1.0.0 · demonstration VM · network disconnected",
+    "alt": "Card-first Node Guide opens chapter 01 Start here: Node and Vault with a chapter search box, numbered sidebar and 4-step workflow cards.",
+    "caption": "Keep the searchable card-first Node Guide beside the wallet while learning the watch-only pairing, PSBT signing and recovery workflow."
   },
   "fingerprint": {
     "src": "/software/screenshots/verification/current-20261126/vault-publisher-key-detail.webp",
@@ -398,13 +407,13 @@ const captureData = {
     "caption": "Vault v0.9.0: the manifest signature matches the publisher fingerprint, and the downloaded ISO matches its signed checksum. Confirm the fingerprint independently before trusting it."
   },
   "node-iso": {
-    "src": "/software/screenshots/verification/current-20261126/node-signed-verification.webp",
-    "fullSrc": "/software/screenshots/verification/current-20261126/node-signed-verification.webp",
+    "src": "/software/screenshots/verification/current-20261218/node-signed-verification.webp",
+    "fullSrc": "/software/screenshots/verification/current-20261218/node-signed-verification.webp",
     "width": 1280,
     "height": 422,
-    "context": "Node v0.1.0-rc.4 · signed release verification",
-    "alt": "GnuPG accepts the Node RC4 checksum-list signature from the required publisher fingerprint, and sha256sum reports OK for the published ISO.",
-    "caption": "Node v0.1.0-rc.4: the manifest signature matches the publisher fingerprint, and the downloaded ISO matches its signed checksum. Confirm the fingerprint independently before trusting it."
+    "context": "Node v1.0.0 · signed release verification",
+    "alt": "GnuPG accepts the Node v1.0.0 checksum-list signature from the required publisher fingerprint, and sha256sum reports OK for the published ISO.",
+    "caption": "Node v1.0.0: the manifest signature matches the publisher fingerprint, and the downloaded ISO matches its signed checksum. Confirm the fingerprint independently before trusting it."
   },
   "vault-isolation-console": {
     src: "/software/screenshots/vault/v0.9.0/isolation-console-detail.webp",
@@ -424,22 +433,31 @@ const captureData = {
     "caption": "Open Bitcoin Core from Home. Wallets and working files in the private session stay in RAM until shutdown."
   },
   "node-disk": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/install-destination-selected.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/install-destination-selected.webp",
+    "src": "/software/screenshots/node/v1.0.0/install-destination-selected.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/install-destination-selected.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · installer in a disposable offline VM",
-    "alt": "The Node installer has Install to disk selected and shows the 128 GiB Practice SSD 128 as the destination.",
-    "caption": "Match the destination by model and capacity. This example selects a disposable 128 GiB virtual disk; installation was not started."
+    "context": "Node v1.0.0 · installer in a disposable offline VM",
+    "alt": "The Node v1.0.0 installer has Install to disk selected on the 128.00 GiB Practice SSD 128 drive with Encrypt Node disk checked by default.",
+    "caption": "Match the destination by model and capacity. Full-disk LUKS2 encryption is enabled by default; opting out requires reviewing an explicit physical-access risk screen."
+  },
+  "node-disk-encryption": {
+    "src": "/software/screenshots/node/v1.0.0/disk-encryption.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/disk-encryption.webp",
+    "width": 1280,
+    "height": 800,
+    "context": "Node v1.0.0 · demonstration VM · LUKS2 encrypted disk",
+    "alt": "Node Disk Encryption shows the green LUKS2 ENCRYPTED status pill, Argon2id confirmation and disk unlock password rotation form.",
+    "caption": "In Settings → Disk Encryption, verify LUKS2 protection and rotate the boot unlock password whenever needed."
   },
   "node-backup": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/backup-restore.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/backup-restore.webp",
+    "src": "/software/screenshots/node/v1.0.0/backup-restore.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/backup-restore.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected",
-    "alt": "Node Backup and Restore offers blockchain, watch-only wallet, Bitcoin Core configuration and Node configuration categories.",
-    "caption": "Open Settings → Backup and Restore. The screen notes that backup export has no read-back verification pass; restore checks remain enabled."
+    "context": "Node v1.0.0 · demonstration VM · network disconnected",
+    "alt": "Unified Node v1.0.0 Backup and Restore hub offering Backup (Node setup .gpg or Full Node bundle) and Restore.",
+    "caption": "Open Settings → Backup and Restore to create a single encrypted Node setup file (.gpg) or a Full Node bundle folder with blocks, or to verify and restore a saved backup."
   },
   "vault-create": {
     "src": "/software/screenshots/vault/v0.9.0/create-wallet.webp",
@@ -451,12 +469,12 @@ const captureData = {
     "caption": "Choose a recognizable practice name and select Encrypt Wallet for a separate Core wallet passphrase. Leave this wallet unfunded."
   },
   "node-peers": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/peers.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/peers.webp",
+    "src": "/software/screenshots/node/v1.0.0/peers.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/peers.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected",
-    "alt": "Bitcoin Core Status shows No peers connected, zero validated blocks, zero known headers and zero peers on mainnet.",
+    "context": "Node v1.0.0 · demonstration VM · network disconnected",
+    "alt": "Bitcoin Core Status shows No peers connected, zero validated blocks, zero known headers and zero peers on mainnet (Core 32.1.0).",
     "caption": "This isolated VM has no network adapter. Core is waiting for peers, with zero blocks and headers; this is not a synchronized node."
   },
   "vault-backup": {
@@ -607,31 +625,31 @@ const captureData = {
     "caption": "The unfunded wallet reopened after the real restart and USB recovery. Its recorded address and label also matched."
   },
   "node-public-open": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/public-open.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/public-open.webp",
+    "src": "/software/screenshots/node/v1.0.0/public-open.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/public-open.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected · unfunded watch-only wallet",
+    "context": "Node v1.0.0 · demonstration VM · network disconnected · unfunded watch-only wallet",
     "alt": "Load Wallet Backup selects watch-only.dat on the NODECAPTURE transfer drive.",
-    "caption": "On Node, select the public watch-only.dat supplied by Vault. This demonstration drive is named NODECAPTURE."
+    "caption": "On Node v1.0.0, select the public watch-only.dat supplied by Vault. This demonstration drive is named NODECAPTURE."
   },
   "node-public-name": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/public-name.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/public-name.webp",
+    "src": "/software/screenshots/node/v1.0.0/public-name.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/public-name.webp",
     "width": 1280,
     "height": 800,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected · unfunded watch-only wallet",
+    "context": "Node v1.0.0 · demonstration VM · network disconnected · unfunded watch-only wallet",
     "alt": "The Restore Wallet dialog contains the local wallet name PracticeWatchOnly.",
     "caption": "Give the imported public wallet a recognizable local name. This example uses PracticeWatchOnly."
   },
   "node-public-proof": {
-    "src": "/software/screenshots/node/v0.1.0-rc.4/public-proof-detail.webp",
-    "fullSrc": "/software/screenshots/node/v0.1.0-rc.4/public-proof.webp",
+    "src": "/software/screenshots/node/v1.0.0/public-proof-detail.webp",
+    "fullSrc": "/software/screenshots/node/v1.0.0/public-proof.webp",
     "width": 710,
     "height": 365,
-    "context": "Node v0.1.0-rc.4 · demonstration VM · network disconnected · same public export from Vault v0.9.0",
+    "context": "Node v1.0.0 · demonstration VM · network disconnected · same public export from Vault v0.9.0",
     "alt": "Core’s getwalletinfo result shows walletname PracticeWatchOnly, private_keys_enabled false, descriptors true and zero transactions.",
-    "caption": "The actual public copy exported by Vault v0.9.0 opens as PracticeWatchOnly with private keys disabled. The VM is offline and the wallet is unfunded."
+    "caption": "The actual public copy exported by Vault v0.9.0 opens on Node v1.0.0 as PracticeWatchOnly with private keys disabled. The VM is offline and the wallet is unfunded."
   },
 }
 
@@ -657,8 +675,8 @@ export const capturePlacements: Record<string, Record<string, CaptureKey[]>> = {
     "overview": ["node-peers", "vault-home"],
   },
   "debian-setup": {
-    "verify-image": ["vault-iso"],
-    "boot-install-clean-v42": ["node-disk"],
+    "verify-image": ["vault-iso", "node-iso"],
+    "boot-install-clean-v42": ["node-disk", "node-disk-encryption"],
   },
   "install-and-verify-bitcoin-core": {
     "signature": ["node-iso"],

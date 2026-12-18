@@ -21,6 +21,14 @@ export const vaultBuild = {
   downloadSize: "1.13 GB",
 } as const
 
+// Vault v0.9.0 screenshot evidence recorded in docs/debian-images/screenshots-2026-11-26.json and screenshots-2026-12-18.json.
+export const vaultV09Build = {
+  tag: "v0.9.0",
+  repo: vaultRepo,
+  isoName: "bitcoin-core-vault-v0.9.0-amd64.iso",
+  sha256: "615067c09f573a4476c7039adc90e58f75a46bdf20a028fd3c58f3e300c832fe",
+} as const
+
 const repo = "https://github.com/btcpavao/bitcoin-core-node-releases"
 const revision = "dc82242379bc9c6f8c7d7c60d94a0dbb69bdd1e0"
 const tag = "v0.1.0-rc.3"

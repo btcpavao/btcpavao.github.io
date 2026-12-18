@@ -15,12 +15,13 @@ export function NodeFirstRun() {
         <li>A spare <strong>64-bit Intel or AMD computer</strong> with Ethernet or compatible Wi-Fi.</li>
         <li>A <strong>USB stick you can erase</strong> to prepare the installer on a Windows, macOS or Debian computer.</li>
         <li>A <strong>destination disk</strong>. Install to disk erases the selected disk. Advanced partitioning can use a prepared partition. Disconnect backup drives before starting.</li>
+        <li>On the first startup after an encrypted install, enter your disk unlock password once to reach the desktop. Open <strong>Settings → Network Connections</strong> for Wi-Fi, <strong>Settings → Display Settings</strong> for Dark or Light appearance, and <strong>Settings → Disk Encryption</strong> to manage or rotate the disk unlock password.</li>
       </ul>
       <SignedDownloadCheck product="Node" />
       <div className="first-run-row my-6">
         <div>
           <h3 className="text-xl font-semibold">Open Bitcoin Core and start syncing</h3>
-          <p className="my-3">On the installed Node, connect to the internet and open <strong>Bitcoin Core</strong>. It will download and validate blocks. While it syncs, open <strong>Node Guide</strong> on the desktop to learn how to pair a watch-only wallet.</p>
+          <p className="my-3">On the installed Node, connect to the internet and open <strong>Bitcoin Core</strong>. It will download and validate blocks. While it syncs, open the searchable card-first <strong>Node Guide</strong> on the desktop to learn how to pair a watch-only wallet.</p>
           <a href="#pair-wallets">Follow the watch-only wallet setup</a>
         </div>
         <figure className="first-run-shot">
@@ -37,13 +38,13 @@ export function NodeFirstRun() {
             <figcaption>{peers.context}. {peers.caption}</figcaption>
           </figure>
           <figure>
-            <h4>Backup and Restore</h4>
+            <h4>Unified Backup and Restore</h4>
             <ZoomableImage src={backup.src} fullSrc={backup.fullSrc} width={backup.width} height={backup.height} alt={backup.alt} loading="lazy" decoding="async" />
             <figcaption>{backup.context}. {backup.caption} Keep the signing wallet’s encrypted backup with the offline Vault recovery materials.</figcaption>
           </figure>
         </div>
         <details className="signed-download-check">
-          <summary>Find Backup and Restore in Settings</summary>
+          <summary>Explore Settings, Light theme and Disk Encryption</summary>
           <div className="signed-download-check__body">
             <figure className="first-run-shot">
               <ZoomableImage src={settings.src} fullSrc={settings.fullSrc} width={settings.width} height={settings.height} alt={settings.alt} loading="lazy" decoding="async" />

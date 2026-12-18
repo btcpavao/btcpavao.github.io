@@ -318,8 +318,8 @@ export function DebianImageVerification() {
             ]} />
           </div>
           <Commands kind="prompt" title="Node · trace a blockchain backup" lines={[
-            "Read the Node " + nodeBuild.tag + " source in node-inspection/ without executing it. Its archival revision is " + nodeBuild.revision + "; the corresponding source and derivation record is " + nodeBuild.proofUrl + ". I choose Settings → Backup and Restore → Blockchain and select a USB drive.",
-            "Start with app/chain_backup.py. Find the list of folders it copies and the code that uses that list. Are wallet files among the selected folders? What happens to Bitcoin Core during the copy, and what happens if the drive fills up?",
+            "Read the Node " + nodeBuild.tag + " source in node-inspection/ without executing it. Its archival revision is " + nodeBuild.revision + "; the corresponding source and derivation record is " + nodeBuild.proofUrl + ". I choose Settings → Backup and Restore → Backup…, select Full Node, and choose a USB drive.",
+            "Start with app/node_backup_ui.py, app/node_backup.py and app/chain_backup.py. Find what folders and wallets the Full Node bundle includes and what it excludes. Are signing wallets or disk encryption keys included? What happens to Bitcoin Core during the copy, and what happens if the drive fills up?",
             "Trace called functions as needed. Explain each conclusion in plain English and cite the exact file, function and line link for this version, or local line numbers. Distinguish observed code from assumptions. Suggest one check with disposable data.",
           ]} />
         </li>
