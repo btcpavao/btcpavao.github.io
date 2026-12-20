@@ -1,6 +1,6 @@
 const vaultRepo = "https://github.com/btcpavao/bitcoin-core-vault-releases"
-const vaultTag = "v1.0.0"
-const vaultRevision = "17b54ad60a8b141596bc31ae240de4c065c74a8a"
+const vaultTag = "v1.0.1"
+const vaultRevision = "784f8ffe7307d0ab012541f525de768c585d2982"
 const vaultIsoName = `bitcoin-core-vault-${vaultTag}-amd64.iso`
 const vaultAssets = `${vaultRepo}/releases/download/${vaultTag}/`
 
@@ -8,7 +8,7 @@ export const vaultBuild = {
   tag: vaultTag,
   repo: vaultRepo,
   revision: vaultRevision,
-  sha256: "ecb9a9a75902061b5a689740f152b4dbab2da684eca7ddf6200737aaf1dcf137",
+  sha256: "9c4266738ade2446ca33e5385eff52cdf6d043fba0a6c6e0fd09e0dc9e0db3ff",
   isoName: vaultIsoName,
   isoUrl: vaultAssets + vaultIsoName,
   releaseUrl: `${vaultRepo}/releases/tag/${vaultTag}`,
@@ -18,10 +18,10 @@ export const vaultBuild = {
   instructionsUrl: `${vaultRepo}/blob/${vaultRevision}/docs/REBUILD.md`,
   proofUrl: vaultAssets + "BUILD-PROVENANCE.json",
   sourceUrl: vaultAssets + `bitcoin-core-vault-${vaultTag}-source.tar.gz`,
-  downloadSize: "1.13 GB",
+  downloadSize: "1.20 GB",
 } as const
 
-// Vault v0.9.0 screenshot evidence recorded in docs/debian-images/screenshots-2026-11-26.json and screenshots-2026-12-18.json.
+// Vault v0.9.0 historical public Signet screenshot evidence recorded in docs/debian-images/screenshots-2026-12-20.json.
 export const vaultV09Build = {
   tag: "v0.9.0",
   repo: vaultRepo,

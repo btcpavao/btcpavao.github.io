@@ -912,7 +912,7 @@ const stockVaultProof = {
 const vaultSteps: Record<number, Partial<GuideStep>> = {
   1: {
     images: [captures["vault-home"]],
-    content: <><p>On a separate computer, <ResourceLink href={`${DEBIAN_IMAGES_PATH}#verify-vault-download`}>verify the signed Vault ISO</ResourceLink>, then prepare the boot USB. Start Vault v0.9.0 on a compatible amd64 computer with networking disconnected. Select Live RAM for this exercise, or use an existing installed practice Vault.</p>
+    content: <><p>On a separate computer, <ResourceLink href={`${DEBIAN_IMAGES_PATH}#verify-vault-download`}>verify the signed Vault ISO</ResourceLink>, then prepare the boot USB. Start Vault v1.0.1 on a compatible amd64 computer with networking disconnected. Select Live RAM for this exercise, or use an existing installed practice Vault.</p>
       <p>From Home, open Bitcoin Core. The protected launcher keeps the private session in RAM in either mode. Have a separate removable backup medium ready before you create the wallet. An empty wallet is sufficient for this exercise. <ResourceLink href={vaultLesson("prepare-offline-signer")}>Check the offline Vault setup</ResourceLink>.</p></>,
   },
   2: {
@@ -946,7 +946,7 @@ const vaultSteps: Record<number, Partial<GuideStep>> = {
     content: <><p>On Vault, select your signing wallet, open <strong>Receive</strong>, enter the label
       <strong> Practice only - do not fund</strong> and choose <strong>Create new receiving address</strong>.
       Record the exact label and full address shown in the request window.</p>
-      <p>The Vault v0.9.0 example uses <strong>Practice Wallet</strong>, created in Core’s interface.
+      <p>The Vault v1.0.1 example uses <strong>Practice Wallet</strong>, created in Core’s interface.
       Leave the wallet empty and the Vault offline. Step 10 compares the same address and label after recovery.</p></>,
   },
   7: {
@@ -978,7 +978,7 @@ const vaultSteps: Record<number, Partial<GuideStep>> = {
     images: [stockVaultProof.after],
     content: <><p>Select the restored wallet and open its receiving-address history. Compare{" "}
       <strong>Practice only - do not fund</strong> and the complete address against the record you made in step 6.</p>
-      <p>The Vault v0.9.0 example saves the Core-encrypted signing wallet under a separate GPG passphrase
+      <p>The Vault v1.0.1 example saves the Core-encrypted signing wallet under a separate GPG passphrase
       on the disposable <strong>DEMOUSB</strong> drive. After restarting the offline session, the backup is
       decrypted into Private Workspace and restored as <strong>Restored Practice</strong>. Compare the
       address and label in the before and after screenshots.</p>
@@ -1288,7 +1288,7 @@ function OptionalBackupProtection({ vault }: { vault: boolean }) {
             <p>
               {vault ? <>Vault’s Wallet Backup and Decrypt Backup tools handle the GPG layer for you. After copying the encrypted file to your external medium, <a className="font-semibold underline underline-offset-4" href="#step-8">continue to step 8</a>. The independent methods below also work on another offline system.</> :
                 <>For an offline graphical workflow on compatible amd64 hardware, <ResourceLink href={`${BITCOIN_CORE_WALLET_GUIDE_PATH}?setup=vault#step-7`} inverse>follow step 7 on Vault</ResourceLink>. On your desktop, choose Finder or Terminal below.</>}
-              {" "}<ResourceLink href="https://github.com/btcpavao/bitcoin-core-vault-releases/blob/58f873fa727054f262b2f99bf742aff251cc5672/docs/GPG-BACKUP.md" inverse>Vault v0.9.0 backup format and independent recovery</ResourceLink>.
+              {" "}<ResourceLink href="https://github.com/btcpavao/bitcoin-core-vault-releases/blob/784f8ffe7307d0ab012541f525de768c585d2982/docs/GPG-BACKUP.md" inverse>Vault v1.0.1 backup format and independent recovery</ResourceLink>.
             </p>
 
             <details className="space-y-4 border-t border-white/20 pt-4">
@@ -1463,7 +1463,7 @@ function ArchitectureDiagram({ onOpen }: { onOpen: (image: GuideImage, opener: H
       </h2>
       <p className="mt-5 max-w-3xl leading-8 text-muted-foreground">
         This optional two-computer exercise comes after the single-wallet restore.
-        Vault v0.9.0 holds the private signing wallet offline. Node v1.0.0
+        Vault v1.0.1 holds the private signing wallet offline. Node v1.0.0
         tracks payments, prepares proposals and broadcasts signed transactions online.
         <ResourceLink href={DEBIAN_IMAGES_PATH + "#verify-node-download"}>Check the Node download</ResourceLink> before installation.
         Both include Bitcoin Core 32.1. Current interface captures use disposable test VMs;
@@ -1615,11 +1615,11 @@ export function BitcoinCoreWalletGuidePage() {
             estimatedTime="60–90 minutes"
             realBitcoin="No. This is a disposable practice wallet. Complete the self-custody curriculum before preparing meaningful funds."
             softwareVersion="Bitcoin Core 32.1"
-            operatingSystems={vault ? "Bitcoin Core Vault v0.9.0 on compatible amd64 hardware, in Live RAM or installed mode." : "Native Core on macOS 14 or newer, Windows 10 version 1903 or newer, or supported Linux. Screen captures identify their platform."}
+            operatingSystems={vault ? "Bitcoin Core Vault v1.0.1 on compatible amd64 hardware, in Live RAM or installed mode." : "Native Core on macOS 14 or newer, Windows 10 version 1903 or newer, or supported Linux. Screen captures identify their platform."}
             recommendedOs={vault ? "Use Vault offline on a dedicated compatible computer. Both live and installed modes start each private session in RAM." : "For this empty-wallet exercise, use a maintained desktop OS. For serious funds, I recommend a dedicated computer with a fresh Debian Stable installation."}
             prerequisites={vault ? "Verified Vault ISO, a separate external backup medium, and separate records for the Core and GPG passphrases." : "Verified Bitcoin Core, a separate practice environment and backup destination, and separate passphrase records."}
             outcome="A restored practice wallet with the same receiving address and label."
-            lastReviewed="December 18, 2026 · Current Vault v0.9.0 and Node v1.0.0 interface captures use disposable offline VMs and unfunded wallets; the public Signet transaction walkthrough retains recorded Node v0.1.0-rc.4 captures. Earlier Debian 13 Regtest examples use Bitcoin Core 32.1. macOS reference screens use Core 31.1 and were reviewed on October 16, 2026."
+            lastReviewed="December 20, 2026 · Current Vault v1.0.1 and Node v1.0.0 interface captures use disposable offline VMs and unfunded wallets; the public Signet transaction walkthrough retains recorded Vault v0.9.0 and Node v0.1.0-rc.4 captures. Earlier Debian 13 Regtest examples use Bitcoin Core 32.1. macOS reference screens use Core 31.1 and were reviewed on October 16, 2026."
           />
 
           <div className="mt-10 grid gap-4 rounded-[28px] bg-card p-5 shadow-[var(--shadow-border)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-7">

@@ -108,13 +108,15 @@ function SoftwareRow({ ids, label }: { ids: SoftwareId[]; label: string }) {
 const productScreenshots = {
   vault: {
     name: "Bitcoin Core Vault",
-    version: "v0.9.0",
+    version: vaultBuild.tag,
     images: [
-      { shot: captures["vault-home"], title: "Your offline workspace", description: "Bitcoin Core, encrypted backup and recovery tools in one private session." },
-      { shot: captures["vault-guide"], title: "Practical Vault Guide", description: "Follow the wallet, backup, watch-only Node and offline signing workflow." },
-      { shot: captures["vault-backup-restore"], title: "Backup and Restore", description: "Find the encrypted backup, recovery and Core restore tools together." },
+      { shot: captures["vault-home"], title: "Your offline workspace", description: "Bitcoin Core, encrypted backup and recovery tools in one private RAM session." },
+      { shot: captures["vault-home-light"], title: "Dark and Light appearance", description: "Switch between the default Dark desktop and the Light theme in Settings → Display Settings." },
+      { shot: captures["vault-guide"], title: "Card-first Vault Guide", description: "Follow structured workflow chapters for wallet setup, backup, watch-only Node and offline signing." },
+      { shot: captures["vault-settings"], title: "Settings in one place", description: "Configure Display Settings, Keyboard and Mouse, Date and Time, and Backup and Restore." },
+      { shot: captures["vault-backup-restore"], title: "Backup and Restore", description: "Find encrypted backup creation, recovery to RAM and Core restore tools together." },
     ],
-    note: "Captured from the published Vault v0.9.0 image in disposable offline live sessions. Practice wallets are unfunded.",
+    note: `Captured from the signed Vault ${vaultBuild.tag} image in disposable offline Live RAM sessions. Practice wallets are unfunded.`,
   },
   node: {
     name: "Bitcoin Core Node",

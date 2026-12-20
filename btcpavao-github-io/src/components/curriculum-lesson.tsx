@@ -909,7 +909,7 @@ export function CurriculumLesson({
           {imageLesson && (
             <div>
               <dt>Illustrated practice</dt>
-              <dd>Current interface captures show Vault v0.9.0 and Node v1.0.0 in disposable test VMs; the public Signet transaction walkthrough retains its recorded Node v0.1.0-rc.4 captures. Each caption identifies its version and observed state. The earlier Bitcoin Core 32.1 signing and payment examples use separate Regtest wallets.</dd>
+              <dd>Current interface captures show Vault v1.0.1 and Node v1.0.0 in disposable test VMs; the public Signet transaction walkthrough retains its recorded Vault v0.9.0 and Node v0.1.0-rc.4 captures. Each caption identifies its version and observed state. The earlier Bitcoin Core 32.1 signing and payment examples use separate Regtest wallets.</dd>
             </div>
           )}
           <div>

@@ -109,7 +109,7 @@ export function WalletRecovery() {
   return (
     <section id="practice-recovery" aria-labelledby="practice-recovery-heading" className="scroll-mt-24 border-t border-border py-6">
       <h3 id="practice-recovery-heading" className="text-2xl font-bold tracking-tight">Recover the signing wallet in a fresh session</h3>
-      <p className="mt-3 max-w-prose leading-7">Compare the same receiving address and label before and after recovery on Vault v0.9.0. This unfunded practice wallet was recovered from its encrypted backup in a fresh offline session.</p>
+      <p className="mt-3 max-w-prose leading-7">Compare the same receiving address and label before and after recovery on Vault v1.0.1. This unfunded practice wallet was recovered from its encrypted backup in a fresh offline session.</p>
       <div className="my-5 grid gap-5 md:grid-cols-2">
         {recoverySteps.map(({ title, text, shot }) => (
           <div key={title} className="min-w-0">

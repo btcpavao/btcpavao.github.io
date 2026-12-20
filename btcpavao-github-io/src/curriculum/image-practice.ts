@@ -22,7 +22,7 @@ const downloadCheck = { label: "Check your Vault or Node ISO", href: downloads +
 const rebuild = { label: "Rebuild the Vault or Node download", href: DEBIAN_IMAGE_VERIFICATION_PATH + "#rebuild-tutorial" }
 const nativeExport = {
   label: "Core 32.1 watch-only export on Vault",
-  href: "https://github.com/btcpavao/bitcoin-core-vault-releases/blob/v0.9.0/docs/WATCH-ONLY.md",
+  href: "https://github.com/btcpavao/bitcoin-core-vault-releases/blob/v1.0.1/docs/WATCH-ONLY.md",
 }
 const independentRecovery = {
   label: "Recover a Vault backup using GnuPG and Core",
@@ -73,7 +73,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     overview: {
       role: "Vault and Node",
       title: "Read a successful signature and a rejected file",
-      instructions: ["Compare the BTC Pavao key fingerprint through a channel you already trust. In the Vault v0.9.0 example, look for Good signature from btcpavao. The next check reads a deliberately incorrect file with the release ISO’s name. Its line ends in FAILED. Stop before writing it to a USB drive. Identify which check passed and which one stopped the process."],
+      instructions: ["Compare the BTC Pavao key fingerprint through a channel you already trust. In the Vault v1.0.1 example, look for Good signature from btcpavao. The next check reads a deliberately incorrect file with the release ISO’s name. Its line ends in FAILED. Stop before writing it to a USB drive. Identify which check passed and which one stopped the process."],
       result: "You can distinguish the publisher’s identity, the downloaded bytes and an independent rebuild. Each answers a different question.",
       links: [downloadCheck, rebuild],
     },
@@ -106,7 +106,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "install-and-verify-bitcoin-core": {
     overview: {
       role: "Vault and Node",
-      title: "Vault v0.9.0 and Node include verified Core 32.1",
+      title: "Vault v1.0.1 and Node v1.0.0 include verified Core 32.1",
       instructions: [
         "Both prepared Debian images already bundle Bitcoin Core 32.1 with published build provenance and signed checksums. You do not need to download and unpack a separate upstream tarball inside Vault or Node unless you are running the stock Debian DIY path.",
         "Read the SHA-256 and GPG builder-signature steps below anyway: the exact same verification logic protects you when verifying the Vault and Node ISOs themselves.",
@@ -223,7 +223,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     overview: {
       role: "Vault",
       title: "Rehearse with an empty Vault wallet",
-      instructions: ["The signed Vault v0.9.0 image runs Core 32.1 inside its protected offline launcher. Use an unfunded disposable wallet to practice backup, shutdown and restoration. For the funded exercise, start a fresh Signet session and check its chain before creating the signing wallet. The current Vault screenshots use an unfunded Core-encrypted wallet and a separate GPG backup layer. Keep both passphrases and perform the full shutdown below for your own recovery drill."],
+      instructions: ["The signed Vault v1.0.1 image runs Core 32.1 inside its protected offline launcher. Use an unfunded disposable wallet to practice backup, shutdown and restoration. For the funded exercise, start a fresh Signet session and check its chain before creating the signing wallet. The current Vault screenshots use an unfunded Core-encrypted wallet and a separate GPG backup layer. Keep both passphrases and perform the full shutdown below for your own recovery drill."],
       links: [downloadCheck],
     },
     steps: {
@@ -259,7 +259,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     steps: {
       "launch-v4": {
         replacesStep: true, role: "Vault", title: "Start the offline signer on Signet",
-        instructions: ["Boot a fresh Vault v0.9.0 Live RAM session with networking disconnected. Before opening Bitcoin Core, open Terminal and run the commands below. The first two commands select Signet in this temporary session. The last starts Vault’s protected Bitcoin Core launcher. If bitcoin.conf already exists, start a fresh practice session."],
+        instructions: ["Boot a fresh Vault v1.0.1 Live RAM session with networking disconnected (Signet screens recorded on Vault v0.9.0). Before opening Bitcoin Core, open Terminal and run the commands below. The first two commands select Signet in this temporary session. The last starts Vault’s protected Bitcoin Core launcher. If bitcoin.conf already exists, start a fresh practice session."],
         command: { title: "Terminal · fresh Vault live session", code: 'mkdir -p "$HOME/.bitcoin" && (set -C; echo chain=signet > "$HOME/.bitcoin/bitcoin.conf") && core-vault-bitcoin' },
         result: "Bitcoin Core opens with [signet] in the title. Start this way again after each fresh Vault boot.",
       },
@@ -274,7 +274,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "watch-only-setup": {
     overview: {
       role: "Vault and Node", title: "Use the native Core 32.1 watch-only export",
-      instructions: ["The screenshots follow one wallet from the offline Signet Signer on Vault v0.9.0 to Signet Watch on Node (Signet screens recorded on v0.1.0-rc.4; the same native Core 32.1 workflow runs on v1.0.0). Check the chain in both windows before exporting. A watch-only copy lets Node recognize the signer’s addresses. It can also reveal labels and transaction history to anyone who can read the file. Keep the signing wallet and its recovery backup on Vault."],
+      instructions: ["The screenshots follow one wallet from the offline Signet Signer on Vault to Signet Watch on Node (Signet screens recorded on Vault v0.9.0 and Node v0.1.0-rc.4; the same native Core 32.1 workflow runs on Vault v1.0.1 and Node v1.0.0). Check the chain in both windows before exporting. A watch-only copy lets Node recognize the signer’s addresses. It can also reveal labels and transaction history to anyone who can read the file. Keep the signing wallet and its recovery backup on Vault."],
       links: [{ label: "Start Vault and Node on Signet", href: imageCourse + "start-bitcoin-core-on-signet" }, nativeExport],
     },
     steps: {
@@ -305,7 +305,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "first-offline-signed-transaction": {
     overview: {
       role: "Vault and Node", title: "Follow one test payment across two devices",
-      instructions: ["These screenshots follow one payment on public Signet (recorded on Node v0.1.0-rc.4 and Vault v0.9.0; the same native Core 32.1 PSBT workflow applies on Node v1.0.0). Signet Watch on Node prepared the unsigned payment from an 8,000 sat deposit, Signet Signer on Vault signed it offline, and the watch-only Node broadcast it. For your own run, use your own funded practice wallet and an independently recorded Signet recipient address."],
+      instructions: ["These screenshots follow one payment on public Signet (recorded on Node v0.1.0-rc.4 and Vault v0.9.0; the same native Core 32.1 PSBT workflow applies on Vault v1.0.1 and Node v1.0.0). Signet Watch on Node prepared the unsigned payment from an 8,000 sat deposit, Signet Signer on Vault signed it offline, and the watch-only Node broadcast it. For your own run, use your own funded practice wallet and an independently recorded Signet recipient address."],
       links: [{ label: "Verify the practice network first", href: imageCourse + "start-bitcoin-core-on-signet" }, { label: "View this payment on public Signet", href: "https://mempool.space/signet/tx/acbb0d39d07dd07d6d2595f43c211b03d48576c9509cef674f12b07fa324cd51" }],
     },
     steps: {
