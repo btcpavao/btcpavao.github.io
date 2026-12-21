@@ -95,7 +95,7 @@ try {
   const { imagePractice } = await bundle("src/curriculum/image-practice.ts", "image-practice")
   const { captures, capturePlacements, capturesFor } = await bundle("src/curriculum/practice-captures.ts", "captures")
   const { vaultBuild, vaultV09Build, nodeBuild, nodeRc4Build } = await bundle("src/iso-releases.ts", "releases")
-  const evidence = JSON.parse(await readFile("../docs/debian-images/screenshots-2026-12-20.json", "utf8"))
+  const evidence = JSON.parse(await readFile("../docs/debian-images/screenshots-2026-12-21.json", "utf8"))
   const recorded = new Map(evidence.images.map(image => [image.path, image]))
   check("Release screenshots and their full-size links match the current Vault and Node capture records", () => {
     for (const capture of Object.values(captures)) {

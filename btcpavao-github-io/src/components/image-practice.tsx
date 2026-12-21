@@ -80,7 +80,7 @@ export function PracticeSetupChoice({ images, onChange }: { images: boolean; onC
         <label><input type="radio" name="practice-setup" checked={images} onChange={() => onChange(true)} />Vault &amp; Node</label>
       </div>
       <p>
-        Reference commands and the downloadable Regtest lab target Bitcoin Core 31.1+; Vault v1.0.1 and Node v1.0.0 interface captures run Bitcoin Core 32.1.
+        Reference commands and the downloadable Regtest lab target Bitcoin Core 31.1+; Vault v1.0.1 and Node v1.0.1 interface captures run Bitcoin Core 32.1.
       </p>
       {images && <p>Browse the examples with <strong>Next example</strong>. Confirm a result after you reproduce it on your own practice setup.</p>}
     </div>
