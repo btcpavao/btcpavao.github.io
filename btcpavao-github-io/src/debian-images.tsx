@@ -1,4 +1,4 @@
-import { nodeBuild, vaultBuild } from "./iso-releases"
+import { nodeBuild, nodeV101Build, vaultBuild } from "./iso-releases"
 import { LegacyVerificationLinks } from "./components/legacy-verification-links"
 import { DEBIAN_IMAGE_VERIFICATION_PATH } from "./routes"
 import { Archive, ArrowDownToLine, ArrowRight, BookOpen, ChevronDown, LockKeyhole, Monitor, RotateCcw, Usb } from "lucide-react"
@@ -120,7 +120,7 @@ const productScreenshots = {
   },
   node: {
     name: "Bitcoin Core Node",
-    version: nodeBuild.tag,
+    version: nodeV101Build.tag,
     images: [
       { shot: captures["node-home"], title: "Your online workspace", description: "A dedicated home for Bitcoin Core, Wallets, Private Workspace and the tools around them." },
       { shot: captures["node-home-light"], title: "Dark and Light appearance", description: "Switch between the default Dark desktop and the Warm Stone Light theme in Settings → Display Settings." },
@@ -128,7 +128,7 @@ const productScreenshots = {
       { shot: captures["node-settings"], title: "Settings in one place", description: "Open Display Settings, unified Backup and Restore, Network Connections, Tor/WireGuard privacy and Disk Encryption." },
       { shot: captures["node-disk-encryption"], title: "LUKS2 disk encryption", description: "Full-disk encryption is enabled by default at installation, with live status and unlock-password rotation in Settings." },
     ],
-    note: `Captured from the published Node ${nodeBuild.tag} image in a disposable offline test VM. Synchronization screens report that VM’s observed offline state.`,
+    note: `Captured from the published Node ${nodeV101Build.tag} image in a disposable offline test VM. Synchronization screens report that VM’s observed offline state.`,
   },
 }
 
@@ -448,8 +448,10 @@ export function DebianImagesPage() {
               after reboot. Private Workspace is the RAM-only workspace for
               temporary files, including PSBTs. Unified <strong>Backup and Restore</strong> can save
               either a single encrypted <strong>Node setup only</strong> file (<code>.gpg</code> with
-              network, Core settings and watch-only wallets) or a <strong>Full Node</strong> folder
-              also containing downloaded blocks and chainstate.
+              network, display, Core settings and watch-only wallets) or a <strong>Full Node</strong> bundle
+              also containing downloaded blocks and chainstate—with selectable blockchain pruning presets
+              (including a compact 1 GB minimal fast-transfer bundle) and an optional single-file
+              AES-256 encrypted <code>.bin</code> archive for off-site cloud storage.
             </p>
             <p>
               This Node release includes the searchable card-first <strong>Node Guide</strong> for the

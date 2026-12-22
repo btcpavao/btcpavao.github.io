@@ -66,7 +66,7 @@ export const articleEnrichment: Record<string, Addition> = {
   },
   "1.5": {
     image:
-      "Bitcoin Core Vault v1.0.1 handles offline wallet work and GPG backups with selectable Light and Dark themes and a visually enriched card-first guide. Node v1.0.1 runs the online node with default LUKS2 disk encryption, selectable Light and Dark themes, a card-first guide, unified backup/restore including legacy and raw blockchain folder restores, and crisp high-DPI icons. Each release publishes its build records and the scope of its verification. The downloads guide shows each current release’s signature status and the available checks for its ISO and checksum list.",
+      "Bitcoin Core Vault v1.0.1 handles offline wallet work and GPG backups with selectable Light and Dark themes and a visually enriched card-first guide. Node v1.0.2 runs the online node with default LUKS2 disk encryption, selectable Light and Dark themes, a card-first guide, unified backup/restore (with selectable blockchain pruning presets, single-file encrypted .bin cloud archives, and legacy/raw blockchain folder restores), and crisp high-DPI icons. Each release publishes its build records and the scope of its verification. The downloads guide shows each current release’s signature status and the available checks for its ISO and checksum list.",
     reading: ["simpler"],
   },
   "software-continuity": {

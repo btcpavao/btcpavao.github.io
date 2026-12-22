@@ -60,7 +60,15 @@ export const nodeRc4Build = {
   sha256: "b25093180bb9b8f57adf2163634be3473fbc0f5163e9fcb05008651f2e0f6da7",
 } as const
 
-const nodeTag = "v1.0.1"
+// Node v1.0.1 screenshot evidence recorded in docs/debian-images/screenshots-2026-12-21.json.
+export const nodeV101Build = {
+  tag: "v1.0.1",
+  repo,
+  isoName: "bitcoin-core-node-v1.0.1-core32.1-amd64.iso",
+  sha256: "aa43279da20707a28778e34aed5a97b60e0fd9db4cc392b3806532d2340f1d55",
+} as const
+
+const nodeTag = "v1.0.2"
 const nodeReleaseRevision = nodeTag
 const nodeAssets = `${repo}/releases/download/${nodeTag}/`
 const nodeIsoName = `bitcoin-core-node-${nodeTag}-core32.1-amd64.iso`
@@ -68,19 +76,19 @@ const nodeIsoName = `bitcoin-core-node-${nodeTag}-core32.1-amd64.iso`
 export const nodeBuild = {
   tag: nodeTag,
   repo,
-  revision: "76423bf40a58b000c39d66a9d22b2bdd55159b54",
+  revision: "65dc4d7e75b6ac9131b028384b4ad4c489dc7de8",
   releaseRevision: nodeReleaseRevision,
   isoName: nodeIsoName,
   bytes: 1812643840,
   downloadSize: "1.81 GB",
-  sha256: "aa43279da20707a28778e34aed5a97b60e0fd9db4cc392b3806532d2340f1d55",
+  sha256: "d7f32071155987253e92a93780fdb7dfd55938bba0e7925213a6f5838617af4a",
   signatureStatus: "signed" as "pending" | "signed",
   isoUrl: nodeAssets + nodeIsoName,
   manifestUrl: nodeAssets + "SHA256SUMS",
   signatureUrl: nodeAssets + "SHA256SUMS.asc",
   releaseUrl: `${repo}/releases/tag/${nodeTag}`,
   sourceUrl: nodeAssets + `bitcoin-core-node-${nodeTag}-source.tar.gz`,
-  sourceSha256: "d460fcac6d84e24777d7f825788a00e2c353aaca1967301858852cefd4eb1374",
+  sourceSha256: "84980f95803cdd508562be63b3102e33a5d2dbc5cc73bc063989ffa0d39dd813",
   sourceCommitUrl: nodeAssets + "SOURCE-COMMIT.txt",
   recipeUrl: `${repo}/blob/${nodeReleaseRevision}/docs/RELEASE-${nodeTag}.md`,
   instructionsUrl: `${repo}/blob/${nodeReleaseRevision}/docs/RELEASE-${nodeTag}.md`,

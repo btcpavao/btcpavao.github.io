@@ -106,7 +106,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "install-and-verify-bitcoin-core": {
     overview: {
       role: "Vault and Node",
-      title: "Vault v1.0.1 and Node v1.0.1 include verified Core 32.1",
+      title: "Vault v1.0.1 and Node v1.0.2 include verified Core 32.1",
       instructions: [
         "Both prepared Debian images already bundle Bitcoin Core 32.1 with published build provenance and signed checksums. You do not need to download and unpack a separate upstream tarball inside Vault or Node unless you are running the stock Debian DIY path.",
         "Read the SHA-256 and GPG builder-signature steps below anyway: the exact same verification logic protects you when verifying the Vault and Node ISOs themselves.",
@@ -175,7 +175,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     overview: {
       role: "Vault and Node",
       title: "Choose the backup that solves your loss",
-      instructions: ["Vault’s encrypted signing-wallet backup is what you recover to sign again. On Node, Settings → Backup and Restore offers two unified modes: Node setup only (one encrypted .gpg file containing Wi-Fi, WireGuard/Tor, Core settings and watch-only wallets) and Full Node (one self-contained folder adding downloaded blocks and chainstate). Neither contains signing private keys or can authorize a spend."],
+      instructions: ["Vault’s encrypted signing-wallet backup is what you recover to sign again. On Node, Settings → Backup and Restore offers two unified modes: Node setup only (one encrypted .gpg file containing Wi-Fi, WireGuard/Tor, display, Core settings and watch-only wallets) and Full Node (adding downloaded blocks and chainstate, with selectable pruning presets or an optional single-file encrypted .bin cloud archive). Neither contains signing private keys or can authorize a spend."],
       result: "For each external file, say what a replacement computer can do after restoring it.",
     },
   },
@@ -265,8 +265,8 @@ export const imagePractice: Record<string, ImageLesson> = {
       },
       "inspect-gui-v4": {
         replacesStep: true, role: "Node", title: "Select Signet on a dedicated practice Node",
-        instructions: ["On a fresh Node v1.0.1 installation with its default clearnet profile, open Terminal from Home before starting Bitcoin Core. Network & Privacy controls how Node connects to peers. To select the Bitcoin chain, copy the command below into Terminal and press Enter. It reads the existing settings, changes the chain to Signet, and applies them through Node’s configuration tool.", "When the tool returns a successful result, open Bitcoin Core from Home. Choose a data location and block storage limit in Welcome. Open Window → Information and look for Name under Network. It should read signet. Wait for the online Node to catch up before you spend (the accompanying public Signet walkthrough screenshot was recorded on Node v0.1.0-rc.4). Leave networking disabled on Vault."],
-        command: { title: "Terminal · dedicated Node v1.0.1 with the default clearnet profile", code: `python3 -c 'import json; s=json.load(open("/etc/bitcoin-core-node/setup.json")); assert s["profile"]=="clearnet"; s["network"]="signet"; print(json.dumps({"setup":s}))' | pkexec /usr/libexec/core-node-admin configure` },
+        instructions: ["On a fresh Node v1.0.2 installation with its default clearnet profile, open Terminal from Home before starting Bitcoin Core. Network & Privacy controls how Node connects to peers. To select the Bitcoin chain, copy the command below into Terminal and press Enter. It reads the existing settings, changes the chain to Signet, and applies them through Node’s configuration tool.", "When the tool returns a successful result, open Bitcoin Core from Home. Choose a data location and block storage limit in Welcome. Open Window → Information and look for Name under Network. It should read signet. Wait for the online Node to catch up before you spend (the accompanying public Signet walkthrough screenshot was recorded on Node v0.1.0-rc.4). Leave networking disabled on Vault."],
+        command: { title: "Terminal · dedicated Node v1.0.2 with the default clearnet profile", code: `python3 -c 'import json; s=json.load(open("/etc/bitcoin-core-node/setup.json")); assert s["profile"]=="clearnet"; s["network"]="signet"; print(json.dumps({"setup":s}))' | pkexec /usr/libexec/core-node-admin configure` },
         result: "Both Core windows identify Signet. Only the online Node synchronizes with peers.",
       },
     },
@@ -274,7 +274,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "watch-only-setup": {
     overview: {
       role: "Vault and Node", title: "Use the native Core 32.1 watch-only export",
-      instructions: ["The screenshots follow one wallet from the offline Signet Signer on Vault to Signet Watch on Node (Signet screens recorded on Vault v0.9.0 and Node v0.1.0-rc.4; the same native Core 32.1 workflow runs on Vault v1.0.1 and Node v1.0.1). Check the chain in both windows before exporting. A watch-only copy lets Node recognize the signer’s addresses. It can also reveal labels and transaction history to anyone who can read the file. Keep the signing wallet and its recovery backup on Vault."],
+      instructions: ["The screenshots follow one wallet from the offline Signet Signer on Vault to Signet Watch on Node (Signet screens recorded on Vault v0.9.0 and Node v0.1.0-rc.4; the same native Core 32.1 workflow runs on Vault v1.0.1 and Node v1.0.2). Check the chain in both windows before exporting. A watch-only copy lets Node recognize the signer’s addresses. It can also reveal labels and transaction history to anyone who can read the file. Keep the signing wallet and its recovery backup on Vault."],
       links: [{ label: "Start Vault and Node on Signet", href: imageCourse + "start-bitcoin-core-on-signet" }, nativeExport],
     },
     steps: {
@@ -305,7 +305,7 @@ export const imagePractice: Record<string, ImageLesson> = {
   "first-offline-signed-transaction": {
     overview: {
       role: "Vault and Node", title: "Follow one test payment across two devices",
-      instructions: ["These screenshots follow one payment on public Signet (recorded on Node v0.1.0-rc.4 and Vault v0.9.0; the same native Core 32.1 PSBT workflow applies on Vault v1.0.1 and Node v1.0.1). Signet Watch on Node prepared the unsigned payment from an 8,000 sat deposit, Signet Signer on Vault signed it offline, and the watch-only Node broadcast it. For your own run, use your own funded practice wallet and an independently recorded Signet recipient address."],
+      instructions: ["These screenshots follow one payment on public Signet (recorded on Node v0.1.0-rc.4 and Vault v0.9.0; the same native Core 32.1 PSBT workflow applies on Vault v1.0.1 and Node v1.0.2). Signet Watch on Node prepared the unsigned payment from an 8,000 sat deposit, Signet Signer on Vault signed it offline, and the watch-only Node broadcast it. For your own run, use your own funded practice wallet and an independently recorded Signet recipient address."],
       links: [{ label: "Verify the practice network first", href: imageCourse + "start-bitcoin-core-on-signet" }, { label: "View this payment on public Signet", href: "https://mempool.space/signet/tx/acbb0d39d07dd07d6d2595f43c211b03d48576c9509cef674f12b07fa324cd51" }],
     },
     steps: {
@@ -377,7 +377,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     steps: {
       "media-review-v4": {
         role: "Vault and Node", title: "Test the copy on the medium you intend to trust",
-        instructions: ["Restore one externally stored signing-wallet backup on a fresh offline system. Separately test the Node data you plan to reuse. Node v1.0.1 backup exports finish after writing and flushing without a separate USB read-back pass; Restore previews and authenticates backup integrity before applying changes (including legacy chain-backup.json and raw blocks/chainstate folders). A recovery drill shows whether your particular saved copy works."],
+        instructions: ["Restore one externally stored signing-wallet backup on a fresh offline system. Separately test the Node data you plan to reuse. Node v1.0.2 backup exports finish after writing and flushing without a separate USB read-back pass; Restore previews and authenticates backup integrity before applying changes (including single-file encrypted .bin cloud archives, legacy chain-backup.json and raw blocks/chainstate folders). A recovery drill shows whether your particular saved copy works."],
       },
     },
   },
@@ -395,7 +395,7 @@ export const imagePractice: Record<string, ImageLesson> = {
     steps: {
       "prepare-copy-v4": {
         role: "Node", title: "Choose what to carry to the new Node",
-        instructions: ["The block-file exercise below rebuilds validation state from your own block archive. Settings → Backup and Restore → Backup… (Full Node) on the prepared Node also saves blocks, chainstate, watch-only wallets and portable settings so a replacement Node can resume. Decide which recovery you want to rehearse and document the source of the data."],
+        instructions: ["The block-file exercise below rebuilds validation state from your own block archive. Settings → Backup and Restore → Backup… (Full Node) on the prepared Node also saves blocks, chainstate, watch-only wallets and portable settings (with selectable pruning presets down to 1 GB or an optional single-file encrypted .bin archive) so a replacement Node can resume without repeating Initial Block Download. Decide which recovery you want to rehearse and document the source of the data."],
       },
     },
   },

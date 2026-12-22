@@ -26,17 +26,17 @@ https://github.com/btcpavao/bitcoin-core-vault-releases/releases/download/v1.0.1
 Detached signature for the Vault ISO:
 https://github.com/btcpavao/bitcoin-core-vault-releases/releases/download/v1.0.1/bitcoin-core-vault-v1.0.1-amd64.iso.asc
 
-Bitcoin Core Node v1.0.1:
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v1.0.1
+Bitcoin Core Node v1.0.2:
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/tag/v1.0.2
 
 Signed Node checksum list:
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.1/SHA256SUMS
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.2/SHA256SUMS
 
 Detached signature for the Node checksum list:
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.1/SHA256SUMS.asc
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.2/SHA256SUMS.asc
 
 Detached signature for the Node ISO:
-https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.1/bitcoin-core-node-v1.0.1-core32.1-amd64.iso.asc
+https://github.com/btcpavao/bitcoin-core-node-releases/releases/download/v1.0.2/bitcoin-core-node-v1.0.2-core32.1-amd64.iso.asc
 
 Verification
 
