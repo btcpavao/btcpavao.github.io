@@ -94,21 +94,19 @@ try {
   )
   const { imagePractice } = await bundle("src/curriculum/image-practice.ts", "image-practice")
   const { captures, capturePlacements, capturesFor } = await bundle("src/curriculum/practice-captures.ts", "captures")
-  const { vaultBuild, vaultV09Build, nodeBuild, nodeV101Build, nodeRc4Build } = await bundle("src/iso-releases.ts", "releases")
-  const evidence = JSON.parse(await readFile("../docs/debian-images/screenshots-2026-12-21.json", "utf8"))
+  const { vaultBuild, vaultV09Build, nodeBuild, nodeRc4Build } = await bundle("src/iso-releases.ts", "releases")
+  const evidence = JSON.parse(await readFile("../docs/debian-images/screenshots-2026-12-22.json", "utf8"))
   const recorded = new Map(evidence.images.map(image => [image.path, image]))
   check("Release screenshots and their full-size links match the current Vault and Node capture records", () => {
     for (const capture of Object.values(captures)) {
       if (capture.context.startsWith("Bitcoin Core ") && capture.context.includes("Regtest")) continue
       const release = capture.context.startsWith("Node v0.1.0-rc.4 · public Signet")
         ? nodeRc4Build
-        : capture.context.startsWith("Node v1.0.1")
-          ? nodeV101Build
-          : capture.context.startsWith("Node ")
-            ? nodeBuild
-            : capture.context.startsWith("Vault v0.9.0 · public Signet")
-              ? vaultV09Build
-              : vaultBuild
+        : capture.context.startsWith("Node ")
+          ? nodeBuild
+          : capture.context.startsWith("Vault v0.9.0 · public Signet")
+            ? vaultV09Build
+            : vaultBuild
       assert.ok(capture.context.includes(release.tag), capture.src)
       for (const src of new Set([capture.src, capture.fullSrc].filter(Boolean))) {
         const image = recorded.get(src)

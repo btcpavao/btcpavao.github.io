@@ -60,14 +60,6 @@ export const nodeRc4Build = {
   sha256: "b25093180bb9b8f57adf2163634be3473fbc0f5163e9fcb05008651f2e0f6da7",
 } as const
 
-// Node v1.0.1 screenshot evidence recorded in docs/debian-images/screenshots-2026-12-21.json.
-export const nodeV101Build = {
-  tag: "v1.0.1",
-  repo,
-  isoName: "bitcoin-core-node-v1.0.1-core32.1-amd64.iso",
-  sha256: "aa43279da20707a28778e34aed5a97b60e0fd9db4cc392b3806532d2340f1d55",
-} as const
-
 const nodeTag = "v1.0.2"
 const nodeReleaseRevision = nodeTag
 const nodeAssets = `${repo}/releases/download/${nodeTag}/`

@@ -1,5 +1,5 @@
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, ChevronRight, LockKeyhole, Network } from "lucide-react"
-import { nodeBuild, nodeV101Build, vaultBuild } from "../iso-releases"
+import { nodeBuild, vaultBuild } from "../iso-releases"
 import { captures } from "../curriculum/practice-captures"
 import "./iso-landing-hero.css"
 
@@ -59,7 +59,7 @@ export function IsoLandingHero() {
           <figcaption>
             <span>Desktop screenshots</span>
             <a href={vaultDesktop.fullSrc} aria-label="Open the Vault v1.0.1 Home screenshot">Vault v1.0.1 <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <a href={nodeDesktop.fullSrc} aria-label={"Open the Node " + nodeV101Build.tag + " Home screenshot"}>Node {nodeV101Build.tag} <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={nodeDesktop.fullSrc} aria-label={"Open the Node " + nodeBuild.tag + " Home screenshot"}>Node {nodeBuild.tag} <ArrowUpRight size={14} aria-hidden="true" /></a>
           </figcaption>
         </figure>
       </div>

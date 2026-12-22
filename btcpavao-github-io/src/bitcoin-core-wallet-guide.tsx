@@ -1619,7 +1619,7 @@ export function BitcoinCoreWalletGuidePage() {
             recommendedOs={vault ? "Use Vault offline on a dedicated compatible computer. Both live and installed modes start each private session in RAM." : "For this empty-wallet exercise, use a maintained desktop OS. For serious funds, I recommend a dedicated computer with a fresh Debian Stable installation."}
             prerequisites={vault ? "Verified Vault ISO, a separate external backup medium, and separate records for the Core and GPG passphrases." : "Verified Bitcoin Core, a separate practice environment and backup destination, and separate passphrase records."}
             outcome="A restored practice wallet with the same receiving address and label."
-            lastReviewed="December 22, 2026 · Current Vault v1.0.1 and Node v1.0.1 interface captures use disposable offline VMs and unfunded wallets (current online Node release is v1.0.2); the public Signet transaction walkthrough retains recorded Vault v0.9.0 and Node v0.1.0-rc.4 captures. Earlier Debian 13 Regtest examples use Bitcoin Core 32.1. macOS reference screens use Core 31.1 and were reviewed on October 16, 2026."
+            lastReviewed="December 22, 2026 · Current Vault v1.0.1 and Node v1.0.2 interface captures use disposable offline VMs and unfunded wallets; the public Signet transaction walkthrough retains recorded Vault v0.9.0 and Node v0.1.0-rc.4 captures. Earlier Debian 13 Regtest examples use Bitcoin Core 32.1. macOS reference screens use Core 31.1 and were reviewed on October 16, 2026."
           />
 
           <div className="mt-10 grid gap-4 rounded-[28px] bg-card p-5 shadow-[var(--shadow-border)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-7">

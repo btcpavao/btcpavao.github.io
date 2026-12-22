@@ -117,7 +117,7 @@ export const imagePractice: Record<string, ImageLesson> = {
       signature: {
         role: "Vault and Node",
         title: "Who signed which download?",
-        instructions: ["The builders in this exercise attest to the upstream Bitcoin Core release. Pavao’s separate signature on an image’s checksum list covers the complete Vault or Node image, including its desktop, installer and project tools. The screenshot verifies the signed Node v1.0.1 ISO. Follow the current download guide for signature status, checksum and rebuild checks."],
+        instructions: ["The builders in this exercise attest to the upstream Bitcoin Core release. Pavao’s separate signature on an image’s checksum list covers the complete Vault or Node image, including its desktop, installer and project tools. The screenshot verifies the signed Node v1.0.2 ISO. Follow the current download guide for signature status, checksum and rebuild checks."],
         links: [downloadCheck, rebuild],
       },
     },

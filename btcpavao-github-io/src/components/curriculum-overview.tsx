@@ -562,7 +562,7 @@ export function CurriculumOverview({
             <p>
               {referenceVersion} · Curriculum v{version}.{" "}
               Baseline procedures and the Regtest lab pin Bitcoin Core 31.1,
-              while current Vault v1.0.1 and Node v1.0.1 interface captures run Bitcoin
+              while current Vault v1.0.1 and Node v1.0.2 interface captures run Bitcoin
               Core 32.1. Review scope and source links are listed in each lesson.
               A content update does not imply that every operating-system
               combination has been tested. Lesson times separate hands-on work
