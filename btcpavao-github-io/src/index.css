@@ -4103,16 +4103,29 @@
 }
 
 .long-road-article-visual {
+  --visual-inline-size: min(72rem, calc(100dvw - 2rem));
   display: block;
-  width: min(72rem, calc(100vw - 2rem));
-  margin: clamp(2.75rem, 7vw, 4.75rem) 50%;
+  inline-size: var(--visual-inline-size);
+  margin-block: clamp(2.75rem, 7vw, 4.75rem);
+  margin-inline: calc(50% - var(--visual-inline-size) / 2);
   overflow: hidden;
   border-radius: clamp(1.25rem, 3vw, 2rem);
   background: var(--card);
   box-shadow:
     0 0 0 1px var(--image-outline),
     0 24px 70px oklch(var(--hero-shadow) / 0.14);
-  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .long-road-article-visual {
+    --visual-inline-size: min(72rem, calc(100dvw - 3rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .long-road-article-visual {
+    --visual-inline-size: min(72rem, calc(100dvw - 4rem));
+  }
 }
 
 .long-road-article-visual picture,
