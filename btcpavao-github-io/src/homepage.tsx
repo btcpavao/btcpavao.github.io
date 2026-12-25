@@ -221,13 +221,22 @@ export function Homepage() {
     setMeta("twitter:title", title)
     setMeta("twitter:description", description)
 
-    const handleScroll = () => setShowBackToTop(window.scrollY > 480)
+    const handleScroll = () => {
+      const footerTop =
+        document.querySelector("footer")?.getBoundingClientRect().top ??
+        Number.POSITIVE_INFINITY
+      setShowBackToTop(
+        window.scrollY > 480 && footerTop >= window.innerHeight - 12
+      )
+    }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
+    window.addEventListener("resize", handleScroll, { passive: true })
     handleScroll()
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("resize", handleScroll)
     }
   }, [])
 
@@ -949,8 +958,7 @@ export function Homepage() {
           type="button"
           variant="outline"
           size="icon"
-          className="home-icon-button fixed right-4 z-50 size-11 rounded-full bg-background/92 shadow-[var(--shadow-border-hover)] backdrop-blur md:right-6"
-          style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)" }}
+          className="home-icon-button fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-50 size-11 rounded-full bg-background/92 shadow-[var(--shadow-border-hover)] backdrop-blur sm:right-6 sm:bottom-6"
           onClick={scrollToTop}
           aria-label="Back to top"
           title="Back to top"

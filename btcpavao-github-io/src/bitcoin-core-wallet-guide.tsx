@@ -1855,7 +1855,7 @@ export function BitcoinCoreWalletGuidePage() {
         </div>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-xs leading-6 text-muted-foreground">
+      <footer className="border-t border-border/60 px-4 py-8 text-center text-xs leading-6 text-muted-foreground sm:px-6">
         <p>Educational material, not investment, legal, or tax advice.</p>
         <p>
           {SITE_URL.replace("https://", "")} · {BITCOIN_CORE_WALLET_GUIDE_PATH}

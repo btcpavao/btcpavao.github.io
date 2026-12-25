@@ -314,7 +314,7 @@ export function BitcoinCoreStartPage() {
         </section>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-xs text-muted-foreground">
+      <footer className="border-t border-border/60 px-4 py-8 text-center text-xs text-muted-foreground sm:px-6">
         <p>
           Practical education and guidance. Not investment, legal, or tax
           advice.

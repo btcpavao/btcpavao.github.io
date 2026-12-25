@@ -809,13 +809,20 @@ function BitcoinCoreBackToTop() {
 
   useEffect(() => {
     function updateVisibility() {
-      setIsVisible(window.scrollY > 640)
+      const footerTop =
+        document.querySelector("footer")?.getBoundingClientRect().top ??
+        Number.POSITIVE_INFINITY
+      setIsVisible(window.scrollY > 640 && footerTop >= window.innerHeight - 12)
     }
 
     updateVisibility()
     window.addEventListener("scroll", updateVisibility, { passive: true })
+    window.addEventListener("resize", updateVisibility, { passive: true })
 
-    return () => window.removeEventListener("scroll", updateVisibility)
+    return () => {
+      window.removeEventListener("scroll", updateVisibility)
+      window.removeEventListener("resize", updateVisibility)
+    }
   }, [])
 
   function scrollToTop() {
@@ -834,12 +841,11 @@ function BitcoinCoreBackToTop() {
       type="button"
       variant="outline"
       size="icon"
-      className={`glimmer-button floating-top-button fixed right-4 bottom-4 z-50 inline-flex size-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/94 p-0 leading-none text-foreground shadow-soft transition-[opacity,transform,background-color,color,border-color,box-shadow] duration-300 ease-out hover:bg-card hover:text-foreground active:scale-[0.96] md:right-6 md:bottom-6 ${
+      className={`glimmer-button floating-top-button fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-50 inline-flex size-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/94 p-0 leading-none text-foreground shadow-soft transition-[opacity,transform,background-color,color,border-color,box-shadow] duration-300 ease-out hover:bg-card hover:text-foreground active:scale-[0.96] sm:right-6 sm:bottom-6 ${
         isVisible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
       }`}
-      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)" }}
       onClick={scrollToTop}
       aria-label="Back to top"
       title="Back to top"

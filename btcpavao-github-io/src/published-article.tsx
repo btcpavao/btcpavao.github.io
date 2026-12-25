@@ -385,10 +385,19 @@ function PublishedArticleBackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const sync = () => setVisible(window.scrollY > 640)
+    const sync = () => {
+      const footerTop =
+        document.querySelector("footer")?.getBoundingClientRect().top ??
+        Number.POSITIVE_INFINITY
+      setVisible(window.scrollY > 640 && footerTop >= window.innerHeight - 12)
+    }
     sync()
     window.addEventListener("scroll", sync, { passive: true })
-    return () => window.removeEventListener("scroll", sync)
+    window.addEventListener("resize", sync, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", sync)
+      window.removeEventListener("resize", sync)
+    }
   }, [])
 
   if (!visible) return null
@@ -396,9 +405,17 @@ function PublishedArticleBackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        })
+      }}
       aria-label="Back to top"
-      className="fixed right-4 bottom-4 z-40 inline-flex size-11 items-center justify-center rounded-full border border-border/80 bg-background/92 text-foreground shadow-[0_14px_32px_rgba(33,26,20,0.14)] backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-card active:scale-[0.96] sm:right-6 sm:bottom-6 dark:bg-card/90"
+      className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-40 inline-flex size-11 items-center justify-center rounded-full border border-border/80 bg-background/92 text-foreground shadow-[0_14px_32px_rgba(33,26,20,0.14)] backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-card active:scale-[0.96] sm:right-6 sm:bottom-6 dark:bg-card/90"
     >
       <ArrowUp className="size-4" aria-hidden="true" />
     </button>
